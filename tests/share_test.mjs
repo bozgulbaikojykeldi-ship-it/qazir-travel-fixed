@@ -33,8 +33,9 @@ for (const c of ["munich", "rome", "barcelona", "paris"]) await page.click(`[dat
 await page.click('[data-start="rome"]'); await page.click('[data-end="paris"]'); await page.click('[data-days="14"]');
 await page.evaluate(() => {
   const set = (id, v) => { const el = document.querySelector(id); el.value = v; el.dispatchEvent(new Event("change", {bubbles: true})); };
-  set("#start", "2027-07-26"); set("#people", "2");
+  set("#start", "2027-07-26");
 });
+await page.click('[data-ppl="a:1"]'); // взрослых 1 → 2
 await page.click("#go"); await page.waitForTimeout(300);
 const st = await page.evaluate(() => ({code: QZ.tripCode(), url: QZ.shareUrl(), site: CONTACT.site, visa: QZ.visaMessage(), trip: QZ.tripMessage()}));
 const expCode = "2x-murobapa-d14-p2-20270726-sro-epa";

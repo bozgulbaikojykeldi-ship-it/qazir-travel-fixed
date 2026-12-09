@@ -51,7 +51,7 @@
 :root {
   color-scheme: light;
   --ink: #0B2545; --sky: #1BB3D1; --sky-deep: #0B7F97; --sun: #FFC22E; --coral: #FF6B4F; --mist: #F4EFE7;
-  --bg: var(--mist); --card: #FFFDF8; --text: var(--ink); --muted: #5A6677; --line: #E6DED1; --soft: #E5F2F1;
+  --bg: var(--mist); --card: #FFFDF8; --text: var(--ink); --muted: #4C5868; --line: #E6DED1; --soft: #E5F2F1;
   --warn-bg: #FFF0C9; --warn-ink: #6B4E00; --ok-bg: #E1F3E6; --ok-ink: #0F6B3A; --ph: #E8E1D5;
   --bad-bg: #FDE6E0; --bad-ink: #8A2414;
   --shadow: 0 1px 2px rgba(64,44,14,.05), 0 10px 26px rgba(64,44,14,.07);
@@ -80,7 +80,7 @@ img { max-width: 100%; }
 .wrap { max-width: 560px; margin: 0 auto; padding: 0 16px; }
 .hidden { display: none !important; }
 .muted { color: var(--muted); }
-.small { font-size: 12px; color: var(--muted); }
+.small { font-size: 13px; color: var(--muted); }
 :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
 
 /* header */
@@ -128,7 +128,7 @@ section.step { margin-top: 22px; }
 .opt:disabled { opacity: .45; cursor: not-allowed; }
 .opt .e { font-size: 24px; line-height: 1; }
 .opt b { display: block; font-size: 15px; font-weight: 800; }
-.opt small { color: var(--muted); font-size: 12px; }
+.opt small { color: var(--muted); font-size: 12.5px; }
 .city, .style { flex-direction: column; align-items: flex-start; gap: 4px; position: relative; }
 .city .e { font-size: 26px; }
 .city .cflag { position: absolute; left: 10px; bottom: 10px; font-size: 13px; opacity: .85; }
@@ -163,7 +163,7 @@ label.field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); fon
 .ln:last-child { border-bottom: 0; }
 .ln b { white-space: nowrap; }
 .back { border: 0; background: transparent; color: var(--sky-deep); font-weight: 700; padding: 14px 0 0; min-height: 44px; }
-.note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.note { font-size: 13px; color: var(--muted); margin: 6px 0 0; line-height: 1.45; }
 .ok { background: var(--ok-bg); color: var(--ok-ink); border-radius: 14px; padding: 10px 12px; font-size: 13px; font-weight: 700; }
 .warn { background: var(--warn-bg); color: var(--warn-ink); border-radius: 14px; padding: 10px 12px; font-size: 13px; margin: 10px 0; }
 
@@ -201,7 +201,7 @@ label.field { display: grid; gap: 6px; font-size: 13px; color: var(--muted); fon
 .tag { font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--soft); color: var(--sky-deep); white-space: nowrap; }
 .tag.paid { background: var(--warn-bg); color: var(--warn-ink); }
 .spot-quick-bar { display: flex; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
-.pill-btn { border: 1px solid var(--line); background: var(--soft); color: var(--sky-deep); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; }
+.pill-btn { border: 1px solid var(--line); background: var(--soft); color: var(--sky-deep); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 800; text-decoration: none; display: inline-flex; align-items: center; gap: 5px; min-height: 32px; }
 .pill-btn.accent { background: var(--ink); color: #fff; border-color: var(--ink); }
 .story-inline { margin-top: 8px; border-radius: 14px; background: var(--soft); }
 .story-inline summary { padding: 9px 12px; font-size: 13px; font-weight: 800; min-height: 40px; }
@@ -458,6 +458,90 @@ textarea.st-input { resize: vertical; min-height: 104px; line-height: 1.45; }
 .col { display: contents; }
 
 /* ===== Ноутбук и широкий экран ===== */
+/* ---------- Упрощённый планировщик (2026-12) ---------- */
+.hint { font-size: 13px; margin: 8px 0 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { border: 2px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 7px 13px; font-weight: 800; font-size: 14px; min-height: 42px; }
+.seg button[aria-pressed="true"] { border-color: var(--sky); background: var(--soft); }
+.seg-sub { margin: 6px 2px 0; font-size: 13px; color: var(--muted); }
+#stepPrefs .sub { margin-top: 14px; }
+#stepPrefs .sub:first-of-type { margin-top: 0; }
+/* взрослые и дети */
+.ppl { margin-top: 14px; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 2px 14px; }
+.ppl-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; }
+.ppl-row + .ppl-row { border-top: 1px solid var(--line); }
+.ppl-row b { display: block; font-size: 15px; }
+.ppl-row small { color: var(--muted); font-size: 12.5px; }
+.stepper { display: flex; align-items: center; gap: 6px; }
+.stepper button { width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--line); background: var(--soft); color: var(--text); font-size: 20px; font-weight: 800; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper output { min-width: 28px; text-align: center; font-weight: 800; font-size: 17px; }
+.kid-ages { padding: 4px 0 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+select { width: 100%; height: 48px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--text); padding: 0 12px; font: inherit; }
+/* итог: валюта, маршрут, даты */
+.tot-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; position: relative; z-index: 1; }
+.cur-seg { display: flex; background: rgba(255,255,255,.12); border-radius: 999px; padding: 3px; flex: 0 0 auto; }
+.cur-seg button { border: 0; background: transparent; color: #fff; min-width: 38px; height: 34px; border-radius: 999px; font-weight: 800; font-size: 15px; }
+.cur-seg button[aria-pressed="true"] { background: var(--sun); color: #06243F; }
+.total .big { position: relative; z-index: 1; line-height: 1.2; }
+.tot-route { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 700; font-size: 14px; position: relative; z-index: 1; }
+.tot-route b { background: rgba(255,255,255,.16); border-radius: 8px; padding: 1px 7px; font-size: 12.5px; }
+.tot-route i { font-style: normal; opacity: .6; }
+.tot-meta { margin-top: 6px; font-size: 13.5px; opacity: .92; position: relative; z-index: 1; }
+/* дни и места свёрнуты; открыт ближайший день */
+details.card.day { border-top: 0; }
+details.day > summary.dayhead { padding: 0; min-height: 48px; margin: 0; align-items: center; }
+.dayhead .dh-l { display: flex; flex-direction: column; min-width: 0; flex: 1 1 auto; }
+.dayhead .dh-prev { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+details.day[open] .dh-prev { display: none; }
+.dayhead .dh-r { color: var(--muted); font-size: 13px; font-weight: 600; white-space: nowrap; align-self: flex-start; padding-top: 1px; }
+.day-body { margin-top: 8px; }
+details.spot-item { border-top: 0; }
+details.spot-item > summary.spot-main { display: grid; grid-template-columns: 74px minmax(0, 1fr) 16px; padding: 0; min-height: 0; justify-content: initial; font-weight: inherit; }
+details.spot-item > summary.spot-main::after { content: "›"; font-size: 26px; color: var(--muted); transition: transform .15s; justify-self: end; }
+details.spot-item[open] > summary.spot-main::after { content: "›"; transform: rotate(90deg); }
+.spot-more { padding: 10px 0 2px; }
+.spot-more .sb { background: var(--soft); border-radius: 14px; padding: 12px; font-size: 14px; line-height: 1.55; }
+.spot-more .sb p { margin: 0 0 8px; }
+.spot-more .sb .fx { background: var(--card); border-radius: 10px; padding: 8px 10px; }
+.lite { font-size: 13px; font-weight: 700; color: var(--sky-deep); background: var(--soft); border-radius: 12px; padding: 7px 10px; margin-bottom: 6px; }
+.tap-hint { margin: -4px 2px 4px; }
+/* «Мои поездки» */
+.my-trips { margin-top: 14px; }
+.my-trips .h3 { margin-bottom: 4px; }
+.mt-row { display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--line); padding: 6px 0; }
+.mt-row:first-of-type { border-top: 0; }
+.mt-open { flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; padding: 6px 0; min-height: 48px; }
+.mt-open b { display: block; font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-open small { color: var(--muted); font-size: 13px; }
+.mt-del { border: 0; background: var(--soft); width: 40px; height: 40px; border-radius: 12px; color: var(--muted); flex: 0 0 auto; }
+/* нижнее меню на телефоне: План · Виза · В поездке · Ещё */
+.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 21; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; background: var(--card); border-top: 1px solid var(--line); padding: 5px 6px calc(5px + env(safe-area-inset-bottom)); box-shadow: 0 -6px 24px rgba(11,37,69,.06); }
+.bnav button { border: 0; background: transparent; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 5px 2px; min-height: 54px; border-radius: 14px; color: var(--muted); font-weight: 700; font-size: 11.5px; min-width: 0; }
+.bnav .bi { font-size: 21px; line-height: 1.15; filter: grayscale(1); opacity: .7; }
+.bnav .bl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.bnav button[aria-current="page"] { color: var(--ink); background: var(--soft); font-weight: 800; }
+:root[data-theme="dark"] .bnav button[aria-current="page"] { color: var(--text); }
+.bnav button[aria-current="page"] .bi { filter: none; opacity: 1; }
+.more-list { gap: 8px; }
+.more-item { display: flex; align-items: center; gap: 12px; border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 16px; padding: 12px 14px; font-weight: 800; font-size: 16px; text-align: left; min-height: 58px; }
+.more-item span { font-size: 22px; }
+.more-item i { margin-left: auto; font-style: normal; color: var(--muted); font-size: 24px; }
+.more-item[aria-current="page"] { border-color: var(--sky); background: var(--soft); }
+@media (max-width: 959px) {
+  #tabs { display: none; }
+  .bar { bottom: calc(64px + env(safe-area-inset-bottom)); padding-bottom: 10px; border-top: 0; }
+  body { padding-bottom: calc(152px + env(safe-area-inset-bottom)); }
+  .toast { bottom: calc(156px + env(safe-area-inset-bottom)); }
+  /* результат на телефоне: итог → виза → важные даты → дни → остальное */
+  .res-grid { display: flex; flex-direction: column; }
+  .res-side, .res-main { display: contents; }
+  #total { order: 1; } #visaCard { order: 2; } #datesCard { order: 3; } #plan { order: 4; } #routeCard { order: 5; }
+  #weatherCard { order: 6; } #splitCard { order: 7; } #shareCard { order: 8; } #guides { order: 9; } #credits { order: 10; }
+  #plan { margin-top: 14px; }
+}
+@media (min-width: 960px) { .bnav { display: none; } }
+
 @media (min-width: 960px) {
   body { font-size: 15.5px; }
   .wrap { max-width: 1180px; padding: 0 32px; }
@@ -489,8 +573,6 @@ textarea.st-input { resize: vertical; min-height: 104px; line-height: 1.45; }
   #view-plan > #stepRoute.hidden + #stepDates { grid-column: 1 / -1; }
   section.step { margin-top: 28px; }
   .step h2 { font-size: 17px; }
-  #tiers { grid-template-columns: repeat(5, 1fr); }
-  #tiers .opt { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px; }
   #cities { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
   .opt { padding: 14px; }
   .bar { padding-top: 12px; }
@@ -544,7 +626,6 @@ textarea.st-input { resize: vertical; min-height: 104px; line-height: 1.45; }
   .hero { padding: 28px 30px; }
   .hero h1 { font-size: 28px; max-width: 24ch; }
   .hero p { font-size: 15.5px; max-width: 52ch; }
-  #tiers { grid-template-columns: repeat(3, 1fr); }
   #cities { grid-template-columns: repeat(4, 1fr); }
   .story-list { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
   .bar .wrap { max-width: 520px; }
@@ -570,6 +651,7 @@ textarea.st-input { resize: vertical; min-height: 104px; line-height: 1.45; }
   </div>
 </header>
 
+<nav class="bnav" id="bnav" aria-label="Menu"></nav>
 <main class="wrap">
   <nav class="tabs" role="tablist" id="tabs"></nav>
 
@@ -577,11 +659,10 @@ textarea.st-input { resize: vertical; min-height: 104px; line-height: 1.45; }
     <div class="hero"><h1 data-t="heroTitle"></h1><p data-t="heroText"></p></div>
     <div id="install"></div>
     <button class="v-banner" data-view="visa">🛂 <span data-t="visaBanner"></span><b><span data-t="visaBannerBtn"></span> →</b></button>
-    <section class="step"><h2><span class="num">1</span><span data-t="s1"></span></h2><div class="grid" id="tiers"></div></section>
-    <section class="step"><h2><span class="num">2</span><span data-t="sStyle"></span></h2><div class="grid g3" id="styles"></div></section>
-    <section class="step"><h2><span class="num">3</span><span data-t="s2"></span></h2><div class="grid g3" id="cities"></div>
-      <p class="muted" style="font-size:13px;margin:8px 0 0" data-t="s2hint"></p></section>
-    <section class="step" id="stepRoute"><h2><span class="num">4</span><span data-t="sRoute"></span></h2>
+    <div id="myTrips"></div>
+    <section class="step"><h2><span class="num"></span><span data-t="s2"></span></h2><div class="grid g3" id="cities"></div>
+      <p class="muted hint" data-t="s2hint"></p></section>
+    <section class="step" id="stepRoute"><h2><span class="num"></span><span data-t="sRoute"></span></h2>
       <div class="chips" id="routeMode"></div>
       <div id="autoRoute">
         <div class="sub" data-t="startCity"></div><div class="chips" id="startChips"></div>
@@ -593,13 +674,16 @@ textarea.st-input { resize: vertical; min-height: 104px; line-height: 1.45; }
         <p class="muted" style="font-size:13px;margin:4px 0 0" data-t="manualHint"></p>
       </div>
     </section>
-    <section class="step" id="stepDates"><h2><span class="num">5</span><span data-t="s3"></span></h2>
-      <div class="grid g2">
-        <label class="field"><span data-t="start"></span><input type="date" id="start"></label>
-        <label class="field"><span data-t="people"></span><input type="number" id="people" min="1" max="10" value="1" inputmode="numeric"></label>
-      </div>
+    <section class="step" id="stepDates"><h2><span class="num"></span><span data-t="s3"></span></h2>
+      <label class="field"><span data-t="start"></span><input type="date" id="start"></label>
       <div class="days" id="days" style="margin-top:12px"></div>
-      <p class="muted" style="font-size:13px;margin:10px 0 0" data-t="datesHint"></p>
+      <div class="ppl" id="ppl"></div>
+      <p class="muted hint" data-t="datesHint"></p>
+    </section>
+    <section class="step" id="stepPrefs"><h2><span class="num"></span><span data-t="sPrefs"></span></h2>
+      <div class="sub" data-t="s1"></div><div class="seg" id="tiers"></div><p class="seg-sub" id="tierSub"></p>
+      <div class="sub" data-t="sStyle"></div><div class="seg" id="styles"></div><p class="seg-sub" id="styleSub"></p>
+      <div class="sub" data-t="sPace"></div><div class="seg" id="pace"></div><p class="seg-sub" id="paceSub"></p>
     </section>
   </div>
 
@@ -607,13 +691,13 @@ textarea.st-input { resize: vertical; min-height: 104px; line-height: 1.45; }
     <button class="back" id="back" data-t="back"></button>
     <div class="res-grid">
       <div class="res-side">
-        <div class="card v-result" id="visaCard"></div>
-        <div class="card" id="routeCard"></div>
-        <div class="card" id="datesCard"></div>
-        <div class="card" id="weatherCard"></div>
         <div class="card total" id="total"></div>
+        <div class="card v-result" id="visaCard"></div>
+        <div class="card" id="datesCard"></div>
+        <div class="card" id="routeCard"></div>
+        <div class="card" id="weatherCard"></div>
+        <div class="card" id="splitCard"><div class="h3" data-t="perDay"></div><div id="split"></div></div>
         <div class="card" id="shareCard"></div>
-        <div class="card"><div class="h3" data-t="perDay"></div><div id="split"></div></div>
       </div>
       <div class="res-main">
         <div id="plan"></div>
@@ -5553,6 +5637,49 @@ const T = {
   }
 };
 
+/* Тексты для упрощённого планировщика, взрослых/детей, темпа, итога в валюте, «Моих поездок» и нижнего меню */
+Object.assign(T.kk, {
+  heroText: "Қалаларды таңда — ең қысқа маршрут, күндер бойынша жоспар және шамамен шығын бірден дайын болады.",
+  pick: "Кем дегенде бір қала таңда",
+  sPrefs: "Бюджет, стиль және қарқын", sPace: "Сапар қарқыны",
+  paces: [["🌿", "Баяу", "Күніне 2 орын, асықпай"], ["🚶", "Орташа", "Күніне 3 орын"], ["⚡", "Белсенді", "Күніне 4 орын, көбірек көресіз"]],
+  paceNote: "Келген күні және 3 сағаттан ұзақ жолдан кейін — бір орын кем",
+  adultsLbl: "Ересектер", kidsLbl: "Балалар", kidsSub: "0–17 жас", kidAge: "{n}-баланың жасы", agePick: "Таңдаңыз", ageUnder1: "1 жасқа дейін", ageWord: "жас",
+  adultForms: ["ересек", "ересек", "ересек"], kidForms: ["бала", "бала", "бала"], agesWord: "жасы",
+  visaFeeAll: "Консулдық алым барлығына: {sum} €.", visaFeeAgeHint: "Балалардың жасын көрсетсеңіз, алым нақтыланады.", visaFeeCenter: "Визалық орталықтың алымы бөлек.",
+  arrivalDay: "🛬 Келу күні — жоспар жеңілірек", transferDay: "🧳 Көшу күні — жоспар жеңілірек",
+  daysOpen: "Барлық күнді ашу", daysClose: "Барлығын жабу", tapHint: "Күнді немесе орынды бассаңыз — тарихы, карта және батырмалар ашылады.",
+  curLbl: "Валюта", saveTrip: "⭐ Сапарды сақтау", tripSavedBtn: "✓ Сақталды", tripSaved: "Сапар сақталды — «Жоспар» бетінің жоғарғы жағында.",
+  tripSavedAlready: "Бұл сапар бұрын сақталған.", myTrips: "Менің сапарларым", myTripsHint: "Тек осы телефонда сақталады.", delTrip: "Өшіру", more: "Тағы"
+});
+Object.assign(T.ru, {
+  heroText: "Выбери города — сразу получишь самый короткий маршрут, план по дням и примерные расходы.",
+  pick: "Выбери хотя бы один город",
+  sPrefs: "Бюджет, стиль и темп", sPace: "Темп поездки",
+  paces: [["🌿", "Спокойно", "2 места в день, без спешки"], ["🚶", "Обычно", "3 места в день"], ["⚡", "Активно", "4 места в день, успеете больше"]],
+  paceNote: "В день прилёта и после переезда дольше 3 часов — на одно место меньше",
+  adultsLbl: "Взрослые", kidsLbl: "Дети", kidsSub: "0–17 лет", kidAge: "Возраст {n}-го ребёнка", agePick: "Выберите", ageUnder1: "до 1 года", ageWord: "",
+  adultForms: ["взрослый", "взрослых", "взрослых"], kidForms: ["ребёнок", "ребёнка", "детей"], agesWord: "возраст",
+  visaFeeAll: "Консульский сбор на всех: {sum} €.", visaFeeAgeHint: "Укажите возраст детей — сбор уточнится.", visaFeeCenter: "Сбор визового центра — отдельно.",
+  arrivalDay: "🛬 День прилёта — план полегче", transferDay: "🧳 День переезда — план полегче",
+  daysOpen: "Открыть все дни", daysClose: "Свернуть все", tapHint: "Нажмите на день или место — откроются история, карта и кнопки.",
+  curLbl: "Валюта", saveTrip: "⭐ Сохранить поездку", tripSavedBtn: "✓ Сохранено", tripSaved: "Поездка сохранена — она вверху страницы «План».",
+  tripSavedAlready: "Эта поездка уже сохранена.", myTrips: "Мои поездки", myTripsHint: "Хранятся только на этом телефоне.", delTrip: "Удалить", more: "Ещё"
+});
+Object.assign(T.en, {
+  heroText: "Pick your cities and get the shortest route, a day-by-day plan and an estimated cost right away.",
+  pick: "Pick at least one city",
+  sPrefs: "Budget, style and pace", sPace: "Pace",
+  paces: [["🌿", "Relaxed", "2 places a day, no rush"], ["🚶", "Standard", "3 places a day"], ["⚡", "Active", "4 places a day, see more"]],
+  paceNote: "On arrival day and after a transfer longer than 3 hours, one place fewer",
+  adultsLbl: "Adults", kidsLbl: "Children", kidsSub: "ages 0–17", kidAge: "Child {n}: age", agePick: "Select", ageUnder1: "under 1", ageWord: "",
+  adultForms: ["adult", "adults"], kidForms: ["child", "children"], agesWord: "ages",
+  visaFeeAll: "Consular fee for everyone: €{sum}.", visaFeeAgeHint: "Add the children's ages to get the exact fee.", visaFeeCenter: "The visa centre fee is extra.",
+  arrivalDay: "🛬 Arrival day — a lighter plan", transferDay: "🧳 Travel day — a lighter plan",
+  daysOpen: "Expand all days", daysClose: "Collapse all", tapHint: "Tap a day or a place to see its story, the map and more.",
+  curLbl: "Currency", saveTrip: "⭐ Save trip", tripSavedBtn: "✓ Saved", tripSaved: "Trip saved — you will find it at the top of the Plan page.",
+  tripSavedAlready: "This trip is already saved.", myTrips: "My trips", myTripsHint: "Stored only on this phone.", delTrip: "Delete", more: "More"
+});
 const STYLE_IDS = ["classic", "modern", "mix"];
 const CITY_EN = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [id, c.name.en]));
 // Более точные запросы для Google Maps там, где название статьи Wikipedia слишком общее
@@ -5585,17 +5712,26 @@ function guessLang() { const l = (tgLang || navigator.language || "kk").slice(0,
 // локальная дата YYYY-MM-DD (toISOString даёт UTC: в Алматы до 05:00 это «вчера»)
 const todayISO = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
 const saved = store.get("plan", {});
+const PACES = [2, 3, 4];
+// дети: не больше 6 и меньше общего числа людей (хотя бы один взрослый); возраст — целое 0–17 или null
+function cleanKids(list, people) {
+  return (Array.isArray(list) ? list : []).slice(0, Math.min(6, Math.max(0, people - 1))).map((a) => (Number.isInteger(a) && a >= 0 && a <= 17 ? a : null));
+}
 const S = {
   lang: store.get("lang", null) || guessLang(),
   view: "plan",
-  tier: saved.tier ?? null,
-  style: saved.style ?? null,
+  tier: saved.tier ?? 2,                                           // по умолчанию «Комфорт» и «Аралас»: клиенту достаточно выбрать города
+  style: saved.style ?? "mix",
   cities: (saved.cities || []).filter((c) => CITIES[c]),          // порядок кликов пользователя
   startCity: CITIES[saved.startCity] ? saved.startCity : null,     // null = первый выбранный
   endCity: CITIES[saved.endCity] ? saved.endCity : null,           // используется, если autoEnd = false
   autoEnd: saved.autoEnd !== false,                                // по умолчанию авто-финиш
   days: DAY_OPTIONS.includes(saved.days) ? saved.days : 7,
-  people: saved.people || 1,
+  people: saved.people || 1,                                       // всего людей (взрослые + дети)
+  kids: cleanKids(saved.kids, saved.people || 1),                  // возраст каждого ребёнка (0–17) или null, пока не выбрали
+  pace: PACES.includes(saved.pace) ? saved.pace : 3,               // мест в день: 2 спокойно / 3 обычно / 4 активно
+  cur: ["KZT", "EUR", "USD"].includes(store.get("cur", "KZT")) ? store.get("cur", "KZT") : "KZT", // валюта итога
+  trips: store.get("trips", []).filter((x) => x && typeof x.code === "string").slice(0, 10), // «Мои поездки»: только в этом телефоне
   start: saved.start && saved.start > todayISO() ? saved.start : new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
   manual: saved.manual === true,                                   // true = города в порядке, который выбрал человек (◀ ▶)
   visited: store.get("visited", {}),                               // «уже были»: ключ "город|место" → true
@@ -5606,7 +5742,7 @@ const S = {
   passport: {issued: "", expires: ""}, vdocs: store.get("vdocs", {}), vname: "", // вкладка «Виза»; даты паспорта не сохраняются
   cv: {cur: ["EUR", "CHF", "HUF", "CZK", "USD", "KZT"].includes(store.get("cvCur", "EUR")) ? store.get("cvCur", "EUR") : "EUR", amount: "25"} // перевод цены в тенге
 };
-const savePlan = () => store.set("plan", {tier: S.tier, style: S.style, cities: S.cities, startCity: S.startCity, endCity: S.endCity, autoEnd: S.autoEnd, days: S.days, people: S.people, start: S.start, manual: S.manual});
+const savePlan = () => store.set("plan", {tier: S.tier, style: S.style, cities: S.cities, startCity: S.startCity, endCity: S.endCity, autoEnd: S.autoEnd, days: S.days, people: S.people, kids: S.kids, pace: S.pace, start: S.start, manual: S.manual});
 function nextAvailableDays(required) { return DAY_OPTIONS.find((d) => d >= required) || DAY_OPTIONS[DAY_OPTIONS.length - 1]; }
 if (S.cities.length > S.days) { S.days = nextAvailableDays(S.cities.length); savePlan(); }
 
@@ -5618,6 +5754,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt
 const L = (obj) => (typeof obj === "string" ? obj : (obj && (obj[S.lang] || obj.ru || obj.en)) || "");
 const fmt = (n) => Math.round(n).toLocaleString(S.lang === "en" ? "en-US" : "ru-RU");
 const money = (a, b, sym, pre) => (pre ? sym : "") + fmt(a) + (Math.round(a) === Math.round(b) ? "" : "–" + fmt(b)) + (pre ? "" : " " + sym);
+const CURS = ["KZT", "EUR", "USD"], CUR_INFO = {KZT: ["₸", false], EUR: ["€", false], USD: ["$", true]};
+// евро → выбранная валюта (тенге округляем до сотен: точнее оценка всё равно не бывает)
+const curOf = (eur, cur) => (cur === "EUR" ? eur : cur === "KZT" ? Math.round((eur * rate().KZT) / 100) * 100 : eur * rate()[cur]);
+const moneyCur = (a, b, cur) => money(curOf(a, cur), curOf(b, cur), CUR_INFO[cur][0], CUR_INFO[cur][1]);
 const num = (v) => (Number.isInteger(v) ? String(v) : String(Math.round(v * 100) / 100).replace(".", S.lang === "en" ? "." : ","));
 const haptic = () => { try { tg && tg.HapticFeedback && tg.HapticFeedback.selectionChanged(); } catch (e) {} };
 const mapQ = (w, city) => MAPQ[w] || (w.includes(CITY_EN[city]) || w.includes("(") ? w.replace(/[()]/g, "") : w + ", " + CITY_EN[city]);
@@ -5799,11 +5939,12 @@ function buildCityDays(cityId, nDays) {
   const c = CITIES[cityId];
   nDays = Math.max(1, nDays || 1);
   const pool = c.spots.filter((s) => (S.style === "classic" ? s.tag !== "m" : S.style === "modern" ? s.tag !== "c" : true));
-  const left = pool.slice(0, nDays * 3);
+  const P = S.pace || 3; // мест в день (темп поездки)
+  const left = pool.slice(0, nDays * P);
   const days = [];
   while (left.length && days.length < nDays) {
     const group = [left.shift()];
-    while (group.length < 3 && left.length) { // ближайшая к последней точке
+    while (group.length < P && left.length) { // ближайшая к последней точке
       const last = group[group.length - 1]; let best = 0;
       left.forEach((s, i) => { if (km(s.ll, last.ll) < km(left[best].ll, last.ll)) best = i; });
       group.push(left.splice(best, 1)[0]);
@@ -5872,10 +6013,14 @@ function renderTabs() {
 }
 function renderPlanner() {
   renderInstall();
-  $("#tiers").innerHTML = t("tiers").map(([name, sub], i) =>
-    `<button class="opt" aria-pressed="${S.tier === i}" data-tier="${i}"><span class="e">${TIER_EMOJI[i]}</span><span><b>${name}</b><small>${sub}</small></span></button>`).join("");
-  $("#styles").innerHTML = t("styles").map(([e, name, sub], i) =>
-    `<button class="opt style" aria-pressed="${S.style === STYLE_IDS[i]}" data-style="${STYLE_IDS[i]}"><span class="e">${e}</span><b>${name}</b><small>${sub}</small></button>`).join("");
+  $("#myTrips").innerHTML = myTripsHTML();
+  // бюджет, стиль, темп — компактные кнопки в ряд; описание выбранного — строкой ниже
+  $("#tiers").innerHTML = t("tiers").map(([name], i) => `<button aria-pressed="${S.tier === i}" data-tier="${i}">${TIER_EMOJI[i]} ${name}</button>`).join("");
+  $("#tierSub").textContent = S.tier !== null ? t("tiers")[S.tier][1] : "";
+  $("#styles").innerHTML = t("styles").map(([e, name], i) => `<button aria-pressed="${S.style === STYLE_IDS[i]}" data-style="${STYLE_IDS[i]}">${e} ${name}</button>`).join("");
+  const si = STYLE_IDS.indexOf(S.style); $("#styleSub").textContent = si >= 0 ? t("styles")[si][2] : "";
+  $("#pace").innerHTML = t("paces").map(([e, name], i) => `<button aria-pressed="${S.pace === PACES[i]}" data-pace="${PACES[i]}">${e} ${name}</button>`).join("");
+  $("#paceSub").textContent = t("paces")[PACES.indexOf(S.pace)][2] + ". " + t("paceNote");
   $("#cities").innerHTML = Object.entries(CITIES).map(([id, c]) => {
     const pos = S.cities.indexOf(id);
     return `<button class="opt city" aria-pressed="${pos >= 0}" data-city="${id}"><span class="e">${c.icon}</span><b>${esc(L(c.name))}</b><small>${c.flag} ${esc(L(c.country))}</small>${pos >= 0 ? `<span class="badge">${pos + 1}</span>` : ""}</button>`;
@@ -5899,7 +6044,39 @@ function renderPlanner() {
   }
   $("#days").innerHTML = DAY_OPTIONS.map((d) => `<button class="opt" ${d < S.cities.length ? "disabled" : ""} aria-pressed="${S.days === d}" data-days="${d}">${d} ${t("days")}</button>`).join("");
   $("#start").value = S.start; $("#start").min = todayISO();
-  $("#people").value = S.people;
+  $("#ppl").innerHTML = pplHTML();
+  // номера шагов — по видимым шагам (шаг «Старт и финиш» появляется только с двумя городами)
+  let n = 0; document.querySelectorAll("#view-plan section.step").forEach((sec) => { if (!sec.classList.contains("hidden")) sec.querySelector(".num").textContent = ++n; });
+}
+/* ---------- Взрослые и дети ---------- */
+const adultsN = () => Math.max(1, S.people - S.kids.length);
+const ageLabel = (a) => (a === 0 ? t("ageUnder1") : S.lang === "ru" ? `${a} ${plural(a, ["год", "года", "лет"])}` : S.lang === "en" ? String(a) : `${a} ${t("ageWord")}`);
+function pplHTML() {
+  const a = adultsN(), k = S.kids.length;
+  const row = (key, lbl, sub, val, canMinus, canPlus) => `<div class="ppl-row"><div><b>${lbl}</b>${sub ? `<small>${sub}</small>` : ""}</div>
+    <div class="stepper"><button data-ppl="${key}:-1" ${canMinus ? "" : "disabled"} aria-label="− ${esc(lbl)}">−</button><output>${val}</output><button data-ppl="${key}:1" ${canPlus ? "" : "disabled"} aria-label="+ ${esc(lbl)}">+</button></div></div>`;
+  const ages = S.kids.map((age, i) => `<label class="field"><span>${tf("kidAge", {n: i + 1})}</span><select data-kid="${i}">
+    <option value="" ${age === null ? "selected" : ""}>${t("agePick")}</option>${Array.from({length: 18}, (_, x) => `<option value="${x}" ${age === x ? "selected" : ""}>${ageLabel(x)}</option>`).join("")}</select></label>`).join("");
+  return row("a", t("adultsLbl"), "", a, a > 1, S.people < 10) + row("k", t("kidsLbl"), t("kidsSub"), k, k > 0, k < 6 && S.people < 10) +
+    (ages ? `<div class="grid g2 kid-ages">${ages}</div>` : "");
+}
+// «2 взрослых + 1 ребёнок (возраст: 7)» — для сообщения менеджеру, PDF и карточек
+function peopleText() {
+  const a = adultsN(), k = S.kids.length;
+  if (!k) return String(S.people);
+  const ages = S.kids.map((x) => (x === null ? "?" : x)).join(", ");
+  return `${a} ${plural(a, t("adultForms"))} + ${k} ${plural(k, t("kidForms"))} (${t("agesWord")}: ${ages})`;
+}
+const peopleShort = () => (S.kids.length ? `${adultsN()} 👤 + ${S.kids.length} 🧒` : `${S.people} 👤`);
+// консульский сбор на всех: взрослые и дети от 12 лет — полный, 6–11 — детский, до 6 — бесплатно
+function visaFeeAll() {
+  let sum = adultsN() * VISA.fee.adult, unknown = 0;
+  S.kids.forEach((x) => { if (x === null) unknown++; else sum += x >= 12 ? VISA.fee.adult : x >= 6 ? VISA.fee.child : 0; });
+  return {sum, unknown};
+}
+function visaFeeHTML() {
+  const f = visaFeeAll();
+  return `<div class="v-fee">💶 ${tf("visaFeeAll", {sum: fmt(f.sum)})}${f.unknown ? ` <span class="small">${t("visaFeeAgeHint")}</span>` : ""} <span class="small">${t("visaFeeCenter")}</span></div>`;
 }
 // цена входа текстом: «тегін», «ақылы», «18 €», «4 000–6 000 Ft» (и для карточки, и для PDF кітапшы)
 function priceLabel(s, cityId) {
@@ -5911,29 +6088,31 @@ function priceLabel(s, cityId) {
 }
 const priceTag = (s, cityId) => `<span class="tag${s.p === 0 ? "" : " paid"}">${priceLabel(s, cityId)}</span>`;
 const usedPhotos = new Set();
+// место в плане: свёрнуто — фото, название, цена, время и предупреждения; нажали — история, факт и кнопки
 function spotRow(s, cityId, date) {
   usedPhotos.add(s.w);
   const mapUrl = mapsSearch(mapQ(s.w, cityId));
-  const hasStory = !!s.history;
-  return `<div class="spot-item">
-    <div class="spot-main">
+  const hasStory = !!s.history, vk = cityId + "|" + s.w;
+  return `<details class="spot-item">
+    <summary class="spot-main">
       <div class="pic">${imgTag(s.w, L(s.n), 250, CITIES[cityId].icon)}</div>
       <div>
         <div class="nm">${esc(L(s.n))}</div>
         <div class="meta">${s.p === undefined ? "" : priceTag(s, cityId)}${s.h ? `<span class="small">~${num(s.h)} ${t("hours")}</span>` : ""}</div>
         ${s.note ? `<div class="small" style="margin-top:3px">${esc(L(s.note))}</div>` : ""}
+        ${date ? spotFlagHTML(s.w, date) : ""}
+      </div>
+    </summary>
+    <div class="spot-more">
+      ${hasStory ? `<div class="sb"><p>${esc(L(s.history))}</p><div class="fx">💡 ${esc(L(s.fact))}</div>${s.tip ? `<p class="small" style="margin:8px 0 0">💬 ${esc(L(s.tip))}</p>` : ""}
+        <p class="small" style="margin:6px 0 0">${photoCredit(s.w)} · <a href="${esc(s.source)}" target="_blank" rel="noopener">${esc(hostOf(s.source))} ↗</a></p></div>` : ""}
+      <div class="spot-quick-bar">
+        <a class="pill-btn" href="${mapUrl}" target="_blank" rel="noopener">📍 ${t("openMap")}</a>
+        ${cityId ? `<button class="pill-btn${S.visited[vk] ? " accent" : ""}" data-visit="${esc(vk)}">${S.visited[vk] ? t("visitUndo") : t("visitDone")}</button>` : ""}
+        ${hasStory ? `<button class="pill-btn" data-open-story="${esc(s.storyId)}">📲 ${t("storyBtn")}</button><button class="pill-btn" data-open-place="${esc(s.storyId)}">📖 ${t("readHistory")}</button>` : ""}
       </div>
     </div>
-    ${date ? spotFlagHTML(s.w, date) : ""}
-    ${hasStory ? `<details class="story-inline"><summary>📖 ${t("historyLabel")} · 💡 ${t("factLabel")}</summary><div class="sb">
-      <p>${esc(L(s.history))}</p><div class="fx">💡 ${esc(L(s.fact))}</div>${s.tip ? `<p class="small" style="margin:8px 0 0">💬 ${esc(L(s.tip))}</p>` : ""}
-      <p class="small" style="margin:6px 0 0">${photoCredit(s.w)} · <a href="${esc(s.source)}" target="_blank" rel="noopener">${esc(hostOf(s.source))} ↗</a></p></div></details>` : ""}
-    <div class="spot-quick-bar">
-      ${hasStory ? `<button class="pill-btn accent" data-open-place="${esc(s.storyId)}">📖 ${t("readHistory")}</button><button class="pill-btn" data-open-story="${esc(s.storyId)}">📲 ${t("storyBtn")}</button>` : ""}
-      <a class="pill-btn" href="${mapUrl}" target="_blank" rel="noopener">📍 ${t("openMap")}</a>
-      ${cityId ? `<button class="pill-btn${S.visited[cityId + "|" + s.w] ? " accent" : ""}" data-visit="${esc(cityId + "|" + s.w)}">${S.visited[cityId + "|" + s.w] ? t("visitUndo") : t("visitDone")}</button>` : ""}
-    </div>
-  </div>`;
+  </details>`;
 }
 const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return u; } };
 function legLine(l) {
@@ -5975,7 +6154,7 @@ function renderResult() {
   const {parts, tot, travel} = calc(route, per);
   const r = rate(), d = S.days;
   const startDate = new Date(S.start + "T00:00:00");
-  let html = "", dayNo = 0, tickets = 0, unpriced = 0, pastCount = 0, visitedCount = 0;
+  let html = "", dayNo = 0, tickets = 0, unpriced = 0, pastCount = 0, visitedCount = 0, firstOpen = -1, shownN = 0;
   const plan = planTrip(route, per, startDate); S.plan = plan;
   $("#datesCard").innerHTML = datesCardHTML(plan);
   $("#weatherCard").innerHTML = weatherCardHTML(plan, route);
@@ -5984,8 +6163,10 @@ function renderResult() {
     plan.days.filter((x) => x.ci === ci).map((x) => x.day).forEach((day, i) => {
       const dDate = day.date, date = fmtDate(dDate), past = isPastDay(dDate);
       if (past) pastCount++;
-      const head =`<div class="dayhead"><b>${S.lang === "kk" ? `${dayNo + 1}-${t("day")}` : `${t("day")} ${dayNo + 1}`} · ${c.icon} ${esc(L(c.name))}</b><span>${date}</span></div>`;
-      let body = dayNotesHTML(dayNotes(id, dDate));
+      // день свёрнут: заголовок + короткий список мест; открыт по умолчанию только ближайший день
+      const preview = day.spots ? day.spots.filter((s) => S.showVisited || !S.visited[id + "|" + s.w]).map((s) => L(s.n)).join(" · ") : day.trip ? L(day.trip.n) : t("freeDay");
+      const head = `<summary class="dayhead"><span class="dh-l"><b>${S.lang === "kk" ? `${dayNo + 1}-${t("day")}` : `${t("day")} ${dayNo + 1}`} · ${c.icon} ${esc(L(c.name))}</b><small class="dh-prev">${esc(preview)}</small></span><span class="dh-r">${date}</span></summary>`;
+      let body = (day.light ? `<div class="lite">${t(ci === 0 ? "arrivalDay" : "transferDay")}</div>` : "") + dayNotesHTML(dayNotes(id, dDate));
       if (i === 0 && ci > 0) {
         const l = route.legs[ci - 1], prev = route.order[ci - 1];
         const transitUrl = "https://www.google.com/maps/dir/?api=1&origin=" + encodeURIComponent(CITIES[prev].name.en) + "&destination=" + encodeURIComponent(c.name.en) + "&travelmode=transit";
@@ -6002,28 +6183,42 @@ function renderResult() {
       } else if (day.trip) {
         body += `<div class="small" style="margin:2px 0 0">${t("tripDay")}</div>` + spotRow({w: day.trip.w, n: day.trip.n}, id, dDate);
       } else body += `<p class="muted" style="margin:6px 0 0">${t("freeDay")}</p>`;
-      if (!past || S.showPast) html += `<div class="card">${head}${body}</div>`;
+      if (!past || S.showPast) {
+        if (firstOpen < 0 && !past) firstOpen = dayNo;
+        shownN++;
+        const open = S.openDays ? S.openDays.has(dayNo) : dayNo === firstOpen;
+        html += `<details class="card day" data-day="${dayNo}" ${open ? "open" : ""}>${head}<div class="day-body">${body}</div></details>`;
+      }
       dayNo++;
     });
   });
-  const ctrl = pastCount || visitedCount ? `<div class="plan-ctrl">${pastCount ? `<button class="pill-btn" data-past-toggle>${S.showPast ? t("pastHide") : tf("pastShow", {n: pastCount})}</button>` : ""}${visitedCount ? `<button class="pill-btn" data-visited-toggle>${S.showVisited ? t("visitedHide") : tf("visitedShow", {n: visitedCount})}</button>` : ""}</div>` : "";
+  const allOpen = !!S.openDays && S.openDays.size >= shownN;
+  const ctrl = `<div class="plan-ctrl"><button class="pill-btn" data-days-all="${allOpen ? "0" : "1"}">${t(allOpen ? "daysClose" : "daysOpen")}</button>${pastCount ? `<button class="pill-btn" data-past-toggle>${S.showPast ? t("pastHide") : tf("pastShow", {n: pastCount})}</button>` : ""}${visitedCount ? `<button class="pill-btn" data-visited-toggle>${S.showVisited ? t("visitedHide") : tf("visitedShow", {n: visitedCount})}</button>` : ""}</div><p class="note tap-hint">${t("tapHint")}</p>`;
   $("#plan").innerHTML = ctrl + html;
-  const row = `<div class="row"><span>${money(tot[0] * r.KZT, tot[1] * r.KZT, "₸")}</span><span>${money(tot[0] * r.USD, tot[1] * r.USD, "$", true)}</span></div>`;
-  const all = S.people > 1 ? `<div class="row"><span>${S.people} × = ${money(tot[0] * S.people, tot[1] * S.people, "€")} ${t("forAll")}</span></div>` : "";
-  $("#total").innerHTML = `<div class="lbl">${t("totalLbl")} · ${d} ${t("days")}</div><div class="big">${money(tot[0], tot[1], "€")}</div>${row}${all}
+  // итог: сумма в выбранной валюте (по умолчанию тенге), рядом — две другие; маршрут и даты одной строкой
+  const others = CURS.filter((c) => c !== S.cur);
+  const row = `<div class="row">${others.map((c) => `<span>${moneyCur(tot[0], tot[1], c)}</span>`).join("")}</div>`;
+  const all = S.people > 1 ? `<div class="row"><span>${S.people} × = ${moneyCur(tot[0] * S.people, tot[1] * S.people, S.cur)} ${t("forAll")}</span></div>` : "";
+  const end = addDays(startDate, d - 1);
+  $("#total").innerHTML = `<div class="tot-head"><div class="lbl">${t("totalLbl")} · ${d} ${t("days")}</div>
+    <div class="cur-seg" role="group" aria-label="${esc(t("curLbl"))}">${CURS.map((c) => `<button data-cur="${c}" aria-pressed="${S.cur === c}">${CUR_INFO[c][0]}</button>`).join("")}</div></div>
+    <div class="big">${moneyCur(tot[0], tot[1], S.cur)}</div>${row}${all}
+    <div class="tot-route">${route.order.map((id, i) => `<span>${cityIcon(id)} ${esc(cityName(id))} <b>${per[i]}</b></span>`).join('<i>→</i>')}</div>
+    <div class="tot-meta">📅 ${fmtD(startDate)} – ${fmtD(end)} · ${peopleShort()}</div>
     <div class="note">${t("note")} ${r.fallback ? tf("rateFallback", {d: r.date}) : tf("rateNote", {d: r.date})}</div>`;
   $("#split").innerHTML = [["stay", "🏨"], ["food", "🍽️"], ["local", "🚇"], ["act", "🎟️"]].map(([k, e]) =>
-    `<div class="ln"><span>${e} ${t(k)}</span><b>${money(parts[k][0] / d, parts[k][1] / d, "€")}</b></div>`).join("") +
-    (route.legs.length ? `<div class="ln"><span>🚆 ${t("fareLine")}</span><b>${travel[1] ? money(travel[0], travel[1], "€") : "—"}</b></div>` : "") +
-    `<div class="ln"><span class="muted">${t("knownTicketSubtotal")}</span><b>~${fmt(tickets)} €</b></div>` +
+    `<div class="ln"><span>${e} ${t(k)}</span><b>${moneyCur(parts[k][0] / d, parts[k][1] / d, S.cur)}</b></div>`).join("") +
+    (route.legs.length ? `<div class="ln"><span>🚆 ${t("fareLine")}</span><b>${travel[1] ? moneyCur(travel[0], travel[1], S.cur) : "—"}</b></div>` : "") +
+    `<div class="ln"><span class="muted">${t("knownTicketSubtotal")}</span><b>~${moneyCur(tickets, tickets, S.cur)}</b></div>` +
     (unpriced ? `<p class="note">${tf("ticketsUnpriced", {n: unpriced})}</p>` : "");
   const surl = shareUrl();
   $("#shareCard").innerHTML = `<div class="h3">📲 ${t("shareTitle")}</div><p class="small" style="margin:0 0 10px;font-size:13px">${t("shareLinkText")}</p>
     <div class="share-route">${route.order.map(cityIcon).join(" → ")}</div>
-    <div class="share-btns">${surl ? `<button class="btn btn-primary" data-share-link>🔗 ${t("shareLinkBtn")}</button>
-      <a class="btn btn-wa" href="${esc(waUrl(tripMessage()))}" target="_blank" rel="noopener" data-ext>💬 ${t("shareWaBtn")}</a>` : ""}
-      <button class="btn btn-sun" data-book-pdf>📘 ${t(bookReadyNow() ? "bookReady" : "bookBtn")}</button>
-      <button class="btn btn-soft" data-open-trip-story>${t("shareBtn")}</button></div>
+    <div class="share-btns">${surl ? `<a class="btn btn-wa" href="${esc(waUrl(tripMessage()))}" target="_blank" rel="noopener" data-ext>💬 ${t("shareWaBtn")}</a>
+      <button class="btn btn-soft" data-share-link>🔗 ${t("shareLinkBtn")}</button>` : ""}
+      <button class="btn btn-soft" data-book-pdf>📘 ${t(bookReadyNow() ? "bookReady" : "bookBtn")}</button>
+      <button class="btn btn-soft" data-open-trip-story>${t("shareBtn")}</button>
+      ${surl ? `<button class="btn btn-soft" data-save-trip>${S.trips.some((x) => x.code === tripCode()) ? t("tripSavedBtn") : t("saveTrip")}</button>` : ""}</div>
     ${surl ? `<div class="share-url" id="shareUrl">${esc(surl)}</div>` : ""}`;
   $("#guides").innerHTML = route.order.map((id, i) => cityGuideHTML(id, i === 0)).join("");
   route.order.forEach(renderEat);
@@ -6621,7 +6816,8 @@ function bestOrder(days, dates) { // перебор порядка дней (д�
   }
   return best;
 }
-function planCity(cityId, nDays, firstDate) {
+// light = день прилёта из Казахстана или после переезда дольше 3 часов: в первый день города — на одно место меньше
+function planCity(cityId, nDays, firstDate, light) {
   const base = buildCityDays(cityId, nDays), dates = base.map((_, i) => addDays(firstDate, i));
   const days = bestOrder(base, dates).map((i) => ({...base[i], spots: base[i].spots ? base[i].spots.slice() : undefined}));
   // если день целиком переставить не помогло — меняем местами отдельные места между днями
@@ -6633,7 +6829,7 @@ function planCity(cityId, nDays, firstDate) {
         if (j === i || !days[j].spots || itemCost(s.w, dates[j])) continue;
         const ti = days[j].spots.findIndex((x) => !itemCost(x.w, dates[i]));
         if (ti >= 0) { const tmp = days[j].spots[ti]; days[j].spots[ti] = s; day.spots[si] = tmp; return; }
-        if (days[j].spots.length < 3) { days[j].spots.push(s); day.spots.splice(si, 1); return; }
+        if (days[j].spots.length < (S.pace || 3)) { days[j].spots.push(s); day.spots.splice(si, 1); return; }
       }
     });
   });
@@ -6650,6 +6846,10 @@ function planCity(cityId, nDays, firstDate) {
       moved.push({key: s.w, why: cl.text, from: dates[i], to: alt.w});
     });
   });
+  // день прилёта/переезда полегче: лишнее место убираем (оно не закрыто — просто не успеть после дороги)
+  const cap = Math.max(1, (S.pace || 3) - 1);
+  if (light && days[0] && days[0].spots && days[0].spots.length > cap) { days[0].spots = days[0].spots.slice(0, cap); days[0].light = true; }
+  else if (light && days[0]) days[0].light = true;
   // что перенесли: место было бы закрыто в исходный день, а теперь открыто
   base.forEach((day, i) => dayItems(day).forEach((k) => {
     const c = closureOn(k, dates[i]); if (!c || c.level === "partial") return;
@@ -6663,7 +6863,8 @@ function planTrip(route, per, start) {
   const out = [], moved = [];
   let n = 0;
   route.order.forEach((id, ci) => {
-    const p = planCity(id, per[ci], addDays(start, n));
+    const l = ci > 0 ? route.legs[ci - 1] : null;
+    const p = planCity(id, per[ci], addDays(start, n), ci === 0 || !!(l && l.h >= 3));
     p.moved.forEach((m) => moved.push({...m, cityId: id}));
     p.days.forEach((day, i) => { out.push({cityId: id, ci, i, date: day.date, day}); n++; });
   });
@@ -6888,7 +7089,7 @@ function visaTrip() {
 function visaMessage() {
   const v = visaTrip(), out = [t("visaMsgHello")];
   if (v) out.push(`${t("visaMsgTrip")}: ${fmtD(v.start)} – ${fmtD(v.end)} (${S.days} ${t("days")})`, `${t("visaMsgRoute")}: ${v.route.order.map(cityName).join(" → ")}`,
-    `${t("visaMsgCons")}: ${L(v.main.country)}`, `${t("visaMsgPeople")}: ${S.people}`);
+    `${t("visaMsgCons")}: ${L(v.main.country)}`, `${t("visaMsgPeople")}: ${peopleText()}`);
   else out.push(t("visaMsgNoPlan"));
   const link = shareUrl(); if (v && link) out.push(`${t("shareLinkLbl")}: ${link}`); // менеджер открывает тот же план одним нажатием
   out.push("", `— ${t("visaMsgFrom")}`);
@@ -6913,9 +7114,9 @@ function renderVisa() {
     const today = dayStart(new Date()), early = addMonths(v.start, -VISA.applyMaxMonths), late = addDays(v.start, -VISA.applyMinDays);
     const state = today > late ? `<div class="warn">⚠️ ${t("visaLate")}</div>` : today < early ? `<div class="ok">🗓 ${tf("visaTooEarly", {a: fmtD(early)})}</div>` : `<div class="ok">✅ ${t("visaNowOk")}</div>`;
     cells.push([`<div class="card"><div class="h3">🧳 ${t("visaTripTitle")}</div>
-      <p class="v-dates">${fmtD(v.start)} – ${fmtD(v.end)} · ${S.days} ${t("days")} · ${S.people} 👤</p>
+      <p class="v-dates">${fmtD(v.start)} – ${fmtD(v.end)} · ${S.days} ${t("days")} · ${peopleShort()}</p>
       ${v.list.map((e) => `<div class="ln"><span>${e.flag} ${esc(L(e.country))}</span><b>${e.days} ${t("days")}</b></div>`).join("")}
-      ${visaMainHTML(v)}<button class="back" data-view="plan">${t("visaEditPlan")}</button></div>`, 0]);
+      ${visaMainHTML(v)}${visaFeeHTML()}<button class="back" data-view="plan">${t("visaEditPlan")}</button></div>`, 0]);
     cells.push([`<div class="card"><div class="h3">🗓 ${t("visaWhenTitle")}</div><p class="v-big">${tf("visaWindow", {a: fmtD(early), b: fmtD(late)})}</p>${state}
       <p class="note">${t("visaAdvice")}</p><p class="note">${tf("visaProcess", {a: VISA.processDays, b: VISA.processMaxDays})}</p></div>`, 0]);
   } else {
@@ -6942,7 +7143,7 @@ function renderVisa() {
 function visaResultHTML() {
   const v = visaTrip(); if (!v) return "";
   return `<div class="h3">🛂 ${t("visaResultTitle")}</div>${visaMainHTML(v)}
-    <p class="note">${tf("visaWindow", {a: fmtD(addMonths(v.start, -VISA.applyMaxMonths)), b: fmtD(addDays(v.start, -VISA.applyMinDays))})}</p>
+    <p class="note">${tf("visaWindow", {a: fmtD(addMonths(v.start, -VISA.applyMaxMonths)), b: fmtD(addDays(v.start, -VISA.applyMinDays))})}</p>${visaFeeHTML()}
     <div class="v-btns" style="margin-top:10px">${waBtn(t("visaResultBtn"))}<button class="btn btn-soft" data-view="visa">${t("visaMore")}</button></div>`;
 }
 
@@ -6961,6 +7162,8 @@ const defaultStart = () => new Date(Date.now() + 30 * 864e5).toISOString().slice
 function tripCode() {
   if (S.tier === null || !TRIP_STYLE[S.style] || !S.cities.length || S.cities.some((id) => !TRIP_CODE[id])) return "";
   const p = [S.tier + TRIP_STYLE[S.style], S.cities.map((id) => TRIP_CODE[id]).join(""), "d" + S.days, "p" + S.people, S.start.replace(/-/g, "")];
+  if (S.kids.length) p.push("k" + S.kids.map((x) => (x === null ? "xx" : String(x).padStart(2, "0"))).join("")); // возраст детей по 2 знака, xx — не выбран
+  if (S.pace !== 3) p.push("t" + S.pace); // темп: 2 или 4 места в день (3 — по умолчанию, не пишем)
   if (S.manual && S.cities.length >= 2) p.push("o"); // свой порядок: старт — первый город, финиш — последний
   else {
     if (S.startCity && S.startCity !== S.cities[0] && S.cities.includes(S.startCity)) p.push("s" + TRIP_CODE[S.startCity]);
@@ -6970,7 +7173,7 @@ function tripCode() {
 }
 // код → поля плана или null; всё, что не узнали, отбрасываем (чужой город, неверная дата, лишние дни)
 function parseTripCode(code) {
-  const m = /^(\d)([cmx])-((?:[a-z]{2})+)-d(\d{1,2})-p(\d{1,2})-(\d{8})((?:-[se][a-z]{2}|-o)*)$/.exec(String(code || "").trim().toLowerCase());
+  const m = /^(\d)([cmx])-((?:[a-z]{2})+)-d(\d{1,2})-p(\d{1,2})-(\d{8})((?:-k(?:\d\d|xx){1,6}|-t[234]|-[se][a-z]{2}|-o)*)$/.exec(String(code || "").trim().toLowerCase());
   if (!m || +m[1] >= TIER_EMOJI.length) return null;
   const cities = [...new Set(m[3].match(/../g).map(codeCity).filter(Boolean))];
   if (!cities.length) return null;
@@ -6984,6 +7187,9 @@ function parseTripCode(code) {
     if (x[1] === "s") out.startCity = id; else { out.endCity = id; out.autoEnd = false; }
   });
   if (out.endCity === (out.startCity || cities[0])) { out.endCity = null; out.autoEnd = true; }
+  const k = /-k((?:\d\d|xx)+)/.exec(m[7]), tp = /-t([234])/.exec(m[7]);
+  out.kids = cleanKids(k ? k[1].match(/../g).map((x) => (x === "xx" ? null : +x)) : [], out.people);
+  out.pace = tp ? +tp[1] : 3;
   return out;
 }
 function shareUrl() {
@@ -7020,7 +7226,7 @@ function applyIncomingTrip() {
 function tripSummaryLines() {
   const v = visaTrip(); if (!v || S.tier === null) return [];
   const {tot} = calc(v.route, v.per);
-  return [`🧳 ${v.route.order.map(cityName).join(" → ")}`, `📅 ${fmtD(v.start)} – ${fmtD(v.end)} · ${S.days} ${t("days")} · ${S.people} 👤`,
+  return [`🧳 ${v.route.order.map(cityName).join(" → ")}`, `📅 ${fmtD(v.start)} – ${fmtD(v.end)} · ${S.days} ${t("days")} · ${peopleShort()}`, ...(S.kids.length ? [`👨‍👩‍👧 ${peopleText()}`] : []),
     `💶 ~${money(tot[0], tot[1], "€")} (${t("shareBudgetPer")})`];
 }
 const tripMessage = () => [t("tripMsgHello"), "", ...tripSummaryLines(), `🔗 ${shareUrl()}`, "", `— ${t("visaMsgFrom")}`].join("\n");
@@ -7060,7 +7266,7 @@ function itinerary() {
   const head = [
     ["Applicant", (S.vname || "").trim().toUpperCase() || "________________________"],
     ["Dates", `${enDate(v.start)} - ${enDate(v.end)} (${S.days} days)`],
-    ["Travellers", String(S.people)],
+    ["Travellers", S.kids.length ? `${adultsN()} adult${adultsN() > 1 ? "s" : ""} + ${S.kids.length} child${S.kids.length > 1 ? "ren" : ""} (age${S.kids.length > 1 ? "s" : ""} ${S.kids.map((x) => (x === null ? "?" : x)).join(", ")})` : String(S.people)],
     ["Main destination", `${v.main.country.en} (${v.tie ? "country of first entry" : `${v.main.days} of ${S.days} days`})`],
     ["Route", v.route.order.map((id) => `${CITIES[id].name.en} (${CITIES[id].country.en})`).join(" -> ")]
   ];
@@ -7206,7 +7412,7 @@ function bookWriter() {
 function bookCover(B, v, plan, ims) {
   const {W, M} = BK, ctx = B.ctx, CW = B.CW, r = rate(), {tot} = calc(v.route, v.per);
   const route = v.route.order.map(cityName).join(" → ");
-  const dates = `${fmtD(v.start)} – ${fmtD(v.end)} · ${S.days} ${t("days")} · ${S.people} ${plural(S.people, t("bookPeople"))}`;
+  const dates = `${fmtD(v.start)} – ${fmtD(v.end)} · ${S.days} ${t("days")} · ${S.kids.length ? peopleText() : `${S.people} ${plural(S.people, t("bookPeople"))}`}`;
   const url = shareUrl(), linkTx = `🔗 ${t("bookOpenLink")} ↗`;
   // шапка в цветах приложения: ночной синий, бирюзовое кольцо и солнце; высота — по тексту
   const HB = Math.max(196, 40 + 10.5 * 1.45 + 6 + B.height(t("bookTitle"), 30, 800, CW - 110, true) + 4 + B.height(route, 14, 700, CW - 70) + B.height(dates, 11, 400, CW - 70) +
@@ -7479,15 +7685,17 @@ function renderChecks() {
   }
 }
 function renderBar() {
-  $("#bar").classList.toggle("hidden", S.view !== "plan" && S.view !== "visa");
+  // внизу: «Показать план» на шаге выбора; WhatsApp — на визе и на готовом плане (менеджер получает весь план ссылкой)
+  $("#bar").classList.toggle("hidden", !["plan", "visa", "result"].includes(S.view));
   $("#go").classList.toggle("hidden", S.view !== "plan");
-  const wa = $("#barWa"); wa.classList.toggle("hidden", S.view !== "visa");
+  const wa = $("#barWa"); wa.classList.toggle("hidden", S.view !== "visa" && S.view !== "result");
   if (S.view === "visa") { wa.href = waUrl(visaMessage()); wa.textContent = t("visaBarBtn"); }
+  if (S.view === "result") { wa.href = waUrl(tripMessage()); wa.textContent = "💬 " + t("shareWaBtn"); }
   const ok = S.tier !== null && S.style && S.cities.length > 0;
   $("#go").disabled = !ok; $("#go").textContent = ok ? t("go") : t("pick");
 }
 function render() {
-  renderTexts(); renderTabs();
+  renderTexts(); renderTabs(); renderBnav();
   ["plan", "result", "visa", "trip", "guide", "phrases", "check", "prayer"].forEach((v) => $("#view-" + v).classList.toggle("hidden", S.view !== v));
   if (S.view === "plan") renderPlanner();
   if (S.view === "visa") renderVisa();
@@ -7498,6 +7706,34 @@ function render() {
   if (S.view === "check") renderChecks();
   if (S.view === "prayer") renderPrayer();
   renderBar();
+}
+/* ---------- Нижнее меню (телефон): План · Виза · В поездке · Ещё ---------- */
+const MORE_VIEWS = [["guide", "tGuide", "📖"], ["phrases", "tPhrases", "🗣️"], ["check", "tCheck", "✅"], ["prayer", "tPrayer", "🕌"]];
+function renderBnav() {
+  const cur = S.view === "result" ? "plan" : S.view, inMore = MORE_VIEWS.some(([v]) => v === cur);
+  $("#bnav").innerHTML = [["plan", "tPlan", "🗺️"], ["visa", "tVisa", "🛂"], ["trip", "tTrip", "🧳"]].map(([v, k, ic]) =>
+    `<button data-view="${v}" aria-current="${cur === v ? "page" : "false"}"><span class="bi" aria-hidden="true">${ic}</span><span class="bl">${t(k)}</span></button>`).join("") +
+    `<button data-more aria-current="${inMore ? "page" : "false"}" aria-haspopup="dialog"><span class="bi" aria-hidden="true">☰</span><span class="bl">${t("more")}</span></button>`;
+}
+function openMore() {
+  openModal(`<div class="modal-head"><b>${t("more")}</b><button class="modal-close" data-close-modal aria-label="Close">✕</button></div>
+    <div class="modal-body more-list">${MORE_VIEWS.map(([v, k, ic]) => `<button class="more-item" data-view="${v}" aria-current="${S.view === v ? "page" : "false"}"><span aria-hidden="true">${ic}</span>${t(k)}<i aria-hidden="true">›</i></button>`).join("")}</div>`);
+}
+/* ---------- «Мои поездки»: код плана в памяти телефона ---------- */
+function saveTrip() {
+  const code = tripCode(); if (!code) return;
+  if (S.trips.some((x) => x.code === code)) { toast(t("tripSavedAlready")); return; }
+  S.trips.unshift({code, at: Date.now()}); S.trips = S.trips.slice(0, 10); store.set("trips", S.trips);
+  toast(t("tripSaved")); renderResult();
+}
+function myTripsHTML() {
+  const rows = S.trips.map((x, i) => {
+    const p = parseTripCode(x.code); if (!p) return "";
+    const kids = p.kids.length ? ` + ${p.kids.length} 🧒` : "";
+    return `<div class="mt-row"><button class="mt-open" data-trip-open="${i}"><b>${p.cities.map(cityIcon).join(" ")} ${esc(p.cities.map(cityName).join(", "))}</b>
+      <small>📅 ${fmtD(parseISO(p.start))} · ${p.days} ${t("days")} · ${p.people - p.kids.length} 👤${kids}</small></button><button class="mt-del" data-trip-del="${i}" aria-label="${esc(t("delTrip"))}">✕</button></div>`;
+  }).join("");
+  return rows ? `<section class="card my-trips"><div class="h3">⭐ ${t("myTrips")}</div>${rows}<p class="note">${t("myTripsHint")}</p></section>` : "";
 }
 let audio = null;
 function speak(text, tl, btn) {
@@ -7528,12 +7764,18 @@ document.addEventListener("click", (e) => {
   if (b.hasAttribute("data-visa-copy")) { copyText(itineraryText(), b, null); return; }
   if (b.hasAttribute("data-share-link")) { haptic(); shareTrip(b); return; }
   if (b.hasAttribute("data-book-pdf")) { haptic(); b.classList.remove("pulse"); bookPdf(b); return; }
+  if (b.dataset.cur) { S.cur = b.dataset.cur; store.set("cur", S.cur); haptic(); renderResult(); return; }
+  if (b.dataset.daysAll) { S.openDays = new Set(b.dataset.daysAll === "1" ? [...document.querySelectorAll("#plan details.day")].map((x) => +x.dataset.day) : []); haptic(); renderResult(); return; }
+  if (b.hasAttribute("data-save-trip")) { haptic(); saveTrip(); return; }
+  if (b.dataset.tripOpen) { const p = parseTripCode((S.trips[+b.dataset.tripOpen] || {}).code); if (!p) return; Object.assign(S, p); S.openDays = null; savePlan(); S.view = "result"; haptic(); render(); window.scrollTo(0, 0); return; }
+  if (b.dataset.tripDel) { S.trips.splice(+b.dataset.tripDel, 1); store.set("trips", S.trips); haptic(); render(); return; }
+  if (b.hasAttribute("data-more")) { haptic(); openMore(); return; }
   if (b.hasAttribute("data-install")) { if (installEvt) { installEvt.prompt(); installEvt = null; } renderInstall(); return; }
   if (b.hasAttribute("data-install-hide")) { store.set("instHidden", true); renderInstall(); return; }
   if (b.dataset.cvCur) { S.cv.cur = b.dataset.cvCur; store.set("cvCur", S.cv.cur); haptic(); renderTrip(); return; }
   if (b.dataset.cvN) { S.cv.amount = b.dataset.cvN; const inp = $("#cvAmount"); if (inp) inp.value = S.cv.amount; $("#cvOut").innerHTML = cvOutHTML(); haptic(); return; }
   if (b.dataset.lang) { S.lang = b.dataset.lang; store.set("lang", S.lang); render(); return; }
-  if (b.dataset.view) { S.view = b.dataset.view; haptic(); render(); window.scrollTo(0, 0); return; }
+  if (b.dataset.view) { if (!$("#modalBackdrop").classList.contains("hidden")) closeModal(); S.view = b.dataset.view; haptic(); render(); window.scrollTo(0, 0); return; }
   if (b.dataset.guideCity !== undefined) { S.guideCity = b.dataset.guideCity; renderGuide(); return; }
   if (b.dataset.tier) S.tier = +b.dataset.tier;
   else if (b.dataset.style) S.style = b.dataset.style;
@@ -7543,6 +7785,13 @@ document.addEventListener("click", (e) => {
     else { S.cities.push(id); if (S.days < S.cities.length) S.days = nextAvailableDays(S.cities.length); }
   }
   else if (b.dataset.routeMode) { S.manual = b.dataset.routeMode === "manual"; }
+  else if (b.dataset.pace) { S.pace = +b.dataset.pace; }
+  else if (b.dataset.ppl) {
+    const [w, d] = b.dataset.ppl.split(":"), step = +d;
+    if (w === "a") { if (adultsN() + step < 1 || S.people + step > 10) return; S.people += step; }
+    else if (step > 0) { if (S.kids.length >= 6 || S.people >= 10) return; S.kids.push(null); S.people++; }
+    else { if (!S.kids.length) return; S.kids.pop(); S.people--; }
+  }
   else if (b.dataset.move) {
     const [id, dir] = b.dataset.move.split(":"), i = S.cities.indexOf(id), j = i + Number(dir);
     if (i < 0 || j < 0 || j >= S.cities.length) return;
@@ -7558,11 +7807,19 @@ document.addEventListener("click", (e) => {
   else if (b.dataset.prCity) { S.prCity = b.dataset.prCity; render(); return; }
   else if (b.dataset.eat) { const [id, k] = b.dataset.eat.split(":"); S.eatTab[id] = k; renderEat(id); return; }
   else if (b.dataset.say) { const p = PHRASES[S.phLang]; speak(p.list[+b.dataset.say][1], p.tl, b); return; }
-  else if (b.id === "go") { S.view = "result"; haptic(); render(); window.scrollTo(0, 0); return; }
+  else if (b.id === "go") { S.view = "result"; S.openDays = null; haptic(); render(); window.scrollTo(0, 0); return; }
   else if (b.id === "back") { S.view = "plan"; render(); return; }
   else return;
   haptic(); savePlan(); render();
 });
+// какие дни плана открыты — запоминаем, чтобы перерисовка (отметка «был», валюта) их не сворачивала
+document.addEventListener("toggle", (e) => {
+  if (!e.target.matches || !e.target.matches("#plan details.day")) return;
+  const all = [...document.querySelectorAll("#plan details.day")], open = all.filter((x) => x.open);
+  S.openDays = new Set(open.map((x) => +x.dataset.day));
+  const btn = document.querySelector("[data-days-all]"), full = open.length === all.length;
+  if (btn) { btn.dataset.daysAll = full ? "0" : "1"; btn.textContent = t(full ? "daysClose" : "daysOpen"); }
+}, true);
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modalBackdrop").classList.contains("hidden")) closeModal(); });
 document.addEventListener("input", (e) => {
   if (e.target.id === "guideSearch") { S.guideQuery = e.target.value; $("#guideCards").innerHTML = guideCardsHTML(); return; }
@@ -7573,7 +7830,7 @@ document.addEventListener("input", (e) => {
 });
 document.addEventListener("change", (e) => {
   if (e.target.id === "start") { S.start = e.target.value || S.start; savePlan(); }
-  if (e.target.id === "people") { S.people = Math.max(1, Math.min(10, +e.target.value || 1)); savePlan(); }
+  if (e.target.dataset.kid !== undefined) { const v = e.target.value; S.kids[+e.target.dataset.kid] = v === "" ? null : +v; savePlan(); return; }
   if (e.target.dataset.chk !== undefined) { S.checks[e.target.dataset.chk] = e.target.checked; store.set("checks", S.checks); renderChecks(); }
   if (e.target.dataset.vdoc !== undefined) { S.vdocs[e.target.dataset.vdoc] = e.target.checked; store.set("vdocs", S.vdocs); $("#vdocCount").textContent = `${visaDocsDone()}/${VISA.docs.length}`; }
   if (e.target.id === "vpIssued" || e.target.id === "vpExpires") { S.passport[e.target.id === "vpIssued" ? "issued" : "expires"] = e.target.value; $("#vpResult").innerHTML = passportResultHTML(); }
@@ -7596,7 +7853,7 @@ async function loadRate() {
 // для тестов и отладки (console): window.QZ.optimizeRoute(["vienna","rome"], "vienna", null)
 window.QZ = {optimizeRoute, allocateDays, pathHours, S, render, visaTrip, visaMessage, itineraryText, makeItineraryPdf, photoSlug, openStoryStudio, stBlob,
   easterDate, closureOn, holidayOn, dayNotes, planCity, planTrip, cvOutHTML, renderTrip, prayerTimes, qiblaDeg, prayerNear, renderPrayer,
-  TRIP_CODE, tripCode, parseTripCode, shareUrl, tripMessage, makeBookPdf};
+  TRIP_CODE, tripCode, parseTripCode, shareUrl, tripMessage, makeBookPdf, peopleText, visaFeeAll, saveTrip, buildCityDays};
 if (tg) { try { tg.ready(); tg.expand(); } catch (e) {} }
 // тема: синхронизируем цвет шапки браузера/Telegram; пока клиент сам не выбрал — следуем за телефоном и Telegram
 setTheme(curTheme(), false);
