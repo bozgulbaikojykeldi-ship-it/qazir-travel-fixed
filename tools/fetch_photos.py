@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Скачивает фото из PHOTOS (src/index.src.html) с Wikimedia и готовит файлы для сайта.
+"""Готовит фото из PHOTOS (src/index.src.html) для сайта: скачивает с Wikimedia или берёт готовый файл с диска.
 
   photos/<slug>.webp    — большой кадр: обложка во всю ширину и сторис 1080x1920;
   photos/m/<slug>.webp  — средний кадр для карточек (обложки городов и места с историей).
@@ -9,12 +9,18 @@
   python3 tools/fetch_photos.py --better         ещё и те, что можно взять крупнее, чем лежат сейчас
   python3 tools/fetch_photos.py --all            перекачать все
   python3 tools/fetch_photos.py "Colosseum" ...  только эти ключи PHOTOS (после замены файла в PHOTOS)
+  python3 tools/fetch_photos.py "Paris (story)=eiffel.jpg" ...   взять снимок из файла на диске (фото с Flickr, свои фото)
   --contact=<сайт или e-mail>                    добавить к запросам, как с вами связаться (см. ниже)
 Потом: сборка (build.sh / build.ps1). Превью в src/thumbs.html для новых фото скрипт обновит сам.
 
 Wikimedia просит программы сообщать, как связаться с их владельцем; без этого отдаёт лишь несколько файлов в минуту
 (ответ 429). Скрипт в любом случае ждёт столько, сколько она просит, но с --contact работает быстрее.
 Контакт уходит только на upload.wikimedia.org и нигде не сохраняется.
+
+Запись в PHOTOS: у фото с Wikimedia есть p (каталог файла на сервере), у фото с Flickr вместо него u (страница снимка) —
+такие файлы скрипт не качает, их скачивают со страницы и передают через «ключ=файл». w и h — размер оригинала.
+Ключ «Paris (story)» — отдельный вертикальный снимок для сторис: он нужен там, где обычное фото места
+для кадра 9:16 слишком маленькое или плохо обрезается. Нет такого ключа — в сторис идёт обычное фото.
 
 Фото никогда не увеличиваем: растянутый снимок хуже честного маленького.
 Имя файла (slug) считается так же, как в приложении: функция photoSlug() в src/index.src.html.
@@ -29,6 +35,7 @@ OUT = os.path.join(ROOT, "photos")
 MID = os.path.join(OUT, "m")
 UA = "static-travel-guide-photo-fetch/2.0"
 WIDTHS = (960, 1280, 1920, 3840)  # Wikimedia отдаёт только стандартные ширины (иначе 400/429)
+STORY = " (story)"  # «Paris (story)»: отдельный снимок для сторис, на карточках его нет
 Image.MAX_IMAGE_PIXELS = 300_000_000
 
 
@@ -51,6 +58,11 @@ console.log(JSON.stringify({big:[...big], photos:m.exports.PHOTOS}));'''
     return d["photos"], set(d["big"])
 
 
+def for_story(key, photos, big):
+    """Нужен ли кадр во весь экран сторис: снимку «… (story)» и тем местам, у которых отдельного снимка нет."""
+    return key.endswith(STORY) or (key in big and key + STORY not in photos)
+
+
 def target(w, h, story):
     """До какого размера уменьшать. Сторис 1080x1920 вырезается по высоте, поэтому ей нужны 1920 px в высоту."""
     k = min(max(1920 / h, 1080 / w), 3200 / max(w, h), 1) if story else min(1920 / max(w, h), 1)
@@ -67,12 +79,12 @@ def url(p, need):
     return base + p["p"] + "/" + name
 
 
-def get(u, tries=40):
-    """Одно фото. На «429 Too many requests» ждём столько, сколько просит Wikimedia, и пробуем снова."""
+def get(u, patience=3600):
+    """Одно фото. На «429 Too many requests» ждём столько, сколько просит Wikimedia, но не дольше часа на фото."""
     if not shutil.which("curl"):
         sys.exit("Нужен curl")
-    err = ""
-    for a in range(tries):
+    waited = 0
+    while True:
         with tempfile.TemporaryDirectory() as d:
             body, head = os.path.join(d, "b"), os.path.join(d, "h")
             r = subprocess.run(["curl", "-sS", "-L", "-A", UA, "--max-time", "180", "-D", head, "-o", body, "-w", "%{http_code}", u], capture_output=True, text=True)
@@ -80,12 +92,14 @@ def get(u, tries=40):
             if code == "200":
                 return open(body, "rb").read()
             err = code + " " + r.stderr.strip()[:80]
-            if code in ("400", "403", "404"):
-                break
             h = open(head, encoding="latin-1").read() if os.path.exists(head) else ""
         m = re.search(r"^retry-after:\s*(\d+)", h, re.I | re.M)
-        time.sleep(min(int(m[1]) if m else 10, 120) + min(a, 10) + random.random() * 2)
-    raise RuntimeError(err)
+        pause = (int(m[1]) if m else 15) + random.random() * 3
+        if code in ("400", "403", "404") or waited + pause > patience:
+            raise RuntimeError(err)
+        if pause > 60:
+            print(f"  Wikimedia просит подождать {round(pause / 60)} мин (быстрее — с --contact=…)", flush=True)
+        time.sleep(pause); waited += pause
 
 
 def save(im, path, limit_kb, q0=78):
@@ -117,7 +131,8 @@ def bump_media():
 
 def main():
     args = sys.argv[1:]
-    names = [a for a in args if not a.startswith("--")]
+    files = dict(a.split("=", 1) for a in args if "=" in a and not a.startswith("--"))  # «ключ=файл на диске»
+    names = [a for a in args if not a.startswith("--") and "=" not in a] + list(files)
     contact = next((a.split("=", 1)[1].strip() for a in args if a.startswith("--contact=")), "")
     if contact:
         global UA
@@ -130,10 +145,17 @@ def main():
     unknown = [n for n in names if n not in photos]
     if unknown:
         sys.exit("Нет в PHOTOS: " + ", ".join(unknown))
+    by_hand = [n for n in names if n not in files and not photos[n].get("p")]
+    if by_hand:
+        sys.exit("Эти фото не с Wikimedia: скачайте со страницы снимка и укажите «ключ=файл»: " + ", ".join(by_hand))
     done, failed, replaced = [], [], 0
     for key, p in photos.items():
         dst = os.path.join(OUT, slug(key) + ".webp"); there = os.path.exists(dst)
-        want = target(p["w"], p["h"], key in big)
+        story = for_story(key, photos, big); want = target(p["w"], p["h"], story)
+        if not p.get("p") and key not in files:
+            if not there:
+                print("НЕТ ФАЙЛА:", key, "—", p.get("u")); failed.append(key)
+            continue
         if names:
             todo = key in names
         elif there and "--all" not in args:
@@ -143,14 +165,18 @@ def main():
         if not todo:
             continue
         try:
-            im = ImageOps.exif_transpose(Image.open(io.BytesIO(get(url(p, want[0]))))).convert("RGB")
+            raw = os.path.expanduser(files[key]) if key in files else io.BytesIO(get(url(p, want[0])))
+            im = ImageOps.exif_transpose(Image.open(raw)).convert("RGB")
+            if abs(im.width / im.height / (p["w"] / p["h"]) - 1) > 0.02:
+                raise ValueError(f"пропорции {im.width}x{im.height} не те, что в PHOTOS: {p['w']}x{p['h']}")
         except Exception as e:  # noqa: BLE001
-            print("НЕ СКАЧАНО:", key, "—", e, flush=True); failed.append(key); continue
+            print("НЕ ВЫШЛО:", key, "—", e, flush=True); failed.append(key); continue
         im.thumbnail(want, Image.LANCZOS)
-        save(im, dst, 950 if key in big else 600)
+        save(im, dst, 950 if key in big or story else 600)
         replaced += there; done.append(key)
         print(f"{slug(key)}.webp {im.width}x{im.height} {os.path.getsize(dst) // 1024} KB", flush=True)
-        time.sleep(2)
+        if key not in files:
+            time.sleep(2)
     has = lambda d, key: os.path.exists(os.path.join(d, slug(key) + ".webp"))
     with ProcessPoolExecutor() as pool:
         list(pool.map(make_mid, [key for key in big if has(OUT, key) and (key in done or not has(MID, key))]))
@@ -160,7 +186,7 @@ def main():
         sys.path.insert(0, os.path.join(ROOT, "tools"))
         from make_thumbs import update
         update(done)
-    print(f"готово: скачано {len(done)}, ошибок {len(failed)}, всего в PHOTOS {len(photos)}")
+    print(f"готово: фото {len(done)}, ошибок {len(failed)}, всего в PHOTOS {len(photos)}")
     if failed:
         sys.exit(1)
 

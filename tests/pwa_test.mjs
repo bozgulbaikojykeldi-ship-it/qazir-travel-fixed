@@ -35,8 +35,20 @@ check("после первого открытия сохранены стран�
 await page.evaluate(() => { QZ.S.lang = "ru"; QZ.S.cities = ["vienna", "rome"]; QZ.S.view = "result"; QZ.render(); window.scrollTo(0, 600); });
 const pic = await page.evaluate(async () => { const u = "photos/" + QZ.photoSlug("Colosseum") + ".webp"; await (await fetch(u)).blob(); await new Promise((r) => setTimeout(r, 300)); return u; });
 
+// сторис: у Праги для вертикального кадра есть отдельный снимок
+const story = (id) => page.evaluate(async (id) => {
+  const el = document.querySelector("#toast"); el.textContent = "";
+  QZ.openStoryStudio({type: "city", id}); const st = QZ.S.st; for (let i = 0; i < 60; i++) { await new Promise((r) => setTimeout(r, 100)); if (!st.img || document.querySelector("#stLoad").classList.contains("hidden")) { if (st.img && i > 2) break; } }
+  return {shot: st.shot, h: st.img && st.img.naturalHeight, said: el.textContent, blob: ((await QZ.stBlob()) || {}).size || 0, miss: T[QZ.S.lang].stLoadFail};
+}, id);
+const on = await story("prague"); await page.evaluate(async () => { await (await fetch("photos/" + QZ.photoSlug("Paris") + ".webp")).blob(); await new Promise((r) => setTimeout(r, 300)); });
+check("сторис: для вертикального кадра берётся отдельный снимок", on.shot === "Prague (story)" && on.h >= 1900, JSON.stringify(on));
+
 await ctx.setOffline(true); await page.goto(HOME).catch(() => {});
 check("без интернета приложение открывается", await isApp());
+const seen = await story("prague"), part = await story("paris"), none = await story("munich");
+check("без интернета сторис: сохранённый снимок, иначе обычное фото места, а если нет и его — честное сообщение",
+  seen.shot === "Prague (story)" && seen.h >= 1900 && !seen.said && part.shot === "Paris" && part.h > 600 && !part.said && none.said === none.miss && [seen, part, none].every((x) => x.blob > 20000), JSON.stringify([seen, part, none]));
 const off = await page.evaluate(async (u) => { await document.fonts.ready; const im = new Image(); im.src = u; const ok = await im.decode().then(() => im.naturalWidth > 500, () => false); document.querySelector('[data-lang="kk"]').click(); await document.fonts.load("16px Onest", "Ә"); return {font: document.fonts.check("16px Onest", "Әқ"), photo: ok, faces: [...document.fonts].filter((f) => /Onest/.test(f.family) && f.status === "loaded").length}; }, pic);
 check("без интернета есть шрифт с казахскими буквами", off.font && off.faces >= 2, JSON.stringify(off));
 check("без интернета видно уже просмотренное фото", off.photo);

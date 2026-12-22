@@ -2,7 +2,7 @@
 """Встроенные превью (WebP, base64) в src/thumbs.html — их видно сразу и без интернета.
 
 Берёт фото из photos/<slug>.webp (их скачивает tools/fetch_photos.py; он же сам обновляет превью новых фото).
-Размер: 420x280 для обложек городов и мест с историей, 240x160 — для остальных.
+Размер: 420x280 для обложек городов и мест с историей, 180x320 для снимков «… (story)», 240x160 — для остальных.
 Кадр: если у фото в PHOTOS есть поле f ("50% 30%"), при обрезке держим на виду эту часть снимка.
 
 Запуск из папки проекта:
@@ -15,7 +15,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from fetch_photos import data, slug  # noqa: E402
+from fetch_photos import STORY, data, slug  # noqa: E402
 
 THUMBS = os.path.join(ROOT, "src", "thumbs.html")
 ROW = re.compile(r'^\s*("(?:[^"\\]|\\.)*"): "(data:image/webp;base64,[^"]*)",?$', re.M)
@@ -48,7 +48,8 @@ def update(keys=(), redo_all=False):
         f = os.path.join(ROOT, "photos", slug(key) + ".webp")
         if redo_all or key in keys or key not in have:
             if os.path.exists(f):
-                have[key] = thumb(f, (420, 280) if key in big else (240, 160), focus(p)); made += 1
+                size = (180, 320) if key.endswith(STORY) else (420, 280) if key in big else (240, 160)
+                have[key] = thumb(f, size, focus(p)); made += 1
             elif key not in have:
                 missing.append(key); continue
         rows.append(f"{json.dumps(key, ensure_ascii=False)}: \"{have[key]}\"")

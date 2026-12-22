@@ -1,5 +1,5 @@
 // Ошибки, найденные при обновлении 2026-12-22, — чтобы не вернулись: дата идущей поездки, память телефона,
-// «Назад» и окна, чужая ссылка поверх своего плана, свой порядок городов, перевод цен, праздники Нидерландов.
+// «Назад» и окна, чужая ссылка поверх своего плана, свой порядок городов, перевод цен, праздники Нидерландов, надпись в сторис.
 // Запуск из папки проекта: node tests/regress_test.mjs   (сеть закрыта)
 import pw from "playwright";
 const {chromium} = pw;
@@ -111,6 +111,21 @@ const tests = [
     await p.click("#go", {timeout: 500}).catch(() => {});
     const dump = await p.evaluate(() => JSON.stringify([{...localStorage}, {...sessionStorage}, location.href, document.cookie, QZ.shareUrl(), QZ.tripMessage ? QZ.tripMessage() : ""]));
     check("даты паспорта и имя не попадают в память телефона, ссылку и сообщение", !/2020-01-10|2030-01-09|IVANOV/i.test(dump));
+  },
+  async () => { // надпись «от руки» в сторис: длинные названия обрезались о край, если рукописный шрифт не загрузился
+    const p = await phone();
+    const r = await p.evaluate(async () => {
+      const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; const g = cv.getContext("2d", {willReadFrequently: true}), out = {};
+      const px = (st, on) => { st.script = on; stRender(cv); return g.getImageData(0, 0, 1080, 1920).data.slice(); };
+      // края надписи — по самим пикселям: сравниваем картинку с надписью и без неё
+      const edges = (st) => { const a = px(st, false), b = px(st, true); let l = 1080, r = -1; for (let i = 0, k = 0; i < a.length; i += 4, k++) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 120) { const x = k % 1080; if (x < l) l = x; if (x > r) r = x; } return [l, r]; };
+      for (const id of ["florence", "budapest", "barcelona", "amsterdam"]) { QZ.openStoryStudio({type: "city", id}); S.st.bg = "dark"; out[id] = edges(S.st); }
+      S.st.scriptText = "Ш".repeat(30); out.long = edges(S.st);
+      S.st.scriptText = "Рим"; S.st.sdx = 3000; out.dragged = edges(S.st); S.st.sdx = -3000; out.left = edges(S.st);
+      return out;
+    });
+    const bad = Object.entries(r).filter(([, [l, x]]) => !(l > 5 && x < 1075 && x > l));
+    check("сторис: надпись «от руки» целиком в кадре — длинные города, 30 букв, перетаскивание за край", !bad.length, JSON.stringify(bad.length ? r : ""));
   }
 ];
 // по 4 «телефона» сразу: независимые проверки идут параллельно

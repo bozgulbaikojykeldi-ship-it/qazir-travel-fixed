@@ -1199,7 +1199,7 @@ textarea.st-input{resize:vertical;min-height:120px}
    3. TRAVEL       — матрица времени в пути между городами
    4. RETURN_FLIGHTS — как улететь обратно в Алматы/Астану (ПРОВЕРИТЬ!)
    5. CITIES       — все данные городов в одной структуре
-   6. PHOTOS       — проверенные фото Wikimedia Commons (автор, лицензия)
+   6. PHOTOS       — проверенные фото Wikimedia Commons и Flickr (автор, лицензия)
    7. PHRASES, CHECKS — разговорник и чек-лист
    ===================================================================== */
 
@@ -4487,22 +4487,23 @@ const CITIES = {
   }
 };
 
-/* 6. ФОТО (Wikimedia Commons, свободные лицензии). Ключ = название статьи Wikipedia (spot.w / city.photoKey).
+/* 6. ФОТО (Wikimedia Commons и Flickr, свободные лицензии). Ключ = название статьи Wikipedia (spot.w / city.photoKey).
    Все файлы проверены через API 2026-11-15: существуют, JPEG, ширина ≥ 1200 px.
    URL строится в приложении (wmUrl): https://upload.wikimedia.org/wikipedia/commons/thumb/<p>/<file>/<ширина>px-<file>,
    только стандартные ширины Wikimedia (250 для миниатюр, 1280 для обложек). p — каталог файла на сервере.
    author/license — для блока «Фото и источники». */
 const PHOTOS = {
-  "Vienna": {file: "Karlskirche Abendsonne 1.jpg", p: "commons/3/39", w: 8724, h: 5816, author: "Thomas Ledl", license: "CC BY-SA 4.0"},
+  "Vienna": {file: "Belweder w Wiedniu, 20210727 1915 0418.jpg", p: "commons/b/b6", w: 4344, h: 2552, author: "Jakub Hałun", license: "CC BY-SA 4.0", f: "50% 50%"},
   "Schönbrunn Palace": {file: "Wien - Schloss Schönbrunn.JPG", p: "commons/c/c9", w: 5650, h: 3860, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
   "St. Stephen's Cathedral, Vienna": {file: "Wien - Stephansdom (1).JPG", p: "commons/d/dd", w: 2625, h: 3937, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
   "Hofburg": {file: "Wien - Neue Hofburg.JPG", p: "commons/3/31", w: 5050, h: 2220, author: "C.Stadler/Bwag", license: "CC BY-SA 3.0 at"},
+  "Hofburg (story)": {file: "Hofburg", u: "https://www.flickr.com/photos/92496717@N00/2472051640/", w: 3504, h: 2336, author: "zoonabar", license: "CC BY 2.0", f: "75% 50%"},
   "Belvedere, Vienna": {file: "Schloss Belvedere Sept 2020 1.jpg", p: "commons/f/fe", w: 5464, h: 3640, author: "Kasa Fue", license: "CC BY-SA 4.0"},
   "Kunsthistorisches Museum": {file: "Maria-Theresien-Platz Kunsthistorisches Museum Wien 2010.jpg", p: "commons/0/00", w: 3888, h: 2592, author: "Manfred Werner - Tsui", license: "CC BY-SA 3.0"},
   "MuseumsQuartier": {file: "MuseumsQuartier Wien Sept 2020 1.jpg", p: "commons/0/06", w: 5464, h: 3640, author: "Kasa Fue", license: "CC BY-SA 4.0"},
   "Naschmarkt": {file: "Wien - Naschmarkt.JPG", p: "commons/d/dc", w: 4961, h: 2048, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
   "Prater": {file: "Wien Riesenrad.jpg", p: "commons/3/30", w: 4608, h: 3073, author: "Thomas Ledl", license: "CC BY-SA 4.0"},
-  "Vienna State Opera": {file: "Wien - Staatsoper (1).JPG", p: "commons/8/81", w: 4016, h: 2680, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
+  "Vienna State Opera": {file: "Wien - Staatsoper (1).JPG", p: "commons/8/81", w: 4016, h: 2680, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0", f: "80% 50%"},
   "Hundertwasserhaus": {file: "Wien - Hundertwasserhaus (01).JPG", p: "commons/c/cb", w: 4180, h: 2786, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
   "Donaukanal": {file: "Donaukanal vom Ringturm sued.jpg", p: "commons/b/b2", w: 2400, h: 1800, author: "Herbert Ortner", license: "CC BY 3.0"},
   "Vienna University of Economics and Business": {file: "WU Wien, Library and Learning Center Vienna 19-20 IMG 2131.jpg", p: "commons/3/36", w: 5769, h: 3840, author: "Alexander Migl", license: "CC BY-SA 4.0"},
@@ -4512,16 +4513,18 @@ const PHOTOS = {
   "Vienna Gasometers": {file: "Gasometer wien.jpg", p: "commons/1/17", w: 4333, h: 3245, author: "Arne Müseler", license: "CC BY-SA 3.0 de"},
   "Bratislava": {file: "Bratislava - Burg (c).JPG", p: "commons/2/2d", w: 4445, h: 2500, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
   "Melk Abbey": {file: "Stift Melk, Westansicht.jpg", p: "commons/2/2d", w: 6000, h: 4000, author: "Thomas Ledl", license: "CC BY-SA 4.0"},
-  "Rome": {file: "Colosseum, Rome.jpg", p: "commons/b/b8", w: 6000, h: 4000, author: "Julian Lupyan", license: "CC0"},
+  "Rome": {file: "2006-12-17 12-22 Rom 422 Colosseo", u: "https://www.flickr.com/photos/28577026@N02/2699469034/", w: 3072, h: 2304, author: "Allie_Caulfield", license: "CC BY 2.0", f: "50% 50%"},
   "Colosseum": {file: "Colosseo 2020.jpg", p: "commons/d/de", w: 12051, h: 8442, author: "FeaturedPics", license: "CC BY-SA 4.0"},
   "Pantheon, Rome": {file: "Pantheon (Rome) - Right side and front.jpg", p: "commons/7/7b", w: 7512, h: 6048, author: "NikonZ7II", license: "CC BY-SA 4.0"},
   "Trevi Fountain": {file: "Trevi Fountain - Roma.jpg", p: "commons/c/c7", w: 8734, h: 4738, author: "NikonZ7II", license: "CC BY-SA 4.0"},
+  "Trevi Fountain (story)": {file: "Fontana di Trevi", u: "https://www.flickr.com/photos/79172203@N00/945879533/", w: 2304, h: 3072, author: "HarshLight", license: "CC BY 2.0", f: "50% 45%"},
   "St. Peter's Basilica": {file: "Basilica di San Pietro in Vaticano September 2015-1a.jpg", p: "commons/f/f5", w: 13066, h: 6823, author: "Alvesgaspar", license: "CC BY-SA 4.0"},
-  "Vatican Museums": {file: "Vatican Museums Spiral Staircase 2012.jpg", p: "commons/5/5b", w: 4336, h: 2756, author: "Colin", license: "CC BY-SA 3.0"},
+  "St. Peter's Basilica (story)": {file: "Saint Peter's Basilica", u: "https://www.flickr.com/photos/25481746@N03/2732779662/", w: 2592, h: 3888, author: "jasonippolito", license: "CC BY 2.0", f: "50% 40%"},
+  "Vatican Museums": {file: "The Gallery of Maps", u: "https://www.flickr.com/photos/30659367@N00/307020232/", w: 3888, h: 2592, author: "GOC53", license: "CC BY 2.0", f: "50% 40%"},
   "Trastevere": {file: "01 Santa Maria in Trastevere Facade.jpg", p: "commons/6/63", w: 6000, h: 6000, author: "NateBergin", license: "CC BY 4.0"},
-  "Piazza Navona": {file: "Piazza Navona 0956 2013.jpg", p: "commons/9/92", w: 7360, h: 4912, author: "Bengt Nyman", license: "CC BY 2.0"},
+  "Piazza Navona": {file: "Piazza Navona 0956 2013.jpg", p: "commons/9/92", w: 7360, h: 4912, author: "Bengt Nyman", license: "CC BY 2.0", f: "36% 50%"},
   "Spanish Steps": {file: "Piazza Di Spagna.jpg", p: "commons/7/78", w: 5712, h: 4284, author: "BEntley314", license: "CC0"},
-  "Villa Borghese gardens": {file: "Villa Borghese 64.jpg", p: "commons/5/58", w: 6720, h: 4480, author: "Burkhard Mücke", license: "CC BY-SA 4.0"},
+  "Villa Borghese gardens": {file: "Hanging out in Borghese park", u: "https://www.flickr.com/photos/65897692@N00/3396428261/", w: 2592, h: 3872, author: "hannah.rosen", license: "CC BY 2.0", f: "50% 20%"},
   "Testaccio": {file: "Monte Testaccio.jpg", p: "commons/4/48", w: 1807, h: 1177, author: "Tyler Bell", license: "CC BY 2.0"},
   "Ostiense": {file: "Piazzale Ostiense Piramide porta san Paolo.jpg", p: "commons/8/8f", w: 3261, h: 2174, author: "Blackcat", license: "CC BY-SA 4.0"},
   "MAXXI": {file: "MAXXI (27483747665).jpg", p: "en/9/9b", w: 5405, h: 3943, author: "Francisco Anzola from United States", license: "CC BY 2.0"},
@@ -4532,14 +4535,18 @@ const PHOTOS = {
   "Tivoli, Lazio": {file: "Hadrian's Villa, Tivoli (38088664402).jpg", p: "commons/1/1c", w: 4928, h: 3264, author: "Carole Raddato from FRANKFURT, Germany", license: "CC BY-SA 2.0"},
   "Ostia Antica": {file: "Theater (Ostia Antica).jpg", p: "commons/8/85", w: 6000, h: 4000, author: "Rabax63", license: "CC BY-SA 4.0"},
   "Paris": {file: "La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg", p: "commons/4/4b", w: 4592, h: 2870, author: "Yann Caradec from Paris, France", license: "CC BY-SA 2.0"},
+  "Paris (story)": {file: "Eiffel from Trocadero", u: "https://www.flickr.com/photos/21603648@N00/660341439/", w: 2265, h: 3708, author: "CodyR", license: "CC BY 2.0", f: "50% 40%"},
   "Eiffel Tower": {file: "Tour Eiffel Wikimedia Commons (cropped).jpg", p: "commons/8/85", w: 2900, h: 4830, author: "Benh LIEU SONG", license: "Public domain"},
   "Louvre": {file: "Louvre Museum Wikimedia Commons.jpg", p: "commons/6/66", w: 6740, h: 2832, author: "Benh LIEU SONG (Flickr)", license: "CC BY-SA 3.0"},
+  "Louvre (story)": {file: "Louvre Museum", u: "https://www.flickr.com/photos/21603648@N00/643641204/", w: 3766, h: 2507, author: "CodyR", license: "CC BY 2.0", f: "35% 50%"},
   "Notre-Dame de Paris": {file: "Notre-Dame de Paris, 4 October 2017.jpg", p: "commons/f/f7", w: 4938, h: 3261, author: "Ali Sabbagh", license: "CC0"},
   "Montmartre": {file: "Close up view of of Sacre-Coeur Basilica.jpg", p: "commons/8/8e", w: 6264, h: 4180, author: "OliveiraTP", license: "CC BY-SA 4.0"},
   "Musée d'Orsay": {file: "Pont Royal and Musée d'Orsay, Paris 10 July 2020.jpg", p: "commons/9/9c", w: 5626, h: 3175, author: "Pierre Blaché from Paris, France", license: "CC0"},
+  "Musée d'Orsay (story)": {file: "Musée d'Orsay", u: "https://www.flickr.com/photos/79172203@N00/946117046/", w: 2304, h: 3072, author: "HarshLight", license: "CC BY 2.0", f: "50% 50%"},
   "Le Marais": {file: "Place des Vosges in Paris.jpg", p: "commons/4/4e", w: 4608, h: 3456, author: "Ajay Suresh from New York, NY, USA", license: "CC BY 2.0"},
   "Seine": {file: "Seine - Pont Neuf, Tour Eiffel, Vedettes de Paris et Institut de France.jpg", p: "commons/e/eb", w: 3648, h: 2432, author: "Carlos Delgado", license: "CC BY-SA 3.0"},
   "Arc de Triomphe": {file: "Arc de Triomphe - Août 2026.jpg", p: "commons/1/1a", w: 4802, h: 3203, author: "ZeusUpsistos", license: "CC BY-SA 4.0"},
+  "Arc de Triomphe (story)": {file: "Arc de Triomphe", u: "https://www.flickr.com/photos/79172203@N00/945294245/", w: 3072, h: 2304, author: "HarshLight", license: "CC BY 2.0", f: "35% 45%"},
   "Canal Saint-Martin": {file: "Paris Canal St-Martin écluses Récollets 2013.jpg", p: "commons/d/d2", w: 4774, h: 3113, author: "JLPC", license: "CC BY-SA 3.0"},
   "Jardin du Luxembourg": {file: "130805 Jardin du Luxembourg.jpg", p: "commons/d/dd", w: 4000, h: 2664, author: "aconcagua (talk)", license: "CC BY-SA 3.0"},
   "Louis Vuitton Foundation": {file: "Fondation Louis-Vuitton, across basin.jpg", p: "en/7/7d", w: 4000, h: 3000, author: "Gerda Arendt", license: "CC0"},
@@ -4553,7 +4560,8 @@ const PHOTOS = {
   "Milan": {file: "Milan cathedral 29-07-19.jpg", p: "commons/9/91", w: 5567, h: 3711, author: "Øyvind Holmstad", license: "CC BY-SA 4.0"},
   "Milan Cathedral": {file: "Milan Cathedral, Façade, 2025.jpg", p: "commons/5/5b", w: 5838, h: 3925, author: "Julian Lupyan", license: "CC0"},
   "Santa Maria delle Grazie": {file: "Santa Maria delle Grazie Milan 2013.jpg", p: "commons/8/83", w: 2422, h: 1308, author: "Marcin Białek", license: "CC BY-SA 3.0"},
-  "Sforza Castle": {file: "Sforzesco Castle.jpg", p: "commons/7/79", w: 6000, h: 4000, author: "ParsonsPhotographyNL", license: "CC BY-SA 4.0"},
+  "Santa Maria delle Grazie (story)": {file: "Santa maria delle grazie Milano", u: "https://www.flickr.com/photos/15162461@N07/2360262221/", w: 3872, h: 2592, author: "francesco sgroi", license: "CC BY 2.0", f: "45% 50%"},
+  "Sforza Castle": {file: "Sforzesco Castle.jpg", p: "commons/7/79", w: 6000, h: 4000, author: "ParsonsPhotographyNL", license: "CC BY-SA 4.0", f: "100% 50%"},
   "Galleria Vittorio Emanuele II": {file: "1Galleria VittorioEmanueleII.jpg", p: "commons/5/54", w: 6000, h: 4000, author: "Manuel Pagani", license: "CC BY-SA 4.0"},
   "La Scala": {file: "Exterior Teatro Alla Scala high quality 01.jpg", p: "commons/7/71", w: 3262, h: 2089, author: "John Picken", license: "CC BY 2.0"},
   "Pinacoteca di Brera": {file: "Milan - Pinacothèque de Brera - Cour intérieure.jpg", p: "commons/a/ac", w: 4592, h: 3056, author: "Jean-Christophe BENOIST", license: "CC BY 3.0"},
@@ -4562,11 +4570,13 @@ const PHOTOS = {
   "Bosco Verticale": {file: "Bosco Verticale Milano.jpg", p: "en/2/28", w: 3024, h: 4032, author: "Darsheni", license: "CC BY-SA 3.0"},
   "Fondazione Prada": {file: "Fondazione Prada, Milano, Italy (Unsplash oakcRAYgmDo).jpg", p: "commons/2/23", w: 5211, h: 3542, author: "Gaetano Cessati gaetanocessati", license: "CC0"},
   "Bergamo": {file: "View of Bergamo Città Alta from Via Sudorno, Italy (November 2021).jpg", p: "commons/4/40", w: 4608, h: 3456, author: "Leon Snyers", license: "CC BY-SA 4.0"},
-  "Venice": {file: "1 venice grand canal rialto bridge 2012.jpg", p: "commons/a/a3", w: 7360, h: 4912, author: "chensiyuan", license: "CC BY-SA 4.0"},
+  "Venice": {file: "Gondolas near Piazza San Marko, Venice", u: "https://www.flickr.com/photos/61533954@N00/2390071030/", w: 2736, h: 2052, author: "Dimitry B", license: "CC BY 2.0", f: "52% 50%"},
   "St Mark's Basilica": {file: "Venezia Basilica di San Marco Fassade 2.jpg", p: "commons/6/61", w: 4574, h: 3066, author: "Zairon", license: "Public domain"},
+  "St Mark's Basilica (story)": {file: "St. Mark's Basilica", u: "https://www.flickr.com/photos/79172203@N00/945469959/", w: 2304, h: 3072, author: "HarshLight", license: "CC BY 2.0", f: "50% 50%"},
   "Doge's Palace": {file: "(Venice) Doge's Palace and campanile of St. Mark's Basilica facing the sea.jpg", p: "commons/0/00", w: 12096, h: 8352, author: "Didier Descouens", license: "CC BY-SA 4.0"},
+  "Doge's Palace (story)": {file: "Doge's Palace", u: "https://www.flickr.com/photos/40646519@N00/2593640950/", w: 2740, h: 4166, author: "Joe Shlabotnik", license: "CC BY 2.0", f: "20% 50%"},
   "Rialto Bridge": {file: "Rialto 2025 4.jpg", p: "commons/0/0b", w: 5100, h: 3400, author: "kallerna", license: "CC BY-SA 4.0"},
-  "Grand Canal": {file: "View of the Grand Canal from Rialto to Ca'Foscari.jpg", p: "commons/5/51", w: 7360, h: 4026, author: "Didier Descouens", license: "CC BY-SA 4.0"},
+  "Grand Canal": {file: "Grand Canal", u: "https://www.flickr.com/photos/79172203@N00/946359338/", w: 3072, h: 2304, author: "HarshLight", license: "CC BY 2.0", f: "45% 60%"},
   "Piazza San Marco": {file: "St Mark's Square.jpg", p: "commons/1/10", w: 4032, h: 3024, author: "Pieter van Eekeren", license: "CC BY-SA 4.0"},
   "Gallerie dell'Accademia": {file: "Accademia (Venice).jpg", p: "commons/1/1c", w: 3171, h: 2868, author: "Didier Descouens", license: "CC BY-SA 4.0"},
   "Peggy Guggenheim Collection": {file: "PI5DAE~2 - CopyPeggy Guggenheim Museum.JPG", p: "commons/9/97", w: 2228, h: 1623, author: "G.Lanting", license: "CC BY 3.0"},
@@ -4577,47 +4587,52 @@ const PHOTOS = {
   "Padua": {file: "Prato della Valle.JPG", p: "commons/6/66", w: 3968, h: 2015, author: "Hannelore", license: "CC BY-SA 3.0"},
   "Verona": {file: "Verona cityscape sunny.jpg", p: "commons/c/c9", w: 2048, h: 1536, author: "Hoppend", license: "CC0"},
   "Como": {file: "Como and its lake.jpg", p: "commons/0/0a", w: 5184, h: 2916, author: "Pxhere", license: "CC0"},
+  "Como (story)": {file: "Molo da Como al tramonto", u: "https://www.flickr.com/photos/28948172@N08/2814086646/", w: 3648, h: 2736, author: "Ezio Bonsi", license: "CC BY-SA 2.0", f: "55% 50%"},
   "Como Cathedral": {file: "Cathedral of Como (Italy) west facade.jpg", p: "commons/6/67", w: 3555, h: 4864, author: "Eebie", license: "CC BY 4.0"},
   "Villa Olmo": {file: "Villa Olmo Riflessa.jpg", p: "commons/f/f5", w: 6685, h: 4480, author: "Maurizio Moro5153", license: "CC BY-SA 4.0"},
-  "Tempio Voltiano": {file: "Tempo Voltiano from southwest.jpg", p: "en/4/44", w: 5328, h: 3720, author: "Daniel Case (talk)", license: "CC BY-SA 3.0"},
+  "Tempio Voltiano": {file: "Tempo Voltiano from southwest.jpg", p: "en/4/44", w: 5328, h: 3720, author: "Daniel Case (talk)", license: "CC BY-SA 3.0", f: "25% 50%"},
   "Lake Como": {file: "Villa Geno and fountain from ferry on Lake Como.jpg", p: "commons/c/c3", w: 5698, h: 3141, author: "Daniel Case", license: "CC BY-SA 3.0"},
   "Como–Brunate funicular": {file: "Como–Brunate funicular October 2012 10.jpg", p: "commons/2/2a", w: 4608, h: 3456, author: "Chris j wood", license: "CC BY-SA 3.0"},
   "Bellagio, Lake Como": {file: "BellagioPromontorio.jpg", p: "commons/8/8a", w: 3648, h: 2736, author: "RaminusFalcon", license: "CC BY-SA 3.0"},
   "Varenna, Lake Como": {file: "Vecchio Porto, Varenna, Italia.jpg", p: "commons/d/d6", w: 6000, h: 4000, author: "AronMSzabo", license: "CC BY-SA 4.0"},
   "Lugano": {file: "Lago di Lugano at Sunset (cropped 2).jpg", p: "commons/3/34", w: 5826, h: 3884, author: "SamuelFerrara", license: "CC BY-SA 4.0"},
   "Parco Ciani": {file: "Lugano - Parco Ciani.jpg", p: "commons/8/87", w: 3280, h: 2454, author: "Francesco Piraneo G.", license: "CC BY 3.0"},
-  "Cathedral of Saint Lawrence, Lugano": {file: "Lugano Cathedral from the top of the Via Cattedrale.jpg", p: "commons/4/47", w: 4608, h: 3456, author: "Chris j wood", license: "CC BY-SA 3.0"},
+  "Cathedral of Saint Lawrence, Lugano": {file: "Lugano Cathedral from the top of the Via Cattedrale.jpg", p: "commons/4/47", w: 4608, h: 3456, author: "Chris j wood", license: "CC BY-SA 3.0", f: "72% 50%"},
   "Monte Brè": {file: "Lugano from Monte Bre.jpg", p: "commons/e/e6", w: 4000, h: 2250, author: "Mchernyavska", license: "CC BY-SA 4.0"},
+  "Monte Brè (story)": {file: "Bre", u: "https://www.flickr.com/photos/18222776@N00/486976817/", w: 3888, h: 2592, author: "Robert Scarth", license: "CC BY-SA 2.0", f: "62% 50%"},
   "Piazza della Riforma": {file: "Piazza Riforma, Lugano 7.jpg", p: "commons/f/f6", w: 5554, h: 2655, author: "böhringer friedrich", license: "CC BY-SA 2.5"},
   "Monte San Salvatore": {file: "Monte San Salvatore LCD.jpg", p: "commons/7/79", w: 5184, h: 3456, author: "Murdockcrc", license: "CC BY 3.0"},
   "LAC Lugano Arte e Cultura": {file: "LAC Lugano 06.jpg", p: "commons/d/d2", w: 3888, h: 2592, author: "Dario Crespi", license: "CC BY-SA 4.0"},
   "Gandria": {file: "Gandria and the Lake.jpg", p: "commons/3/30", w: 5152, h: 3864, author: "Ruben Holthuijsen", license: "CC BY 2.0"},
   // Будапешт и Прага: главное фото статьи Википедии, автор и лицензия — через API en.wikipedia.org (2026-11)
   "Budapest": {file: "View from Gellért Hill to the Danube, Hungary - Budapest (28493220635).jpg", p: "commons/5/53", w: 2500, h: 1293, author: "Visions of Domino", license: "CC BY 2.0"},
+  "Budapest (story)": {file: "IMG_7985", u: "https://www.flickr.com/photos/46936561@N00/411693533/", w: 2304, h: 3456, author: "Neil Rickards", license: "CC BY 2.0", f: "50% 40%"},
   "Hungarian Parliament Building": {file: "Hungarian Parliament Building from across the Danube, 2025-01-11.jpg", p: "commons/9/99", w: 4731, h: 2649, author: "Kilyann Le Hen", license: "CC BY 4.0"},
+  "Hungarian Parliament Building (story)": {file: "Budapest Parliament, Danube River", u: "https://www.flickr.com/photos/7721188@N02/537797704/", w: 2816, h: 2112, author: "liddybits", license: "CC BY 2.0", f: "100% 40%"},
   "Buda Castle": {file: "Budavári Palota, ABCDEF épület.jpg", p: "commons/5/5c", w: 3568, h: 2408, author: "Varius", license: "CC BY-SA 3.0"},
   "Fisherman's Bastion": {file: "Halászbástya 2017.jpg", p: "commons/6/6a", w: 3456, h: 4608, author: "Brian Adamson", license: "CC BY 2.0"},
   "Matthias Church": {file: "MatyasTemplomFotoThalerTamas20162.JPG", p: "commons/d/d9", w: 2432, h: 1989, author: "Thaler Tamas", license: "CC BY-SA 4.0"},
-  "Széchenyi thermal bath": {file: "Budapest Széchenyi Baths R02.jpg", p: "commons/f/fa", w: 3216, h: 2136, author: "Marc Ryckaert (MJJR)", license: "CC BY 3.0"},
-  "Széchenyi Chain Bridge": {file: "Széchenyi Chain Bridge in Budapest at night.jpg", p: "commons/f/fd", w: 3580, h: 2000, author: "Wilfredor", license: "CC0"},
+  "Széchenyi thermal bath": {file: "Budapest Széchenyi Baths R02.jpg", p: "commons/f/fa", w: 3216, h: 2136, author: "Marc Ryckaert (MJJR)", license: "CC BY 3.0", f: "18% 50%"},
+  "Széchenyi Chain Bridge": {file: "The Rain Breaks in Budapest", u: "https://www.flickr.com/photos/20606462@N00/224524521/", w: 2816, h: 2112, author: "Neil and Kathy Carey", license: "CC BY-SA 2.0", f: "62% 60%"},
   "St. Stephen's Basilica": {file: "Budapest Szent Istvan Bazilika R01.jpg", p: "commons/e/ed", w: 2240, h: 1752, author: "Marc Ryckaert (MJJR)", license: "CC BY 3.0"},
   "Shoes on the Danube Bank": {file: "Shoes Danube Promenade IMGP1297.jpg", p: "commons/1/11", w: 2360, h: 3411, author: "Nikodem Nijaki", license: "CC BY-SA 3.0"},
   "Heroes' Square, Budapest": {file: "HUN-2015-Budapest-Heroes’ Square.jpg", p: "commons/2/21", w: 7776, h: 4374, author: "Godot13", license: "Attribution"},
-  "Dohány Street Synagogue": {file: "Synagogue-Budapest.jpg", p: "commons/6/6a", w: 857, h: 775, author: "OsvátA (Hungarian Wikipedia)", license: "CC BY-SA 3.0"},
+  "Dohány Street Synagogue": {file: "Budapest Hungary", u: "https://www.flickr.com/photos/25217744@N06/2553625374/", w: 3264, h: 2448, author: "glen edelson", license: "CC BY 2.0", f: "52% 40%"},
   "Great Market Hall, Budapest": {file: "VasarcsarnokFotoThalerTamas.JPG", p: "commons/a/a7", w: 2548, h: 1433, author: "Thaler Tamas", license: "CC BY-SA 4.0"},
   "Margaret Island": {file: "Budapest Donauinsel 2.jpg", p: "commons/a/ab", w: 718, h: 1024, author: "Darkone", license: "CC BY-SA 2.0"},
   "Szimpla Kert": {file: "Szimpla Kert Trabant.jpg", p: "commons/6/62", w: 6000, h: 4000, author: "JoshuaCrawford", license: "CC BY-SA 4.0"},
   "Szentendre": {file: "Szentendre montage1.jpg", p: "commons/c/cd", w: 2160, h: 2880, author: "SNRTZ", license: "CC BY-SA 4.0"},
   "Esztergom": {file: "Basilica in Esztergom, Hungary 01.jpg", p: "commons/1/12", w: 3195, h: 2211, author: "Pudelek", license: "CC BY-SA 4.0"},
   "Prague": {file: "Prague (6365119737).jpg", p: "commons/a/a7", w: 3840, h: 2284, author: "Moyan Brenn from Italy", license: "CC BY 2.0"},
-  "Prague Castle": {file: "Karlův most Praha, Staré Město 20170810 007.jpg", p: "commons/5/5e", w: 6016, h: 4016, author: "Tilman2007", license: "CC BY-SA 4.0"},
+  "Prague (story)": {file: "Charles Bridge in the sunshine", u: "https://www.flickr.com/photos/18378655@N00/2774299557/", w: 4000, h: 3000, author: "James Cridland", license: "CC BY 2.0", f: "33% 50%"},
+  "Prague Castle": {file: "Karlův most Praha, Staré Město 20170810 007.jpg", p: "commons/5/5e", w: 6016, h: 4016, author: "Tilman2007", license: "CC BY-SA 4.0", f: "33% 50%"},
   "Charles Bridge": {file: "Prague 07-2016 view from Lesser Town Tower of Charles Bridge img3.jpg", p: "commons/2/22", w: 4555, h: 3037, author: "A.Savin", license: "FAL"},
   "Prague astronomical clock": {file: "Astronomical Clock (8341899828).jpg", p: "commons/3/37", w: 1068, h: 1600, author: "Steve Collis from Melbourne, Australia", license: "CC BY 2.0"},
   "Old Town Square, Prague": {file: "Prague 07-2016 View from Old Town Hall Tower img3.jpg", p: "commons/4/44", w: 4433, h: 2771, author: "A.Savin", license: "FAL"},
   "St. Vitus Cathedral": {file: "PragueCathedral03.jpg", p: "commons/f/f4", w: 2116, h: 1575, author: "MathKnight and Zachi Evenor", license: "CC BY 2.5"},
-  "Josefov": {file: "Prague Praha 2014 Holmstad Den gammelnye synagogen.JPG", p: "commons/0/01", w: 4978, h: 3456, author: "Øyvind Holmstad", license: "CC BY-SA 3.0"},
+  "Josefov": {file: "Prague Praha 2014 Holmstad Den gammelnye synagogen.JPG", p: "commons/0/01", w: 4978, h: 3456, author: "Øyvind Holmstad", license: "CC BY-SA 3.0", f: "28% 50%"},
   "Dancing House": {file: "Tanzendes Haus 2023.jpg", p: "commons/9/97", w: 3000, h: 3000, author: "Danny Alexander Lettkemann, Architekt", license: "CC BY-SA 4.0"},
-  "Vyšehrad": {file: "Parník Vyšehrad pod Vyšehradem.jpg", p: "commons/f/f1", w: 2000, h: 1430, author: "Stanislav Jelen", license: "CC BY-SA 3.0"},
+  "Vyšehrad": {file: "Parník Vyšehrad pod Vyšehradem.jpg", p: "commons/f/f1", w: 2000, h: 1430, author: "Stanislav Jelen", license: "CC BY-SA 3.0", f: "3% 50%"},
   "Petřín": {file: "Petřínská rozhledna, Prague.jpg", p: "commons/e/e8", w: 2500, h: 3750, author: "Ivan Korostelev", license: "CC BY-SA 4.0"},
   "Strahov Monastery": {file: "Praha, Hradcany - Strahovsky klaster (pohled z ulice Uvoz).jpg", p: "commons/2/26", w: 2400, h: 1600, author: "Matěj Baťha", license: "CC BY-SA 2.0"},
   "Lennon Wall": {file: "Lennon Wall, August 2014.jpg", p: "commons/a/a5", w: 960, h: 720, author: "Spaul57", license: "CC BY-SA 4.0"},
@@ -4634,11 +4649,12 @@ const PHOTOS = {
   "Museum Kampa": {file: "Hlavní budova Musea Kampa z terasy.jpg", p: "commons/2/2c", w: 1280, h: 1024, author: "NoJin", license: "CC BY 4.0"},
   "Holešovice": {file: "Tramway in the city, Prague - 8836.jpg", p: "commons/8/84", w: 4368, h: 2912, author: "Jorge Royan", license: "CC BY-SA 3.0"},
   // Флоренция — главное фото статьи Wikipedia, данные Commons API 2026-11-23
-  "Florence": {file: "Firenze - Piazzale Michelangelo, Firenze, Italy - April 6, 2015 02.jpg", p: "commons/3/3a", w: 6016, h: 4016, author: "Giorgio Galeotti", license: "CC BY 4.0"},
-  "Florence Cathedral": {file: "Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze.jpg", p: "commons/c/c7", w: 3872, h: 2592, author: "Gary Campbell-Hall", license: "CC BY 2.0"},
+  "Florence": {file: "The Duomo in Florence, Italy", u: "https://www.flickr.com/photos/39027316@N00/2840227652/", w: 3456, h: 2304, author: "Boss Tweed", license: "CC BY 2.0", f: "50% 50%"},
+  "Florence Cathedral": {file: "Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze.jpg", p: "commons/c/c7", w: 3872, h: 2592, author: "Gary Campbell-Hall", license: "CC BY 2.0", f: "80% 50%"},
   "Uffizi": {file: "Florence, Italy - panoramio (125).jpg", p: "commons/d/d7", w: 3456, h: 2304, author: "Arek N.", license: "CC BY-SA 3.0"},
   "Galleria dell'Accademia": {file: "David at the Galleria dell'Accademia (61351).jpg", p: "commons/d/d5", w: 2840, h: 2725, author: "Rhododendrites", license: "CC BY-SA 4.0"},
   "Ponte Vecchio": {file: "Ponte Vecchio from Ponte alle Grazie.jpg", p: "commons/7/7d", w: 6000, h: 3340, author: "Ingo Mehling", license: "CC BY-SA 4.0"},
+  "Ponte Vecchio (story)": {file: "Ponte Vecchio", u: "https://www.flickr.com/photos/61085540@N00/2475783467/", w: 3872, h: 2592, author: "ccblaisdell", license: "CC BY 2.0", f: "38% 50%"},
   "Palazzo Vecchio": {file: "Piazza della signoria, palazzo vecchio, veduta 01.jpg", p: "commons/b/b3", w: 4040, h: 4354, author: "Francesco Bini", license: "CC BY-SA 4.0"},
   "Santa Croce, Florence": {file: "Basílica de la Santa Cruz, Florencia, Italia, 2022-09-18, DD 95.jpg", p: "commons/4/4d", w: 4558, h: 4558, author: "Diego Delso", license: "CC BY-SA 4.0"},
   "Piazzale Michelangelo": {file: "Firenze - Piazzale Michelangelo, Firenze, Italy - April 6, 2015 02.jpg", p: "commons/3/3a", w: 6016, h: 4016, author: "Giorgio Galeotti", license: "CC BY 4.0"},
@@ -4649,17 +4665,20 @@ const PHOTOS = {
   "Giotto's Campanile": {file: "CampanileGiotto-01.jpg", p: "commons/6/69", w: 2218, h: 3327, author: "Thermos", license: "CC BY-SA 2.5"},
   "Santa Maria Novella": {file: "Florence, Santa Maria Novella, facade.jpg", p: "commons/8/89", w: 5314, h: 3543, author: "Armin Kleiner", license: "CC BY-SA 4.0"},
   "Mercato Centrale (Florence)": {file: "Mercato centrale di san lorenzo 01.jpg", p: "commons/d/d3", w: 3756, h: 2026, author: "Sailko", license: "CC BY 3.0"},
-  "Oltrarno": {file: "Palazzo Pitti nel tardo pomeriggio.jpg", p: "commons/6/6a", w: 3479, h: 2319, author: "Almaak", license: "CC BY-SA 3.0"},
+  "Oltrarno": {file: "Florence, Italy - S.Trinita bridge from the Ponte Vecchio", u: "https://www.flickr.com/photos/19966030@N00/351857528/", w: 3504, h: 2336, author: "jmenard48", license: "CC BY-SA 2.0", f: "18% 45%"},
   "Pisa": {file: "Italy - Pisa.jpg", p: "commons/d/d3", w: 5221, h: 3357, author: "Arne Müseler", license: "CC BY-SA 3.0 de"},
   "Siena": {file: "Siena Cattedrale nuova Vista su la Piazza del Campo 2.jpg", p: "commons/2/20", w: 5181, h: 3469, author: "Zairon", license: "CC BY 4.0"},
   // Мюнхен — главное фото статьи Wikipedia (или замена, если там карта/план), данные Commons API 2026-11-24
-  "Munich": {file: "Frauenkirche and Neues Rathaus Munich March 2013.JPG", p: "commons/3/3b", w: 4995, h: 3330, author: "Martin Falbisoner", license: "CC BY-SA 3.0"},
-  "Marienplatz": {file: "Rathaus and Marienplatz from Peterskirche - August 2006.jpg", p: "commons/7/73", w: 2089, h: 1800, author: "Diliff", license: "CC BY-SA 3.0"},
+  "Munich": {file: "Frauenkirche and Neues Rathaus Munich March 2013.JPG", p: "commons/3/3b", w: 4995, h: 3330, author: "Martin Falbisoner", license: "CC BY-SA 3.0", f: "12% 50%"},
+  "Marienplatz": {file: "Rathaus and Marienplatz from Peterskirche - August 2006.jpg", p: "commons/7/73", w: 2089, h: 1800, author: "Diliff", license: "CC BY-SA 3.0", f: "25% 50%"},
   "Frauenkirche, Munich": {file: "Frauenkirche Munich - View from Peterskirche Tower2.jpg", p: "commons/d/da", w: 3952, h: 2464, author: "Diliff", license: "CC BY 2.5"},
+  "Frauenkirche, Munich (story)": {file: "Frauenkirche", u: "https://www.flickr.com/photos/19451080@N00/2437208664/", w: 3072, h: 2304, author: "Phillie Casablanca", license: "CC BY 2.0", f: "30% 40%"},
   "Munich Residenz": {file: "Antiquarium Residenz Munich.jpg", p: "commons/1/1d", w: 4584, h: 3104, author: "Jebulon", license: "CC0"},
   "Nymphenburg Palace": {file: "Image-Schloss Nymphenburg Munich CC edit3.jpg", p: "commons/0/0b", w: 4921, h: 1796, author: "Richard Bartz; derivative work: Crassic", license: "CC BY-SA 2.5"},
+  "Nymphenburg Palace (story)": {file: "North wing at Schloß Nympenburg", u: "https://www.flickr.com/photos/96463101@N00/403988171/", w: 2112, h: 2816, author: "randomduck", license: "CC BY-SA 2.0", f: "50% 50%"},
   "Englischer Garten": {file: "Aerial image of Englischer Garten in Munich (view from the southwest).jpg", p: "commons/b/bc", w: 5400, h: 3600, author: "Carsten Steger", license: "CC BY-SA 4.0"},
   "Deutsches Museum": {file: "Deutsches Museum Portrait 4.jpg", p: "commons/1/14", w: 5100, h: 2627, author: "Burkhard Mücke", license: "CC BY-SA 4.0"},
+  "Deutsches Museum (story)": {file: "Deauches Museum", u: "https://www.flickr.com/photos/7872665@N07/3345272692/", w: 3072, h: 2048, author: "Killfile", license: "CC BY 2.0", f: "62% 50%"},
   "Viktualienmarkt": {file: "Viktualienmarkt München mit Maibaum 2022-11-12.jpg", p: "commons/8/89", w: 5472, h: 3648, author: "Strubbl", license: "CC BY-SA 4.0"},
   "Alte Pinakothek": {file: "Alte Pinakothek 2009.jpg", p: "commons/0/0d", w: 3069, h: 1896, author: "Andreas Praefcke", license: "CC BY 3.0"},
   "BMW Museum": {file: "Musée BMW 004.jpg", p: "commons/b/bd", w: 2048, h: 1536, author: "Arnaud 25", license: "CC BY-SA 4.0"},
@@ -4672,6 +4691,7 @@ const PHOTOS = {
   "Dachau concentration camp": {file: "\"Never Again\" memorial at Dachau by Wzwz.jpg", p: "commons/0/04", w: 4608, h: 3456, author: "Wzwz", license: "CC0"},
   // Барселона — данные Commons API 2026-11-24
   "Barcelona": {file: "Evening light over Barcelona.jpg", p: "commons/a/a6", w: 5995, h: 2799, author: "M McBey", license: "CC BY 2.0"},
+  "Barcelona (story)": {file: "Park Güell", u: "https://www.flickr.com/photos/45457437@N00/2796642881/", w: 3648, h: 2736, author: "David Jones", license: "CC BY 2.0", f: "58% 50%"},
   "Sagrada Família": {file: "SF maig 2 cropped.jpg", p: "commons/e/ef", w: 1227, h: 1786, author: "Canaan", license: "CC BY-SA 4.0"},
   // Амстердам (2026-11): главное фото статьи английской Википедии, лицензия проверена через Commons API
   "Amsterdam": {file: "Imagen de los canales concéntricos en Ámsterdam.png", p: "commons/5/57", w: 2480, h: 1654, author: "Andrés Barrios", license: "CC BY-SA 4.0"},
@@ -4685,17 +4705,17 @@ const PHOTOS = {
   "EYE Filmmuseum": {file: "EYE Filmmuseum.jpg", p: "commons/7/71", w: 2000, h: 1500, author: "Jvhertum", license: "CC BY-SA 3.0"},
   "Haarlem": {file: "HaarlemGroteMarkt1.JPG", p: "commons/1/19", w: 2193, h: 1704, author: "Fryslan0109 at English Wikipedia", license: "Public domain"},
   "Zaanse Schans": {file: "Zaanstad Zaanse Schans 22.jpg", p: "commons/5/53", w: 4592, h: 2301, author: "Zairon", license: "CC BY-SA 4.0"},
-  "Park Güell": {file: "Parc guell - panoramio.jpg", p: "commons/3/33", w: 2048, h: 1536, author: "essetefano", license: "CC BY 3.0"},
+  "Park Güell": {file: "Parc guell - panoramio.jpg", p: "commons/3/33", w: 2048, h: 1536, author: "essetefano", license: "CC BY 3.0", f: "100% 50%"},
   "Casa Batlló": {file: "Casa Batllo Overview Barcelona Spain cut.jpg", p: "commons/b/bf", w: 2244, h: 2765, author: "ChristianSchd", license: "CC BY-SA 3.0"},
   "Casa Milà": {file: "Casa Milà, general view.jpg", p: "commons/d/de", w: 4299, h: 3348, author: "Thomas Ledl", license: "CC BY-SA 4.0"},
   "Gothic Quarter, Barcelona": {file: "Pont del Bisbe.jpg", p: "commons/6/68", w: 3456, h: 4600, author: "Daniel Kraft", license: "CC BY-SA 3.0"},
   "Barcelona Cathedral": {file: "Barcelona Cathedral Saint Eulalia.jpg", p: "commons/6/63", w: 3335, h: 5002, author: "Fernando", license: "CC BY-SA 4.0"},
-  "La Rambla, Barcelona": {file: "15-10-27-Vista des de l'estàtua de Colom a Barcelona-WMA 2791.jpg", p: "commons/f/f2", w: 4016, h: 6016, author: "Ralf Roletschek", license: "GFDL 1.2"},
+  "La Rambla, Barcelona": {file: "Barcelona - Rambla dels Caputxins - View SSE.jpg", p: "commons/f/f2", w: 3024, h: 2016, author: "Txllxt TxllxT", license: "CC BY-SA 4.0", f: "50% 20%"},
   "La Boqueria": {file: "Barcelona - Mercat de Sant Josep (la Boqueria) - Entrance.jpg", p: "commons/9/96", w: 8254, h: 4661, author: "Didier Descouens", license: "CC BY-SA 4.0"},
   "Museu Picasso": {file: "Museu Picasso- Devorar París- June 2011- Carrer Montcada-4.jpg", p: "commons/1/1b", w: 1936, h: 2592, author: "Kippelboy", license: "CC BY-SA 3.0"},
-  "Palau de la Música Catalana": {file: "22 11 01 Palau DSCF2611 52502512616 cc1e7db845 k.jpg", p: "commons/2/27", w: 2048, h: 1372, author: "Ralf Roletschek", license: "GFDL 1.2"},
+  "Palau de la Música Catalana": {file: "Palau de la Música Catalana-Palace of Catalan Music (Image 2).jpg", p: "commons/7/77", w: 3829, h: 2872, author: "Tudoi61", license: "CC BY-SA 4.0", f: "50% 50%"},
   "La Barceloneta, Barcelona": {file: "Promenade and beach, Platja de la Barceloneta, Barcelona, 2015.jpg", p: "commons/6/6f", w: 5919, h: 3935, author: "DimiTalen", license: "CC0"},
-  "Montjuïc": {file: "Fale - Spain - Barcelona - 8.jpg", p: "commons/d/d7", w: 2048, h: 1536, author: "Fabio Alessandro Locati", license: "CC BY-SA 3.0"},
+  "Montjuïc": {file: "Montjuic", u: "https://www.flickr.com/photos/62265212@N00/3270061232/", w: 2816, h: 2112, author: "Vito Manzari", license: "CC BY 2.0", f: "50% 45%"},
   "Camp Nou": {file: "Camp Nou aerial.jpg", p: "commons/a/ad", w: 2207, h: 1659, author: "Oh-Barcelona.com", license: "CC BY 2.0"},
   "Turó de la Rovira": {file: "Turó Rovira.jpg", p: "commons/5/5f", w: 2048, h: 1536, author: "Canaan", license: "CC BY-SA 3.0"},
   "Montserrat (mountain)": {file: "Abbey of Montserrat 02.jpg", p: "commons/d/d5", w: 3377, h: 2330, author: "Bernard Gagnon", license: "CC BY-SA 3.0"},
@@ -5648,7 +5668,7 @@ const T = {
     tapHint: "Күнді немесе орынды бассаңыз — тарихы, карта және батырмалар ашылады.", curLbl: "Валюта", saveTrip: "Сапарды сақтау", tripSavedBtn: "Сақталды",
     tripSaved: "Сапар сақталды — «Жоспар» бетінің жоғарғы жағында.", tripSavedAlready: "Бұл сапар бұрын сақталған.", myTrips: "Менің сапарларым", myTripsHint: "Тек осы құрылғыда сақталады.",
     delTrip: "Өшіру", resTitle: "Еуропада {n} {d}", today: "Бүгін", autoSaved: "автоматты сақталды", readBtn: "Оқу", placeForms: ["орын"],
-    wxNone: "Бұл қала бойынша тексерілген климат дерегі әзірге жоқ.", paidForms: ["ақылы орынның"],
+    wxNone: "Бұл қала бойынша тексерілген климат дерегі әзірге жоқ.", paidForms: ["ақылы орынның"], photosNote: "Дереккөз: {src}. Суреттер экранға сай қиылған және кішірейтілген.",
     // даты
     dTitle: "Сапар күндері: маңызды", dNone: "Сапар күндеріне мереке де, жабылу да табылмады.", dMoved: "{from}: {why}, сондықтан {date} күніне ауыстырдық",
     dReplaced: "{from}: {why}, орнына «{other}» қойдық", dNoOther: "Осы қалада басқа қолайлы күн табылмады — орынды ауыстырыңыз немесе күндерді жылжытыңыз", dWeekday: "{d} сайын жабық",
@@ -5794,6 +5814,7 @@ const T = {
     tripSaved: "Поездка сохранена — она вверху страницы «План».", tripSavedAlready: "Эта поездка уже сохранена.", myTrips: "Мои поездки", myTripsHint: "Хранятся только на этом устройстве.",
     delTrip: "Удалить", resTitle: "{n} {d} в Европе", today: "Сегодня", autoSaved: "сохранено автоматически", readBtn: "Читать", placeForms: ["место", "места", "мест"],
     wxNone: "Проверенных данных о климате для этого города пока нет.", paidForms: ["платного места", "платных мест", "платных мест"],
+    photosNote: "Источник: {src}. Фото обрезаны и уменьшены под экран.",
     // даты
     dTitle: "Ваши даты: важное", dNone: "На ваши даты праздников и закрытий не нашли.", dMoved: "{from}: {why}, поэтому поставили на {date}",
     dReplaced: "{from}: {why}, вместо него поставили «{other}»", dNoOther: "Другого подходящего дня в этом городе нет — замените место или сдвиньте даты", dWeekday: "закрыто по {d}",
@@ -5936,7 +5957,7 @@ const T = {
     transferDay: "Travel day — a lighter plan", tapHint: "Tap a day or a place to see its story, the map and more.", curLbl: "Currency", saveTrip: "Save trip", tripSavedBtn: "Saved",
     tripSaved: "Trip saved — you will find it at the top of the Plan page.", tripSavedAlready: "This trip is already saved.", myTrips: "My trips", myTripsHint: "Stored only on this device.",
     delTrip: "Delete", resTitle: "{n} {d} in Europe", today: "Today", autoSaved: "saved automatically", readBtn: "Read", placeForms: ["place", "places"],
-    wxNone: "There is no verified climate data for this city yet.", paidForms: ["paid place", "paid places"],
+    wxNone: "There is no verified climate data for this city yet.", paidForms: ["paid place", "paid places"], photosNote: "Source: {src}. Photos are cropped and resized to fit the screen.",
     // даты
     dTitle: "Your dates: heads-up", dNone: "No holidays or closures on your dates.", dMoved: "{from}: {why}, so we moved it to {date}", dReplaced: "{from}: {why}, so we put “{other}” instead",
     dNoOther: "No other suitable day in this city — swap the place or shift your dates", dWeekday: "closed on {d}", dWeekdayMaybe: "may be closed on {d}",
@@ -6182,13 +6203,14 @@ const rate = () => S.rate || {KZT: FX.EUR_KZT, USD: FX.EUR_USD, CHF: 1 / FX.CHF_
 const toEur = (v, cur) => (!cur || cur === "EUR" ? v : v / rate()[cur]);
 const CUR_SYM = {EUR: "€", CHF: "CHF", HUF: "Ft", CZK: "Kč"};
 
-/* ---------- Фото (Wikimedia Commons, проверенные файлы из PHOTOS) ----------
+/* ---------- Фото (Wikimedia Commons и Flickr, проверенные файлы из PHOTOS) ----------
    Три источника, от быстрого к запасному:
    1) THUMBS — превью, вшитые в конец этого файла: видны сразу, без интернета и в «песочнице» просмотрщика на телефоне;
    2) наш сайт: photos/m/<slug>.webp (карточки, 960 px) и photos/<slug>.webp (обложки, сторис, до 1920 px);
    3) Wikimedia — если файла на сайте почему-то нет. Не вышло и это — остаётся превью или спокойная заглушка.
    Wikimedia отдаёт по прямой ссылке ТОЛЬКО стандартные ширины: 250, 330, 500, 960, 1280, 1920, 3840 (иначе 400/429).
-   p — путь файла на сервере ("commons/6/63" или "en/9/9b" — файл английской Википедии), хранится в PHOTOS. */
+   p — путь файла на сервере ("commons/6/63" или "en/9/9b" — файл английской Википедии), хранится в PHOTOS.
+   Фото с Flickr (u вместо p) лежат только на нашем сайте. */
 const photoSlug = (key) => key.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""); // то же правило, что в tools/fetch_photos.py
 const wmEnc = (name) => encodeURIComponent(name).replace(/[!'()*]/g, (c) => "%" + c.charCodeAt(0).toString(16).toUpperCase());
 function wmUrl(key, w) {
@@ -6244,7 +6266,14 @@ function cityAvatars() {
   document.head.appendChild(el);
 }
 function photoCredit(key) { const p = PHOTOS[key]; return p ? `${t("photoBy")}: ${esc(p.author)} (${esc(p.license)})` : t("noPhoto"); }
-const commonsPage = (key) => { const p = PHOTOS[key]; if (!p) return "#"; const host = p.p.startsWith("commons/") ? "commons.wikimedia.org" : "en.wikipedia.org"; return "https://" + host + "/wiki/File:" + encodeURIComponent(p.file.replace(/ /g, "_")); };
+/* страница снимка у источника (там автор и текст лицензии): u — готовый адрес для фото с Flickr, иначе страница файла на Wikimedia */
+const photoPage = (key) => {
+  const p = PHOTOS[key]; if (!p) return "#"; if (p.u) return p.u;
+  return `https://${p.p.startsWith("commons/") ? "commons.wikimedia.org" : "en.wikipedia.org"}/wiki/File:` + encodeURIComponent(p.file.replace(/ /g, "_"));
+};
+const photoSites = (keys) => [...new Set(keys.map((k) => (PHOTOS[k].u ? "Flickr" : "Wikimedia Commons")))].sort().reverse().join(", ");
+/* Для сторис (9:16) у некоторых мест есть свой вертикальный снимок: ключ «Paris (story)» в PHOTOS. Остальным хватает обычного фото. */
+const storyPhoto = (key) => (PHOTOS[`${key} (story)`] ? `${key} (story)` : key);
 
 /* ---------- Маршрут: открытая задача коммивояжёра с фиксированным стартом ---------- */
 const UNKNOWN_LEG = 6; // часов, если пары нет в матрице (страховка; добавь пару в TRAVEL)
@@ -6506,7 +6535,7 @@ function renderCities() {
 }
 function renderHero() {
   const box = $("#heroPic"); if (!box.firstChild) box.innerHTML = imgTag(HERO_PHOTO, "", "l", ' fetchpriority="high"');
-  $("#heroCap").innerHTML = `<a href="${commonsPage(HERO_PHOTO)}" target="_blank" rel="noopener" data-ext>${photoCredit(HERO_PHOTO)}</a>`;
+  $("#heroCap").innerHTML = `<a href="${photoPage(HERO_PHOTO)}" target="_blank" rel="noopener" data-ext>${photoCredit(HERO_PHOTO)}</a>`;
 }
 function renderPlanner() {
   renderInstall(); renderHero(); renderCities();
@@ -6638,7 +6667,7 @@ function spotRow(s, cityId, date) {
     </summary>
     <div class="spot-more">
       ${hasStory ? `<div class="sb"><p>${esc(L(s.history))}</p><div class="fx">${icon("idea")}<div>${esc(L(s.fact))}</div></div>${s.tip ? `<div class="tp">${icon("tip")}<div>${esc(L(s.tip))}</div></div>` : ""}
-        <p class="credit">${extLink(commonsPage(s.w), photoCredit(s.w))}&nbsp;· ${srcLink(s.source)}</p></div>` : ""}
+        <p class="credit">${extLink(photoPage(s.w), photoCredit(s.w))}&nbsp;· ${srcLink(s.source)}</p></div>` : ""}
       ${shut && shut.src ? `<p class="credit">${esc(shut.text)}&nbsp;· ${srcLink(shut.src)}</p>` : ""}
       <div class="spot-quick-bar">
         ${extLink(mapsSearch(mapQ(s.w, cityId)), icon("pin") + t("openMap"), "pill-btn")}
@@ -6858,7 +6887,7 @@ function renderEat(id) {
 }
 function renderCredits() {
   const keys = [...usedPhotos].filter((k) => PHOTOS[k]);
-  $("#credits").innerHTML = `<details><summary>${icon("camera")}${t("photosCredits")} (${keys.length})${icon("down", "chev")}</summary><div class="lines">${keys.map((k) => `<div class="ln"><span class="small">${esc(photoTitle(k))}</span>${extLink(commonsPage(k), `${esc(PHOTOS[k].author)}, ${esc(PHOTOS[k].license)}`, "small")}</div>`).join("")}</div><p class="src">Wikimedia Commons</p></details>`;
+  $("#credits").innerHTML = `<details><summary>${icon("camera")}${t("photosCredits")} (${keys.length})${icon("down", "chev")}</summary><div class="lines">${keys.map((k) => `<div class="ln"><span class="small">${esc(photoTitle(k))}</span>${extLink(photoPage(k), `${esc(PHOTOS[k].author)}, ${esc(PHOTOS[k].license)}`, "small")}</div>`).join("")}</div><p class="src">${tf("photosNote", {src: photoSites(keys)})}</p></details>`;
 }
 // подпись к фото в списке авторов: название места на языке интерфейса, а не ключ из данных
 function photoTitle(key) {
@@ -6887,7 +6916,7 @@ function guideCardsHTML() {
     html += `<article class="story-card city-feature"><div class="cover">${imgTag(c.photoKey, L(c.name), "l")}</div><div class="sc-b">
       <h2>${esc(L(c.name))}</h2><p class="tx">${esc(L(c.history))}</p><div class="fx">${icon("idea")}<div>${esc(L(c.fact))}</div></div>
       <div><button type="button" class="btn btn-primary" data-open-city-story="${S.guideCity}">${icon("story")}${t("cityStoryBtn")}</button></div>
-      <p class="credit">${extLink(commonsPage(c.photoKey), photoCredit(c.photoKey))}${c.historySource ? `&nbsp;· ${srcLink(c.historySource)}` : ""}</p></div></article>`;
+      <p class="credit">${extLink(photoPage(c.photoKey), photoCredit(c.photoKey))}${c.historySource ? `&nbsp;· ${srcLink(c.historySource)}` : ""}</p></div></article>`;
   }
   const items = allStories().filter((p) => (S.guideCity === "all" || p.cityId === S.guideCity) && (!q || [L(p.n), L(p.history), L(p.fact), L(CITIES[p.cityId].name)].join(" ").toLocaleLowerCase().includes(q)));
   if (!items.length && !html) return `<div class="guide-empty">${t("noPlaces")}</div>`;
@@ -6934,7 +6963,7 @@ function openPlaceModal(sid) {
     <p class="tx">${esc(L(p.history))}</p><div class="fx">${icon("idea")}<div><b>${t("factLabel")}.</b> ${esc(L(p.fact))}</div></div>
     ${p.tip ? `<div class="tp">${icon("tip")}<div><b>${t("visitorTipLabel")}.</b> ${esc(L(p.tip))}</div></div>` : ""}
     <div class="reader-a"><button type="button" class="btn btn-primary" data-open-story="${esc(p.storyId)}">${icon("story")}${t("storyBtn")}</button>${extLink(mapsSearch(mapQ(p.w, p.cityId)), icon("pin") + t("openMap"), "btn btn-soft")}</div>
-    <p class="credit">${extLink(commonsPage(p.w), photoCredit(p.w))}&nbsp;· ${srcLink(p.source)}</p></div>`);
+    <p class="credit">${extLink(photoPage(p.w), photoCredit(p.w))}&nbsp;· ${srcLink(p.source)}</p></div>`);
 }
 /* ---------- Копирование ----------
    Сначала execCommand (работает в старых WebView и на iOS внутри жеста), параллельно Clipboard API.
@@ -6985,7 +7014,7 @@ function openExternal(url) {
    или тёмный). Текст, надпись и фото двигаются пальцем по превью.
    Шрифты — только те, где есть казахские буквы ә ғ қ ң ө ұ ү һ і (проверено по файлам Google Fonts).
    Фото места: photos/<slug>.webp рядом с index.html (скачивает tools/fetch_photos.py), иначе
-   Wikimedia, иначе встроенное превью. Автор и лицензия фото пишутся мелко внизу картинки (CC BY-SA).
+   Wikimedia, иначе встроенное превью. Автор и лицензия фото пишутся мелко внизу картинки (CC BY, CC BY-SA).
    «Поделиться» открывает меню телефона: Instagram → История или «Сохранить изображение». */
 const SW = 1080, SH = 1920;
 const ST_FONTS = {
@@ -7066,9 +7095,14 @@ function openStoryStudio(target) {
   base.align = oneOf(base.align, ["left", "center"], ST_DEFAULT.align);
   base.size = clamp(+base.size || 1, 0.6, 1.6); base.dim = clamp(Number.isFinite(+base.dim) ? +base.dim : ST_DEFAULT.dim, 0, 0.7);
   S.st = {target, info, ...base, src: info.def, text: info.texts[info.def], pill: true, pillText: info.pill, script: true, scriptText: info.script,
-    bg: info.photoKey ? "place" : "dark", img: null, own: null, ownUrl: null, panX: 0.5, panY: 0.5, gx: 96, gy: 520, sdx: 230, sdy: 72, tab: "text", boxes: {}};
-  openModal(stHTML(), "st-sheet");
+    bg: info.photoKey ? "place" : "dark", shot: info.photoKey ? storyPhoto(info.photoKey) : null, img: null, own: null, ownUrl: null, gx: 96, gy: 520, sdx: 230, sdy: 72, tab: "text", boxes: {}};
+  stCenter(S.st); openModal(stHTML(), "st-sheet");
   stBindCanvas(); stRender($("#stCanvas")); stEnsureFonts(); stLoadBg();
+}
+/* кадр по умолчанию: та часть снимка, что отмечена в PHOTOS (f), а не просто середина */
+function stCenter(st) {
+  const p = st.bg === "place" && PHOTOS[st.shot], m = /^(\d+)% (\d+)%$/.exec((p && p.f) || "");
+  st.panX = m ? m[1] / 100 : 0.5; st.panY = m ? m[2] / 100 : 0.5;
 }
 function stHTML() {
   return modalHead(t("stTitle")) + `<div class="modal-body st-body">
@@ -7090,7 +7124,7 @@ function stPanelHTML() {
       ${stRange("stSize", t("stSize"), 0.6, 1.6, 0.02, st.size)}
       <div class="st-colors" role="group" aria-label="${esc(t("stColor"))}">${ST_COLORS.map((c, i) => `<button type="button" class="st-color" ${pr(st.color === c)} data-st-color="${c}" style="background:${c}" aria-label="${esc(t("stColorNames")[i])}"></button>`).join("")}</div>`;
   if (st.tab === "bg") return `<div class="chips">${st.info.photoKey ? optBtn(st.bg === "place", 'data-st-bg="place"', "image", t("stBgPlace")) : ""}${optBtn(st.bg === "own", 'data-st-bg="own"', "camera", t("stBgOwn"))}${optBtn(st.bg === "dark", 'data-st-bg="dark"', "moon", t("stBgDark"))}</div>
-      ${stRange("stDim", t("stDim"), 0, 0.7, 0.01, st.dim)}`;
+      ${stRange("stDim", t("stDim"), 0, 0.7, 0.01, st.dim)}${st.bg === "place" && PHOTOS[st.shot] ? `<p class="credit">${extLink(photoPage(st.shot), photoCredit(st.shot))}</p>` : ""}`;
   if (st.tab === "pill") return `${stToggle("pill", st.pill)}<input id="stPillText" class="st-input" type="text" maxlength="60" aria-label="${esc(t("stPillLbl"))}" value="${esc(st.pillText)}">
       <div class="st-pills">${Object.entries(ST_PILLS).map(([k, [bg, fg]]) => `<button type="button" ${pr(st.pillStyle === k)} data-st-pill="${k}" style="background:${bg};color:${fg}">${icon("pin")}${esc((st.pillText.split(",")[0] || "").slice(0, 14))}</button>`).join("")}</div>`;
   if (st.tab === "script") return `${stToggle("script", st.script)}<input id="stScriptText" class="st-input" type="text" maxlength="30" aria-label="${esc(t("stScriptLbl"))}" value="${esc(st.scriptText)}">
@@ -7188,10 +7222,13 @@ function stRender(cv) {
   // рукописная надпись
   st.boxes.script = null;
   if (st.script && st.scriptText.trim()) {
-    const sf = ST_SCRIPTS[st.scriptFont], spx = 168 * sf.k * (0.75 + 0.25 * st.size);
+    const sf = ST_SCRIPTS[st.scriptFont], room = SW - 80; let spx = 168 * sf.k * (0.75 + 0.25 * st.size);
     ctx.save(); ctx.font = stFont(sf, spx);
-    const w = ctx.measureText(st.scriptText).width;
-    const sx = clamp((st.align === "center" ? st.gx + maxW / 2 - w / 2 : st.gx) + st.sdx, -w / 2, SW - w / 2), sy = clamp(y + st.sdy, 0, SH - spx);
+    let w = ctx.measureText(st.scriptText).width;
+    if (w > room) { spx *= room / w; w = room; ctx.font = stFont(sf, spx); } // длинное название — мельче, зато целиком
+    const x0 = st.align === "center" ? st.gx + maxW / 2 - w / 2 : st.gx;
+    const sx = clamp(x0 + st.sdx, 40, SW - 40 - w), sy = clamp(y + st.sdy, w * 0.07, SH - spx); // за край кадра надпись не уходит
+    st.boxes.scriptAt = [sx - x0, sy - y];
     ctx.translate(sx, sy); ctx.rotate(-0.07);
     ctx.shadowColor = dark ? "rgba(255,255,255,.4)" : "rgba(0,0,0,.35)"; ctx.shadowBlur = 14;
     ctx.fillStyle = st.color; ctx.globalAlpha = 0.96; ctx.textAlign = "left"; ctx.textBaseline = "top"; ctx.fillText(st.scriptText, 0, 0);
@@ -7200,8 +7237,8 @@ function stRender(cv) {
   }
   // автор фото (лицензия CC BY-SA требует подписи) и водяной знак
   ctx.save(); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.shadowColor = "rgba(0,0,0,.55)"; ctx.shadowBlur = 6;
-  const ph = st.bg === "place" && img && PHOTOS[st.info.photoKey];
-  if (ph) { ctx.font = "600 22px 'Onest', -apple-system, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.72)"; ctx.fillText(`${t("photoBy")}: ${ph.author}, ${ph.license}, Wikimedia Commons`, SW / 2, SH - 236); }
+  const ph = st.bg === "place" && img && PHOTOS[st.shot];
+  if (ph) { ctx.font = "600 22px 'Onest', -apple-system, sans-serif"; ctx.fillStyle = "rgba(255,255,255,.72)"; ctx.fillText(`${t("photoBy")}: ${ph.author}, ${ph.license}, ${photoSites([st.shot])}`, SW / 2, SH - 236); }
   if (BRAND.watermark) { ctx.font = "800 30px 'Onest', sans-serif"; ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.fillText(BRAND.watermark, SW / 2, SH - 280); }
   ctx.restore();
   ctx.restore();
@@ -7215,7 +7252,8 @@ function stBindCanvas() {
   cv.addEventListener("pointerdown", (e) => {
     const st = S.st; if (!st) return;
     const p = pt(e), what = inBox(st.boxes.script, p) ? "script" : inBox(st.boxes.group, p) ? "group" : "bg";
-    drag = {what, p, gx: st.gx, gy: st.gy, sdx: st.sdx, sdy: st.sdy, panX: st.panX, panY: st.panY};
+    const at = st.boxes.scriptAt || [st.sdx, st.sdy]; // откуда тянем надпись: с того места, где она нарисована
+    drag = {what, p, gx: st.gx, gy: st.gy, sdx: at[0], sdy: at[1], panX: st.panX, panY: st.panY};
     try { cv.setPointerCapture(e.pointerId); } catch (err) {}
     e.preventDefault();
   });
@@ -7237,22 +7275,31 @@ function stBindCanvas() {
 }
 const stImgCache = {};
 const loadImage = (src, cors) => new Promise((res, rej) => { const im = new Image(); if (cors) im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = () => rej(new Error("img")); im.src = src; });
-/* фото места: сначала встроенное превью (сразу), потом хорошее качество */
+/* Фото места: сразу — встроенное превью, потом хорошее качество. Если вертикальный снимок не загрузился
+   (нет интернета), берём обычное фото места: оно часто уже есть в памяти телефона. */
 async function stLoadBg() {
-  const st = S.st, key = st && st.info.photoKey; if (!key) return;
-  if (stImgCache[key]) { st.img = stImgCache[key]; stDraw(); return; }
-  const th = THUMB(key);
-  if (th) { try { const im = await loadImage(th); if (!st.img) { st.img = im; stDraw(); } } catch (e) {} }
-  const tries = [];
-  if (/^https?:$/.test(location.protocol)) tries.push([`photos/${photoSlug(key)}.webp`, false]);
-  [1920, 1280].forEach((w) => { const u = wmUrl(key, w); if (u && !tries.some((x) => x[0] === u)) tries.push([u, true]); });
+  const st = S.st, main = st && st.info.photoKey; if (!main) return;
+  const put = (im, key) => {
+    if (S.st !== st) return;
+    st.img = im;
+    if (st.shot !== key) { st.shot = key; if (st.bg === "place") stCenter(st); if (st.tab === "bg") stPanel(); }
+    stDraw();
+  };
+  if (stImgCache[st.shot]) { put(stImgCache[st.shot], st.shot); return; }
+  const web = /^https?:$/.test(location.protocol), tries = [];
+  new Set([st.shot, main]).forEach((key) => {
+    if (web) tries.push([`photos/${photoSlug(key)}.webp`, key, false]);
+    [1920, 1280].forEach((w) => { const u = wmUrl(key, w); if (u && !tries.some((x) => x[0] === u)) tries.push([u, key, true]); });
+  });
+  const th = THUMB(st.shot);
+  if (th) { try { const im = await loadImage(th); if (!st.img) put(im, st.shot); } catch (e) {} }
   const show = (on) => { const el = $("#stLoad"); if (el && S.st === st) el.classList.toggle("hidden", !on); };
-  show(true);
-  for (const [u, cors] of tries) {
-    try { const im = await loadImage(u, cors); stImgCache[key] = im; if (S.st === st) { st.img = im; stDraw(); } break; } catch (e) {}
+  show(true); let ok = false;
+  for (const [u, key, cors] of tries) {
+    try { const im = await loadImage(u, cors); stImgCache[key] = im; put(im, key); ok = true; break; } catch (e) {}
   }
   show(false);
-  if (!stImgCache[key] && S.st === st && /^https?:$/.test(location.protocol)) toast(t("stLoadFail")); // не отдаём молча мутную картинку
+  if (!ok && S.st === st && web) toast(t("stLoadFail")); // не отдаём молча мутную картинку
 }
 function stOwnPhoto(file) {
   if (!file || !S.st) return;
@@ -7306,7 +7353,7 @@ function stClick(b) {
   else if (d.stToggle) st[d.stToggle] = !st[d.stToggle];
   else if (d.stBg) {
     if (d.stBg === "own" && (!st.own || st.bg === "own")) { $("#stFile").click(); return true; }
-    st.bg = d.stBg; st.panX = st.panY = 0.5;
+    st.bg = d.stBg; stCenter(st);
   } else return false;
   haptic(); stPrefs(); stPanel(); stDraw(); stEnsureFonts();
   return true;
@@ -8179,9 +8226,10 @@ function bookInfo(B, v, plan) {
   B.text(CONTACT.site.replace(/^https?:\/\//, "").replace(/\/$/, ""), {size: 10, icon: "globe", url: CONTACT.site});
   B.y += 10;
   B.text(tf("bookDisclaimer", {d: fmtYM(DATES_CHECKED)}), muted);
-  // фото — Wikimedia Commons: лицензии CC BY и CC BY-SA требуют назвать авторов и в напечатанной книжке
+  // лицензии CC BY и CC BY-SA требуют назвать авторов фото и в напечатанной книжке
   const keys = new Set(ids.map((id) => CITIES[id].photoKey)); plan.days.forEach(({day}) => dayItems(day).forEach((k) => keys.add(k)));
-  B.y += 6; B.text(`${t("photosCredits")} (Wikimedia Commons): ${[...keys].filter((k) => PHOTOS[k]).map((k) => `${photoTitle(k)} — ${PHOTOS[k].author}, ${PHOTOS[k].license}`).join("; ")}.`, {size: 7, color: BK_C.muted});
+  const shots = [...keys].filter((k) => PHOTOS[k]);
+  B.y += 6; B.text(`${t("photosCredits")}: ${shots.map((k) => `${photoTitle(k)} — ${PHOTOS[k].author}, ${PHOTOS[k].license}`).join("; ")}. ${tf("photosNote", {src: photoSites(shots)})}`, {size: 7, color: BK_C.muted});
   B.y += 4; B.text(tf("bookPrepared", {d: fmtD(new Date())}), {size: 7, color: BK_C.muted});
 }
 function bookFooters(B) {
@@ -8575,7 +8623,7 @@ async function loadRate() {
   } catch (e) {} finally { clearTimeout(tm); }
 }
 // для тестов и отладки (console): window.QZ.optimizeRoute(["vienna","rome"], "vienna", null)
-window.QZ = {optimizeRoute, allocateDays, pathHours, S, render, visaTrip, visaMessage, itineraryText, makeItineraryPdf, photoSlug, openStoryStudio, stBlob,
+window.QZ = {optimizeRoute, allocateDays, pathHours, S, render, visaTrip, visaMessage, itineraryText, makeItineraryPdf, photoSlug, storyPhoto, openStoryStudio, stBlob,
   easterDate, closureOn, holidayOn, dayNotes, planCity, planTrip, cvOutHTML, renderTrip, prayerTimes, qiblaDeg, prayerNear, renderPrayer,
   TRIP_CODE, tripCode, parseTripCode, shareUrl, tripMessage, makeBookPdf, peopleText, visaFeeAll, saveTrip, buildCityDays};
 if (tg) {
