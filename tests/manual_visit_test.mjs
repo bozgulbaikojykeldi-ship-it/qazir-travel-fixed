@@ -47,7 +47,9 @@ check("код читается обратно: manual, порядок сохра
 await page.click("#back"); await page.waitForTimeout(100);
 await page.click("#go"); await page.waitForTimeout(200);
 const before = await page.locator("#plan .spot-item").count();
-await page.locator("[data-visit]").first().click(); await page.waitForTimeout(100);
+// место свёрнуто: открываем первое место открытого дня, затем жмём «Уже был»
+await page.locator("#plan details.day[open] summary.spot-main").first().click();
+await page.locator("#plan details.spot-item[open] [data-visit]").first().click(); await page.waitForTimeout(100);
 const after = await page.locator("#plan .spot-item").count();
 check("отмеченное место скрыто", after === before - 1, `${before} → ${after}`);
 const visited = await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem("qz_visited") || "{}")));

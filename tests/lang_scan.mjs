@@ -9,6 +9,12 @@ await ctx.route(/^https?:\/\//, (r) => r.abort());
 const page = await ctx.newPage();
 const errors = [];
 page.on("pageerror", (e) => errors.push("PAGEERROR " + e.message));
+// на телефоне вкладки — в нижнем меню; «Истории», «Разговорник», «Чек-лист», «Намаз» — в окне «Ещё»
+async function goView(v) {
+  const b = page.locator(`#bnav [data-view="${v}"]`);
+  if (await b.count()) await b.click();
+  else { await page.click("#bnav [data-more]"); await page.click(`.more-list [data-view="${v}"]`); }
+}
 
 const visibleText = (sel) => page.evaluate((sel) => {
   const root = document.querySelector(sel).cloneNode(true);
@@ -35,7 +41,7 @@ for (const tab of ["local", "vegan", "halal"]) {
 }
 
 // ---- KK: вкладка «Виза»
-await page.click('[data-view="visa"]'); await page.waitForTimeout(300);
+await goView("visa"); await page.waitForTimeout(300);
 await page.$$eval("#view-visa details", (ds) => ds.forEach((d) => { d.open = true; }));
 {
   const txt = await visibleText("#view-visa");
@@ -44,7 +50,7 @@ await page.$$eval("#view-visa details", (ds) => ds.forEach((d) => { d.open = tru
   sus.slice(0, 12).forEach((l) => console.log("    ", l.slice(0, 130)));
 }
 // ---- KK: вкладка «Намаз»
-await page.click('[data-view="prayer"]'); await page.waitForTimeout(300);
+await goView("prayer"); await page.waitForTimeout(300);
 await page.$$eval("#view-prayer details", (ds) => ds.forEach((d) => { d.open = true; }));
 {
   const txt = await visibleText("#view-prayer");
@@ -52,7 +58,7 @@ await page.$$eval("#view-prayer details", (ds) => ds.forEach((d) => { d.open = t
   console.log(`KK prayer: suspicious Russian lines: ${sus.length}`);
   sus.slice(0, 12).forEach((l) => console.log("    ", l.slice(0, 130)));
 }
-await page.click('[data-view="plan"]'); await page.click("#go"); await page.waitForTimeout(300);
+await goView("plan"); await page.click("#go"); await page.waitForTimeout(300);
 
 // ---- EN: кириллица в видимом тексте
 await page.click('[data-lang="en"]'); await page.waitForTimeout(300);
@@ -64,22 +70,22 @@ const scanEn = async (label, sel) => {
   bad.slice(0, 12).forEach((l) => console.log("    ", l.slice(0, 130)));
 };
 await scanEn("result", "#view-result");
-await page.click('[data-view="guide"]'); await page.waitForTimeout(300);
+await goView("guide"); await page.waitForTimeout(300);
 await scanEn("guide", "#view-guide");
 await page.click("#guideCards .story-card [data-open-story]"); await page.waitForTimeout(300);
 await scanEn("story sheet", "#modalSheet");
 await page.keyboard.press("Escape");
-await page.click('[data-view="check"]'); await page.waitForTimeout(200);
+await goView("check"); await page.waitForTimeout(200);
 await scanEn("checklist", "#view-check");
-await page.click('[data-view="visa"]'); await page.waitForTimeout(200);
+await goView("visa"); await page.waitForTimeout(200);
 await page.$$eval("#view-visa details", (ds) => ds.forEach((d) => { d.open = true; }));
 await scanEn("visa", "#view-visa");
-await page.click('[data-view="plan"]'); await page.waitForTimeout(200);
+await goView("plan"); await page.waitForTimeout(200);
 await scanEn("planner", "#view-plan");
-await page.click('[data-view="prayer"]'); await page.waitForTimeout(300);
+await goView("prayer"); await page.waitForTimeout(300);
 await page.$$eval("#view-prayer details", (ds) => ds.forEach((d) => { d.open = true; }));
 await scanEn("prayer", "#view-prayer");
-await page.click('[data-view="plan"]'); await page.waitForTimeout(200);
+await goView("plan"); await page.waitForTimeout(200);
 
 // ---- RU: шаблоны и undefined
 await page.click('[data-lang="ru"]'); await page.waitForTimeout(200);
