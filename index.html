@@ -617,7 +617,7 @@ details[open]>summary>.chev{transform:rotate(180deg)}
 .cv-sub{margin-top:5px;font-size:14.5px;color:var(--muted)}
 .cv .field{margin-top:14px}
 .cv .field input{font-size:22px;font-weight:700}
-.cv-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(46px,1fr));gap:7px;margin-top:12px}
+.cv-quick{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:7px;margin-top:12px}
 .cv-quick>button{justify-content:center;padding:6px 2px}
 .emb{padding:16px 0;border-top:1px solid var(--line)}
 .emb:first-of-type{border-top:0;padding-top:0}
@@ -743,6 +743,7 @@ textarea.st-input{resize:vertical;min-height:120px}
 }
 @media (max-width:374px){
   .top>.wrap{gap:6px}
+  .cv-quick[data-n="5"],.cv-quick[data-n="6"]{grid-template-columns:repeat(3,1fr)}
   .top-r{gap:0}
   .logo{gap:6px}
   .logo .word{width:104px}
@@ -5690,7 +5691,8 @@ const T = {
     tripTitleGuide: "Орын тарихы", stPillLbl: "Орын белгісіндегі мәтін", stScriptLbl: "Қолжазба мәтіні", stTextLbl: "Сторис мәтіні",
     stLoadFail: "Фотоның жоғары сапалы нұсқасы жүктелмеді — қазір шағын көшірмесі тұр. Интернетті тексеріңіз.",
     tripIntro: "Бағаны теңгеге аудару, Қазақстан елшіліктері және бірдеңе болса не істеу керегі. Бәрі интернетсіз ашылады.", tripDeleted: "Сапар өшірілді.",
-    stColorNames: ["ақ", "ақшыл сары", "алтын", "маржан", "қою көк"],
+    stColorNames: ["ақ", "ақшыл сары", "алтын", "маржан", "қою көк"], stBadFile: "Бұл файл ашылмады. Басқа фото таңдаңыз (JPEG немесе PNG).",
+    stSmallPhoto: "Фото кішкентай ({w}×{h}): стористе бұлыңғыр көрінеді. Үлкенірек фото таңдаған дұрыс.",
     // виза
     visaHeroTitle: "Qazir Travel-мен Шенген визасы", visaHeroText: "Қай консулдыққа тапсыру керегін айтамыз, құжаттарды тексереміз және тапсыруға жазылуға көмектесеміз. Бәрі WhatsApp арқылы.",
     visaTripTitle: "Сіздің сапарыңыз", visaNoPlan: "«Жоспар» бөлімінде қалаларды таңдаңыз — қай консулдыққа тапсыру керегін көрсетеміз.", visaToPlan: "Жоспар құру", visaEditPlan: "Жоспарды өзгерту",
@@ -5836,7 +5838,8 @@ const T = {
     tripTitleGuide: "История места", stPillLbl: "Текст на плашке", stScriptLbl: "Рукописная надпись", stTextLbl: "Текст сторис",
     stLoadFail: "Не удалось загрузить фото в высоком качестве — сейчас стоит уменьшенная копия. Проверьте интернет.",
     tripIntro: "Перевод цен в тенге, посольства Казахстана и что делать, если что-то случилось. Всё открывается без интернета.", tripDeleted: "Поездка удалена.",
-    stColorNames: ["белый", "кремовый", "золотой", "коралловый", "тёмно-синий"],
+    stColorNames: ["белый", "кремовый", "золотой", "коралловый", "тёмно-синий"], stBadFile: "Этот файл не открылся. Выберите другое фото (JPEG или PNG).",
+    stSmallPhoto: "Фото маленькое ({w}×{h}): в сторис будет нечётким. Лучше выбрать фото крупнее.",
     // виза
     visaHeroTitle: "Шенгенская виза с Qazir Travel", visaHeroText: "Подскажем, в какое консульство подавать, проверим документы и поможем записаться на подачу. Всё через WhatsApp.",
     visaTripTitle: "Ваша поездка", visaNoPlan: "Выберите города во вкладке «План» — покажем, в какое консульство подавать.", visaToPlan: "Составить план", visaEditPlan: "Изменить план",
@@ -5977,7 +5980,8 @@ const T = {
     tripTitleGuide: "The story of the place", stPillLbl: "Label text", stScriptLbl: "Handwritten title", stTextLbl: "Story text",
     stLoadFail: "The high-quality photo did not load, so a small copy is shown. Check your connection.",
     tripIntro: "Convert prices to tenge, find Kazakhstan’s embassies and see what to do if something goes wrong. It all opens offline.", tripDeleted: "Trip deleted.",
-    stColorNames: ["white", "cream", "gold", "coral", "navy"],
+    stColorNames: ["white", "cream", "gold", "coral", "navy"], stBadFile: "This file could not be opened. Choose another photo (JPEG or PNG).",
+    stSmallPhoto: "This photo is small ({w}×{h}) and will look blurry in the story. A larger one is better.",
     // виза
     visaHeroTitle: "Schengen visa with Qazir Travel", visaHeroText: "We tell you which consulate to apply to, check your documents and help you book an appointment. All on WhatsApp.",
     visaTripTitle: "Your trip", visaNoPlan: "Pick cities on the Plan tab and we will show which consulate to apply to.", visaToPlan: "Make a plan", visaEditPlan: "Edit plan",
@@ -7302,10 +7306,13 @@ function stOwnPhoto(file) {
   if (!file || !S.st) return;
   const url = URL.createObjectURL(file), st = S.st;
   loadImage(url).then((im) => {
+    const w = im.naturalWidth, h = im.naturalHeight;
+    if (!w || !h) throw new Error("empty");
     if (S.st !== st) { URL.revokeObjectURL(url); return; }
     if (st.ownUrl) URL.revokeObjectURL(st.ownUrl);
     st.own = im; st.ownUrl = url; st.bg = "own"; st.panX = st.panY = 0.5; stPanel(); stDraw();
-  }).catch(() => toast(t("stFail")));
+    if (Math.max(SW / w, SH / h) > 2) toast(tf("stSmallPhoto", {w, h})); // растянется больше чем вдвое — честно предупреждаем
+  }).catch(() => { URL.revokeObjectURL(url); toast(t("stBadFile")); });
 }
 function stBlob() {
   return new Promise((res) => {
@@ -7687,7 +7694,7 @@ function renderTrip() {
   cells.push([cardHTML("exchange", t("cvTitle"), `<div class="chips">${CV_CURS.map(([c, sym]) => optBtn(S.cv.cur === c, `data-cv-cur="${c}"`, "", sym === c ? c : `${sym} ${c}`)).join("")}</div>
     <label class="field"><span>${t("cvAmount")}</span><input id="cvAmount" type="text" inputmode="decimal" autocomplete="off" value="${esc(S.cv.amount)}"></label>
     <div class="cv-out" id="cvOut" aria-live="polite">${cvOutHTML()}</div>
-    <div class="chips cv-quick">${quick.map((n) => `<button type="button" data-cv-n="${n}">${fmt(n)}</button>`).join("")}</div>
+    <div class="chips cv-quick" data-n="${quick.length}" style="--n:${quick.length}">${quick.map((n) => `<button type="button" data-cv-n="${n}">${fmt(n)}</button>`).join("")}</div>
     <p class="note">${t("cvHint")}. ${r.fallback ? tf("rateFallback", {d: fmtYM(r.date)}) : tf("rateNote", {d: r.date})}</p>`, "cv"), 0]);
   const embHTML = (e) => `<div class="emb">
       <div class="emb-h">${flag(e.cc)}<b>${esc(L(e.name))}</b>${onTrip.includes(e.country) ? tripTag() : ""}</div>

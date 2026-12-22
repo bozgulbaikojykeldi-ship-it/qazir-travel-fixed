@@ -137,6 +137,19 @@ const tests = [
     });
     const bad = Object.entries(r).filter(([, [l, x]]) => !(l > 5 && x < 1075 && x > l));
     check("сторис: надпись «от руки» целиком в кадре — длинные города, 30 букв, перетаскивание за край", !bad.length, JSON.stringify(bad.length ? r : ""));
+  },
+  async () => { // своё фото в сторис: попадает в готовую картинку; маленькое — с предупреждением; не картинка — понятное сообщение, прежнее фото на месте
+    const p = await phone();
+    const pic = async (w, h, color) => Buffer.from(await p.evaluate(([w, h, color]) => { const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d"); x.fillStyle = color; x.fillRect(0, 0, w, h); return c.toDataURL("image/png").split(",")[1]; }, [w, h, color]), "base64");
+    const pick = async (name, buffer) => { await p.evaluate(() => { document.querySelector("#toast").textContent = ""; }); const [ch] = await Promise.all([p.waitForEvent("filechooser"), p.click('[data-st-bg="own"]')]); await ch.setFiles({name, mimeType: "image/png", buffer}); await p.waitForTimeout(250); };
+    const look = () => p.evaluate(async () => { const im = await createImageBitmap(await QZ.stBlob()), c = document.createElement("canvas"); c.width = im.width; c.height = im.height; const x = c.getContext("2d"); x.drawImage(im, 0, 0); const [r, g, b] = x.getImageData(540, 40, 1, 1).data;
+      return {size: im.width + "×" + im.height, red: r > 120 && g < 60 && b < 60, own: [S.st.own.naturalWidth, S.st.own.naturalHeight].join("×"), toast: document.querySelector("#toast").textContent, want: {bad: T.ru.stBadFile, small: T.ru.stSmallPhoto.replace("{w}", 300).replace("{h}", 200)}}; });
+    await p.evaluate(() => QZ.openStoryStudio({type: "place", id: "rome-colosseum"})); await p.click('[data-st-tab="bg"]');
+    await pick("photo.png", await pic(1600, 1200, "#d01818")); const ok = await look();
+    await pick("small.png", await pic(300, 200, "#1838d0")); const small = await look();
+    await pick("text.png", Buffer.from("это не картинка")); const bad = await look();
+    check("сторис: своё фото попадает в картинку 1080×1920", ok.size === "1080×1920" && ok.red && ok.own === "1600×1200" && !ok.toast, JSON.stringify(ok));
+    check("сторис: маленькое фото — предупреждение; не картинка — понятное сообщение, прежнее фото остаётся", small.own === "300×200" && small.toast === small.want.small && bad.toast === bad.want.bad && bad.own === "300×200", small.toast + " | " + bad.toast);
   }
 ];
 // по 4 «телефона» сразу: независимые проверки идут параллельно
