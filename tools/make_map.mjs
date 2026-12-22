@@ -10,7 +10,7 @@ const topo = require("topojson-client"), simp = require("topojson-simplify");
 const world = JSON.parse(fs.readFileSync(require.resolve("world-atlas/countries-50m.json"), "utf8"));
 
 // охват и масштаб: 1 градус долготы = K единиц; проекция Меркатора (та же, что в приложении, функция mapXY)
-const BOX = {west: -7, east: 26, north: 56, south: 36}, K = 100, MIN_AREA = 60;
+const BOX = {west: -16, east: 38, north: 59, south: 34}, K = 100, MIN_AREA = 60;
 const merc = (lat) => (Math.log(Math.tan(Math.PI / 4 + (lat * Math.PI) / 360)) * 180) / Math.PI;
 const XY = ([lon, lat]) => [(lon - BOX.west) * K, (merc(BOX.north) - merc(Math.max(-85, Math.min(85, lat)))) * K];
 const W = Math.round((BOX.east - BOX.west) * K), H = Math.round((merc(BOX.north) - merc(BOX.south)) * K);

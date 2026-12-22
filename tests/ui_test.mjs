@@ -81,6 +81,28 @@ check("у каждой картинки есть alt", !bad.alt, bad.alt);
 check("id не повторяются", !bad.ids.size, [...bad.ids].join());
 check("на каждом экране один главный заголовок", !bad.h1.size, [...bad.h1].join());
 check("кнопки на телефоне не ниже 36 px", !bad.tap.size, [...bad.tap].join("; "));
+// 2б. тесные ширины: название города не рвётся посреди слова, дни стоят в один ряд, самая длинная сумма не заходит под кнопку
+{
+  const out = [];
+  await Promise.all([320, 360, 390, 960, 1024, 1180].map(async (w) => {
+    const p = await open(w);
+    for (const lang of LANGS) out.push(...(await p.evaluate(([w, lang]) => {
+      const r = [], box = (e) => e.getBoundingClientRect(), tag = (x) => r.push(`${w} ${lang}: ${x}`);
+      Object.assign(QZ.S, {lang, view: "plan", tier: 4, days: 14, cities: ["paris", "barcelona", "rome", "venice", "vienna", "amsterdam", "budapest", "prague"]}); QZ.render();
+      document.querySelectorAll(".city .nm b").forEach((b) => { if (box(b).height > parseFloat(getComputedStyle(b).fontSize) * 1.9) tag("рвётся «" + b.textContent + "»"); });
+      if (new Set([...document.querySelectorAll("#days button")].map((b) => Math.round(box(b).top))).size > 1) tag("дни в два ряда");
+      if (document.documentElement.scrollWidth > w) tag("прокрутка вбок");
+      if (w < 960) {
+        const b = document.querySelector("#barInfo b"), s = [...b.querySelectorAll("span")].find((x) => box(x).width > 2) || b, rg = document.createRange(); rg.selectNodeContents(s);
+        if (rg.getBoundingClientRect().right > box(document.querySelector("#go")).left - 4) tag("сумма под кнопкой: " + s.textContent);
+        if (!/\d/.test(s.textContent)) tag("нет суммы");
+      }
+      return r;
+    }, [w, lang])));
+    await p.context().close();
+  }));
+  check("тесные ширины 320–1180 px: слова целы, дни в один ряд, сумма не под кнопкой", !out.length, out.join("; "));
+}
 // 3. исходник: значки, которые просит код и данные, есть в спрайте; эмодзи нет и в данных
 {
   const src = fs.readFileSync("src/index.src.html", "utf8"), have = new Set([...src.matchAll(/<symbol id="i-([\w-]+)"/g)].map((m) => m[1]));

@@ -9,7 +9,12 @@
   python3 tools/fetch_photos.py --better         ещё и те, что можно взять крупнее, чем лежат сейчас
   python3 tools/fetch_photos.py --all            перекачать все
   python3 tools/fetch_photos.py "Colosseum" ...  только эти ключи PHOTOS (после замены файла в PHOTOS)
+  --contact=<сайт или e-mail>                    добавить к запросам, как с вами связаться (см. ниже)
 Потом: сборка (build.sh / build.ps1). Превью в src/thumbs.html для новых фото скрипт обновит сам.
+
+Wikimedia просит программы сообщать, как связаться с их владельцем; без этого отдаёт лишь несколько файлов в минуту
+(ответ 429). Скрипт в любом случае ждёт столько, сколько она просит, но с --contact работает быстрее.
+Контакт уходит только на upload.wikimedia.org и нигде не сохраняется.
 
 Фото никогда не увеличиваем: растянутый снимок хуже честного маленького.
 Имя файла (slug) считается так же, как в приложении: функция photoSlug() в src/index.src.html.
@@ -113,6 +118,10 @@ def bump_media():
 def main():
     args = sys.argv[1:]
     names = [a for a in args if not a.startswith("--")]
+    contact = next((a.split("=", 1)[1].strip() for a in args if a.startswith("--contact=")), "")
+    if contact:
+        global UA
+        UA += f" ({contact})"
     photos, big = data()
     slugs = [slug(k) for k in photos]
     dup = {s for s in slugs if slugs.count(s) > 1}
