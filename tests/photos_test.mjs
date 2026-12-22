@@ -21,6 +21,8 @@ const d = await page.evaluate(() => ({photos: PHOTOS, slugs: Object.fromEntries(
   spots: Object.values(CITIES).flatMap((c) => [...c.spots.map((s) => s.w), ...(c.trips || []).map((t) => t.w).filter(Boolean)])}));
 const keys = Object.keys(d.photos), big = new Set([...d.covers, ...d.stories]), size = {};
 for (const k of keys) { const f = `photos/${d.slugs[k]}.webp`; size[k] = fs.existsSync(f) ? webp(f) : null; }
+// размер оригинала; если в записи есть c, взята только часть снимка (слева, сверху, ширина, высота в процентах)
+const full = (k) => { const {w, h, c} = d.photos[k]; return c ? [w * c[2] / 100, h * c[3] / 100] : [w, h]; }, ratio = (k) => full(k)[0] / full(k)[1];
 const none = keys.filter((k) => !size[k]);
 check(`у всех ${keys.length} фото есть целый файл`, !none.length, none.join());
 const noPhoto = [...new Set([...d.spots, ...big])].filter((k) => !d.photos[k]);
@@ -32,9 +34,9 @@ const lost = keys.filter((k) => { const {p, u} = d.photos[k]; return !p === !u |
 check("у каждого фото есть страница источника", !lost.length, lost.join());
 const same = {}; keys.forEach((k) => { const id = d.photos[k].u || d.photos[k].file; (same[id] = same[id] || []).push(k); }); const dup = Object.entries(same).filter(([, v]) => v.length > 1);
 check("одно фото не стоит у разных мест", !dup.length, dup.map(([f, v]) => v.join(" = ")).join("; "));
-const bent = keys.filter((k) => size[k] && Math.abs(size[k][0] / size[k][1] / (d.photos[k].w / d.photos[k].h) - 1) > 0.02);
+const bent = keys.filter((k) => size[k] && Math.abs(size[k][0] / size[k][1] / ratio(k) - 1) > 0.02);
 check("пропорции файла те же, что у оригинала (не растянут, не перепутан)", !bent.length, bent.join());
-const blown = keys.filter((k) => size[k] && size[k][0] > d.photos[k].w + 2);
+const blown = keys.filter((k) => size[k] && size[k][0] > full(k)[0] + 2);
 check("фото не увеличены искусственно", !blown.length, blown.join());
 const small = keys.filter((k) => size[k] && Math.max(size[k][0], size[k][1]) < 900);
 check("длинная сторона каждого фото не меньше 900 px", !small.length, small.map((k) => `${k} ${size[k].slice(0, 2).join("×")}`).join("; "));
@@ -43,7 +45,7 @@ const soft = [...big].map((k) => d.story[k]).filter((k) => size[k]).map((k) => [
 check(`фото для сторис (${big.size}) достаточно крупные`, !soft.length, soft.map(([k, x]) => `${k} ×${x.toFixed(2)}`).join("; "));
 const own9 = keys.filter((k) => k.endsWith(" (story)")), odd = own9.filter((k) => !big.has(k.slice(0, -8)) || d.story[k.slice(0, -8)] !== k || !(size[k] && size[k][0] >= 1080 && size[k][1] >= 1920));
 check(`отдельные снимки для сторис (${own9.length}): место есть, размер полный`, !odd.length, odd.join());
-const mid = [...big].filter((k) => { const f = `photos/m/${d.slugs[k]}.webp`, s = fs.existsSync(f) ? webp(f) : null; return !s || Math.max(s[0], s[1]) < 780 || s[2] > 220e3 || Math.abs(s[0] / s[1] / (d.photos[k].w / d.photos[k].h) - 1) > 0.02; });
+const mid = [...big].filter((k) => { const f = `photos/m/${d.slugs[k]}.webp`, s = fs.existsSync(f) ? webp(f) : null; return !s || Math.max(s[0], s[1]) < 780 || s[2] > 220e3 || Math.abs(s[0] / s[1] / ratio(k) - 1) > 0.02; });
 check("у обложек и мест с историей есть лёгкий средний кадр", !mid.length, mid.join());
 const t = new Set(d.thumbs), tn = keys.filter((k) => !t.has(k)), te = d.thumbs.filter((k) => !d.photos[k]);
 check("превью есть у каждого фото и нет лишних", !tn.length && !te.length, [...tn, ...te].join());

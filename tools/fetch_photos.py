@@ -21,6 +21,7 @@ Wikimedia просит программы сообщать, как связат�
 такие файлы скрипт не качает, их скачивают со страницы и передают через «ключ=файл». w и h — размер оригинала.
 Ключ «Paris (story)» — отдельный вертикальный снимок для сторис: он нужен там, где обычное фото места
 для кадра 9:16 слишком маленькое или плохо обрезается. Нет такого ключа — в сторис идёт обычное фото.
+Поле c: [слева, сверху, ширина, высота] в процентах — взять только эту часть снимка (убрать лишнее по краям).
 
 Фото никогда не увеличиваем: растянутый снимок хуже честного маленького.
 Имя файла (slug) считается так же, как в приложении: функция photoSlug() в src/index.src.html.
@@ -61,6 +62,12 @@ console.log(JSON.stringify({big:[...big], photos:m.exports.PHOTOS}));'''
 def for_story(key, photos, big):
     """Нужен ли кадр во весь экран сторис: снимку «… (story)» и тем местам, у которых отдельного снимка нет."""
     return key.endswith(STORY) or (key in big and key + STORY not in photos)
+
+
+def part(p):
+    """Какую часть снимка берём (поле c, по умолчанию весь): её границы в долях и размер в пикселях оригинала."""
+    x, y, w, h = (v / 100 for v in p.get("c") or (0, 0, 100, 100))
+    return (x, y, x + w, y + h), round(p["w"] * w), round(p["h"] * h)
 
 
 def target(w, h, story):
@@ -151,7 +158,8 @@ def main():
     done, failed, replaced = [], [], 0
     for key, p in photos.items():
         dst = os.path.join(OUT, slug(key) + ".webp"); there = os.path.exists(dst)
-        story = for_story(key, photos, big); want = target(p["w"], p["h"], story)
+        box, pw, ph = part(p)
+        story = for_story(key, photos, big); want = target(pw, ph, story)
         if not p.get("p") and key not in files:
             if not there:
                 print("НЕТ ФАЙЛА:", key, "—", p.get("u")); failed.append(key)
@@ -165,10 +173,12 @@ def main():
         if not todo:
             continue
         try:
-            raw = os.path.expanduser(files[key]) if key in files else io.BytesIO(get(url(p, want[0])))
+            raw = os.path.expanduser(files[key]) if key in files else io.BytesIO(get(url(p, round(want[0] * p["w"] / pw))))
             im = ImageOps.exif_transpose(Image.open(raw)).convert("RGB")
             if abs(im.width / im.height / (p["w"] / p["h"]) - 1) > 0.02:
                 raise ValueError(f"пропорции {im.width}x{im.height} не те, что в PHOTOS: {p['w']}x{p['h']}")
+            if p.get("c"):
+                im = im.crop(tuple(round(v * n) for v, n in zip(box, im.size * 2)))
         except Exception as e:  # noqa: BLE001
             print("НЕ ВЫШЛО:", key, "—", e, flush=True); failed.append(key); continue
         im.thumbnail(want, Image.LANCZOS)
