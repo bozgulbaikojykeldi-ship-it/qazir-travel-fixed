@@ -4,8 +4,8 @@
    VERSION меняет build.sh / build.ps1 при каждой сборке: так телефоны получают новую версию.
    MEDIA — кэш фото: он переживает сборки. Если фото заменили под тем же именем, номер нужно увеличить —
    иначе у старых клиентов останется прежний снимок (tools/fetch_photos.py делает это сам). */
-const VERSION = "qz-7d1049a576";
-const MEDIA = "qz-media-4";
+const VERSION = "qz-4be110b181";
+const MEDIA = "qz-media-7";
 const CORE = ["index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png",
   "fonts/onest-cyrillic.woff2", "fonts/onest-cyrillic-ext.woff2", "fonts/onest-latin.woff2", "fonts/onest-latin-ext.woff2"];
 const WAIT = 5000; // столько ждём ответа сети, если есть сохранённая копия (роуминг, слабый Wi-Fi)

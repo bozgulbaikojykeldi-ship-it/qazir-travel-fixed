@@ -112,6 +112,17 @@ const tests = [
     const dump = await p.evaluate(() => JSON.stringify([{...localStorage}, {...sessionStorage}, location.href, document.cookie, QZ.shareUrl(), QZ.tripMessage ? QZ.tripMessage() : ""]));
     check("даты паспорта и имя не попадают в память телефона, ссылку и сообщение", !/2020-01-10|2030-01-09|IVANOV/i.test(dump));
   },
+  async () => { // окно закрыли и тут же открыли другое (двойное нажатие): история не сдвигается, приложение не закрывается
+    const p = await phone(plan({})); await p.evaluate(() => { document.querySelector("#go").click(); });
+    const open = () => p.evaluate(() => !document.querySelector("#modalBackdrop").classList.contains("hidden")), tap = (n, last) => p.evaluate(async ([n, last]) => {
+      const x = () => document.querySelector("#modalBackdrop:not(.hidden) .modal-close");
+      for (let i = 0; i < n; i++) { document.querySelector("#bnav [data-more]").click(); x().click(); } if (last) document.querySelector("#bnav [data-more]").click(); await new Promise((r) => setTimeout(r, 250)); }, [n, last]);
+    await tap(6, false); await tap(6, false); const a = [await p.evaluate(() => QZ.S.view), await open()];
+    await tap(5, true); const b = [await p.evaluate(() => QZ.S.view), await open()];
+    await p.goBack(); await p.waitForTimeout(150); const c = [await p.evaluate(() => QZ.S.view), await open()];
+    await p.goBack(); await p.waitForTimeout(150); const d = [await p.evaluate(() => QZ.S.view), await open()];
+    check("окна закрывают и открывают очень быстро: приложение на месте, «Назад» закрывает окно, потом экран", JSON.stringify([a, b, c, d]) === '[["result",false],["result",true],["result",false],["plan",false]]', JSON.stringify([a, b, c, d]));
+  },
   async () => { // надпись «от руки» в сторис: длинные названия обрезались о край, если рукописный шрифт не загрузился
     const p = await phone();
     const r = await p.evaluate(async () => {
