@@ -1,62 +1,60 @@
 #!/usr/bin/env python3
-"""Добавляет встроенные превью (WebP, base64) в src/thumbs.html для фото из PHOTOS, у которых превью ещё нет.
+"""Встроенные превью (WebP, base64) в src/thumbs.html — их видно сразу и без интернета.
 
-Берёт фото из photos/<slug>.webp (сначала запустите tools/fetch_photos.py).
-Размер: 420x280 для обложек городов и мест с историей (как у остальных), 240x160 — для остальных.
-Запуск из папки проекта: python3 tools/fetch_photos.py && python3 tools/make_thumbs.py
+Берёт фото из photos/<slug>.webp (их скачивает tools/fetch_photos.py; он же сам обновляет превью новых фото).
+Размер: 420x280 для обложек городов и мест с историей, 240x160 — для остальных.
+Кадр: если у фото в PHOTOS есть поле f ("50% 30%"), при обрезке держим на виду эту часть снимка.
+
+Запуск из папки проекта:
+  python3 tools/make_thumbs.py                   только недостающие
+  python3 tools/make_thumbs.py --all             все заново
+  python3 tools/make_thumbs.py "Colosseum" ...   только эти ключи PHOTOS
 """
-import base64, io, json, os, re, subprocess, sys
+import base64, io, json, os, re, sys
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-from fetch_photos import slug  # noqa: E402
+from fetch_photos import data, slug  # noqa: E402
 
 THUMBS = os.path.join(ROOT, "src", "thumbs.html")
+ROW = re.compile(r'^\s*("(?:[^"\\]|\\.)*"): "(data:image/webp;base64,[^"]*)",?$', re.M)
 
 
-def big_keys():
-    """Ключи, которым нужен большой размер: photoKey города и места с историей (storyId)."""
-    js = r'''
-const fs=require("fs"); const s=fs.readFileSync(process.argv[1],"utf8");
-const a=s.indexOf("<script id=\"qz-data\">")+21, b=s.indexOf("</script>",a);
-const m={exports:{}}; new Function("module", s.slice(a,b)+";module.exports={CITIES,PHOTOS};")(m);
-const big=[]; for (const c of Object.values(m.exports.CITIES)) { big.push(c.photoKey); c.spots.forEach((x)=>{ if (x.storyId) big.push(x.w); }); }
-console.log(JSON.stringify({big, keys: Object.keys(m.exports.PHOTOS)}));'''
-    out = subprocess.run(["node", "-e", js, os.path.join(ROOT, "src", "index.src.html")], capture_output=True, text=True, check=True).stdout
-    return json.loads(out)
+def focus(p):
+    m = re.fullmatch(r"(\d+)% (\d+)%", p.get("f") or "")
+    return (int(m[1]) / 100, int(m[2]) / 100) if m else (0.5, 0.5)
 
 
-def thumb(path, size):
+def thumb(path, size, f):
     im = Image.open(path).convert("RGB")
     tw, th = size
     k = max(tw / im.width, th / im.height)
     im = im.resize((max(tw, round(im.width * k)), max(th, round(im.height * k))), Image.LANCZOS)
-    x, y = (im.width - tw) // 2, (im.height - th) // 2
+    x, y = round((im.width - tw) * f[0]), round((im.height - th) * f[1])
     im = im.crop((x, y, x + tw, y + th))
-    buf = io.BytesIO(); im.save(buf, "WEBP", quality=62 if size[0] > 300 else 58, method=6)
+    buf = io.BytesIO(); im.save(buf, "WEBP", quality=62 if tw > 300 else 58, method=6)
     return "data:image/webp;base64," + base64.b64encode(buf.getvalue()).decode()
 
 
-def main():
-    info = big_keys()
+def update(keys=(), redo_all=False):
+    """Пересобирает превью для keys (и для всех, у которых их ещё нет). Порядок строк — как в PHOTOS."""
+    photos, big = data()
     src = open(THUMBS, encoding="utf-8").read()
-    have = set(json.loads('"' + k + '"') for k in re.findall(r'^"((?:[^"\\]|\\.)*)": "data:', src, re.M))
-    add, missing = [], []
-    for key in info["keys"]:
-        if key in have:
-            continue
+    head = src[:src.index("const THUMBS = {") + len("const THUMBS = {")]
+    have = {json.loads(k): v for k, v in ROW.findall(src)}
+    rows, made, missing = [], 0, []
+    for key, p in photos.items():
         f = os.path.join(ROOT, "photos", slug(key) + ".webp")
-        if not os.path.exists(f):
-            missing.append(key); continue
-        size = (420, 280) if key in info["big"] else (240, 160)
-        add.append(f'{json.dumps(key, ensure_ascii=False)}: "{thumb(f, size)}"')
-    if add:
-        i = src.rindex("\n};")
-        src = src[:i] + ",\n" + ",\n".join(add) + src[i:]
-        open(THUMBS, "w", encoding="utf-8").write(src)
-    print(f"добавлено превью: {len(add)}; нет фото в photos/: {len(missing)} {missing[:8]}")
+        if redo_all or key in keys or key not in have:
+            if os.path.exists(f):
+                have[key] = thumb(f, (420, 280) if key in big else (240, 160), focus(p)); made += 1
+            elif key not in have:
+                missing.append(key); continue
+        rows.append(f"{json.dumps(key, ensure_ascii=False)}: \"{have[key]}\"")
+    open(THUMBS, "w", encoding="utf-8").write(head + "\n" + ",\n".join(rows) + "\n};\n</script>\n")
+    print(f"превью: обновлено {made}, всего {len(rows)}; нет фото в photos/: {len(missing)} {missing[:8]}")
 
 
 if __name__ == "__main__":
-    main()
+    update([a for a in sys.argv[1:] if not a.startswith("--")], "--all" in sys.argv)

@@ -1,0 +1,120 @@
+// Ошибки, найденные при обновлении 2026-12-22, — чтобы не вернулись: дата идущей поездки, память телефона,
+// «Назад» и окна, чужая ссылка поверх своего плана, свой порядок городов, перевод цен, праздники Нидерландов.
+// Запуск из папки проекта: node tests/regress_test.mjs   (сеть закрыта)
+import pw from "playwright";
+const {chromium} = pw;
+const FILE = process.env.QZ_FILE || "file://" + process.cwd() + "/index.html";
+const browser = await chromium.launch();
+let fails = 0; const errors = [];
+const check = (name, ok, extra) => { if (!ok) fails++; console.log(`${ok ? "OK  " : "FAIL"} ${name}${extra ? " — " + extra : ""}`); };
+// каждая проверка — в своём «телефоне»: чистая память, русский язык
+async function phone(storage = {}, opt = {}) {
+  const ctx = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true, ...opt});
+  await ctx.route(/^https?:\/\//, (r) => r.abort());
+  await ctx.addInitScript((st) => { if (sessionStorage.getItem("seeded")) return; sessionStorage.setItem("seeded", "1"); for (const [k, v] of Object.entries(st)) localStorage.setItem(k, v); }, {qz_lang: '"ru"', ...storage});
+  const page = await ctx.newPage(); page.setDefaultTimeout(6000); page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto(FILE); await page.waitForFunction(() => window.QZ && document.querySelector("[data-city]"));
+  return page;
+}
+const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+const plan = (o) => ({qz_plan: JSON.stringify({tier: 2, style: "mix", cities: ["vienna", "budapest"], autoEnd: true, days: 7, people: 2, kids: [], pace: 3, start: iso(40), ...o})});
+const view = (p, v) => p.evaluate((v) => { document.querySelector(`#bnav [data-view="${v}"]`)?.click(); }, v);
+
+const tests = [
+  async () => { // дата поездки, которая уже идёт, не сбрасывается
+    const p = await phone(plan({start: iso(-2)}));
+    check("поездка идёт третий день: дата начала не меняется", (await p.evaluate(() => QZ.S.start)) === iso(-2));
+    await p.click("#go"); await p.waitForSelector("#plan .card");
+    check("прошедшие дни свёрнуты под кнопку, сегодняшний виден", (await p.locator("[data-past-toggle]").count()) === 1 && (await p.locator("#plan details.day").count()) === 5, String(await p.locator("#plan details.day").count()));
+    const last = await phone(plan({start: iso(-6)})), over = await phone(plan({start: iso(-7)}));
+    check("последний день — ещё та же поездка, на следующий — новая дата через 30 дней", (await last.evaluate(() => QZ.S.start)) === iso(-6) && (await over.evaluate(() => QZ.S.start)) === iso(30));
+  },
+  async () => { // ссылка на идущую поездку
+    const p = await phone(), code = `2x-vibu-d7-p2-${iso(-1).replace(/-/g, "")}`;
+    const r = await p.evaluate((c) => QZ.parseTripCode(c), code);
+    check("ссылка на идущую поездку открывается со своей датой", r && r.start === iso(-1), JSON.stringify(r && r.start));
+  },
+  async () => { // мусор в памяти телефона
+    const bad = {qz_plan: '{"tier":99,"style":"zzz","cities":["vienna","atlantis",5,null,"vienna"],"startCity":"atlantis","days":"много","people":-4,"kids":"нет","pace":7,"start":"2026-02-31"}',
+      qz_trips: '{"a":1}', qz_visited: "[1,2]", qz_checks: "null", qz_vdocs: '"x"', qz_cur: '"XXX"', qz_cvCur: "42", qz_rate: '{"ts":9999999999999,"KZT":"abc"}', qz_story_style: "[]", qz_theme: "{"};
+    const n = errors.length, p = await phone(bad);
+    const s = await p.evaluate(() => ({c: QZ.S.cities.join(), t: QZ.S.tier, st: QZ.S.style, d: QZ.S.days, p: QZ.S.people, k: QZ.S.kids.length, pace: QZ.S.pace, cur: QZ.S.cur, trips: QZ.S.trips.length}));
+    check("испорченная память: приложение открывается, значения заменены на обычные", errors.length === n && JSON.stringify(s) === '{"c":"vienna","t":2,"st":"mix","d":7,"p":1,"k":0,"pace":3,"cur":"KZT","trips":0}', JSON.stringify(s));
+    await p.click("#go"); await p.waitForSelector("#total .big");
+    const bigs = await p.$eval("#total .big", (e) => e.textContent);
+    check("сумма считается и с испорченным курсом", /\d/.test(bigs) && !/NaN|undefined/.test(await p.$eval("#view-result", (e) => e.textContent)), bigs);
+    for (const v of ["visa", "trip", "guide", "phrases", "check", "prayer"]) await p.evaluate((v) => { QZ.S.view = v; QZ.render(); }, v);
+    check("все разделы открываются без ошибок", errors.length === n, errors.slice(n).join(" | "));
+  },
+  async () => { // «Назад»: сначала окно, потом экран
+    const p = await phone(plan({})), at = () => p.evaluate(() => ({v: QZ.S.view, m: !document.querySelector("#modalBackdrop").classList.contains("hidden")}));
+    await p.click("#go"); await p.click("#bnav [data-more]");
+    const open = await at(); await p.goBack(); const shut = await at(); await p.goBack(); const home = await at();
+    check("«Назад» закрывает окно «Ещё», а экран остаётся", open.m && open.v === "result" && !shut.m && shut.v === "result", JSON.stringify([open, shut]));
+    check("ещё раз «Назад» — на главный экран, а не вон из приложения", home.v === "plan" && !home.m, JSON.stringify(home));
+    await p.goForward(); check("«Вперёд» возвращает план", (await at()).v === "result");
+    await p.click("#bnav [data-more]"); await p.click('.more-item[data-view="guide"]'); await p.click("#guideCards .story-card [data-open-place]");
+    await p.keyboard.press("Escape"); await p.waitForTimeout(80); const g = await at(); await p.goBack(); await p.waitForTimeout(80); const r = await at();
+    check("окно закрыли клавишей Esc — лишнего «Назад» не нужно", !g.m && g.v === "guide" && r.v === "result", JSON.stringify([g, r]));
+  },
+  async () => { // обновление страницы
+    const p = await phone(plan({})); await view(p, "visa"); await p.reload(); await p.waitForFunction(() => window.QZ);
+    check("обновили страницу — остались в том же разделе", (await p.evaluate(() => QZ.S.view)) === "visa");
+    await p.goBack(); await p.waitForTimeout(80);
+    check("и «Назад» после обновления работает", (await p.evaluate(() => QZ.S.view)) === "plan");
+  },
+  async () => { // чужая ссылка не стирает свой план
+    const p = await phone(plan({cities: ["paris", "rome", "milan"]}));
+    await p.evaluate(() => { location.hash = "#trip=2x-vibu-d7-p2-20300601"; }); await p.waitForTimeout(250);
+    const s = await p.evaluate(() => ({v: QZ.S.view, c: QZ.S.cities.join(), n: QZ.S.trips.length, a: QZ.S.trips[0] && QZ.S.trips[0].auto, h: location.hash}));
+    check("ссылка открывается и в уже запущенном приложении", s.v === "result" && s.c === "vienna,budapest" && s.h === "", JSON.stringify(s));
+    check("свой план сам сохранился в «Мои поездки»", s.n === 1 && s.a === true);
+    await view(p, "plan"); const row = await p.$eval("#myTrips .mt-row", (e) => e.textContent);
+    check("в списке видно, что он сохранён автоматически", /Париж/.test(row) && /сохранено автоматически/.test(row), row.trim().slice(0, 90));
+    await p.click('[data-trip-open="0"]'); check("и открывается обратно", (await p.evaluate(() => QZ.S.cities.join())) === "paris,rome,milan");
+  },
+  async () => { // удаление поездки можно вернуть
+    const p = await phone({...plan({}), qz_trips: '[{"code":"2x-viro-d7-p2-20300601","at":1},{"code":"2x-pami-d5-p1-20300701","at":2}]'});
+    await p.click('[data-trip-del="0"]'); const left = await p.evaluate(() => QZ.S.trips.map((x) => x.code));
+    await p.click("[data-trip-undo]"); const back = await p.evaluate(() => [QZ.S.trips.map((x) => x.code).join(), JSON.parse(localStorage.qz_trips).length]);
+    check("удалили поездку — «Вернуть» ставит её на прежнее место", left.length === 1 && back[0] === "2x-viro-d7-p2-20300601,2x-pami-d5-p1-20300701" && back[1] === 2, JSON.stringify([left, back]));
+  },
+  async () => { // свой порядок городов: считаем честно
+    const p = await phone(plan({cities: ["vienna", "rome", "budapest", "milan"], days: 10, manual: true})); await p.click("#go"); await p.waitForSelector("#routeCard .rsum");
+    const r = await p.evaluate(() => ({txt: document.querySelector("#routeCard").textContent, order: QZ.S.route ? QZ.S.route.order : null}));
+    check("свой порядок: нет слов про «оптимальный маршрут» и экономию", !/Оптимальный маршрут|уже оптимальный|точный оптимум/.test(r.txt), r.txt.slice(0, 60));
+    check("свой порядок: сказано, насколько быстрее другой", /быстрее|короче/.test(r.txt));
+    const m = await p.evaluate(() => { const ord = () => [...document.querySelectorAll("#manualOrder .ord b")].map((e) => e.textContent).join(); QZ.S.view = "plan"; QZ.render(); const a = ord(); document.querySelector('[data-move="rome:1"]').click(); return [a, ord(), document.querySelector('[data-move="vienna:-1"]').disabled]; });
+    check("стрелки меняют порядок, крайние выключены", m[0] === "Вена,Рим,Будапешт,Милан" && m[1] === "Вена,Будапешт,Рим,Милан" && m[2], JSON.stringify(m));
+  },
+  async () => { // перевод цен: любые разделители
+    const p = await phone(); await view(p, "trip");
+    const cases = [["1 234,50", 1234.5], ["1.234,50", 1234.5], ["1,234.50", 1234.5], ["1,234", 1234], ["12,5", 12.5], ["0,234", 0.234], ["1.234.567", 1234567], ["", 0], ["abc", 0]];
+    const got = await p.evaluate((cs) => cs.map(([a]) => { QZ.S.cv.amount = a; QZ.S.cv.cur = "EUR"; const h = QZ.cvOutHTML(); QZ.S.cv.cur = "KZT"; return [a, h.match(/cv-main">([^<]*)/)[1].replace(/[^\d,]/g, "")]; }), cases);
+    const kzt = await p.evaluate(() => { QZ.S.cv.amount = "1"; QZ.S.cv.cur = "EUR"; return FX.EUR_KZT; });
+    const wrong = got.filter(([, v], i) => Math.abs(+v.replace(",", ".") - Math.round(cases[i][1] * kzt)) > 1);
+    check("перевод цен понимает 1 234,50 · 1.234,50 · 1,234.50 · 0,234", !wrong.length, JSON.stringify(wrong));
+  },
+  async () => { // Нидерланды: праздники и климат
+    const p = await phone();
+    const r = await p.evaluate(() => {
+      const h = (d) => { const x = QZ.holidayOn("amsterdam", new Date(d + "T12:00:00")); return x ? (x.name && (x.name.ru || x.name)) || true : null; };
+      return {k25: h("2025-04-26"), k25s: h("2025-04-27"), k27: h("2027-04-27"), k27b: h("2027-04-26"), may5: h("2027-05-05"), xmas: h("2027-12-26"), plain: h("2027-03-10"), cl: CLIMATE.amsterdam, all: Object.keys(CITIES).filter((c) => !CLIMATE[c] || !HOLIDAYS[CITIES[c].country.en])};
+    });
+    check("День короля: 27 апреля, а если это воскресенье — 26-го", !!r.k25 && !r.k25s && !!r.k27 && !r.k27b, JSON.stringify([r.k25, r.k25s, r.k27, r.k27b]));
+    check("День освобождения и второй день Рождества известны, обычный день — нет", !!r.may5 && !!r.xmas && !r.plain);
+    check("климат и праздники есть для всех городов", r.all.length === 0 && r.cl.hi.length === 12 && r.cl.lo.every((v, i) => v < r.cl.hi[i]), r.all.join());
+  },
+  async () => { // паспорт и имя не остаются в телефоне
+    const p = await phone(plan({})); await view(p, "visa");
+    await p.fill("#vpIssued", "2020-01-10"); await p.fill("#vpExpires", "2030-01-09"); await p.evaluate(() => { const n = document.querySelector("#vname"); if (n) { n.value = "IVANOV IVAN"; n.dispatchEvent(new Event("input", {bubbles: true})); } });
+    await p.click("#go", {timeout: 500}).catch(() => {});
+    const dump = await p.evaluate(() => JSON.stringify([{...localStorage}, {...sessionStorage}, location.href, document.cookie, QZ.shareUrl(), QZ.tripMessage ? QZ.tripMessage() : ""]));
+    check("даты паспорта и имя не попадают в память телефона, ссылку и сообщение", !/2020-01-10|2030-01-09|IVANOV/i.test(dump));
+  }
+];
+// по 4 «телефона» сразу: независимые проверки идут параллельно
+const queue = tests.slice(); await Promise.all(Array.from({length: 4}, async () => { while (queue.length) { const f = queue.shift(); try { await f(); } catch (e) { check("проверка прервалась", false, e.message.split("\n")[0]); } } }));
+check("нет ошибок JavaScript", !errors.length, errors.join(" | ").slice(0, 300));
+await browser.close();
+console.log(fails ? `\nпровалено: ${fails}` : "\nвсё в порядке"); process.exit(fails ? 1 : 0);

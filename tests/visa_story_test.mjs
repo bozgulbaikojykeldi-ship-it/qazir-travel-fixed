@@ -45,10 +45,12 @@ check("окно подачи 19.06.2026 – 04.12.2026", win.includes("19.06.202
 
 // 5. проверка паспорта: нужен до 28.03.2027
 await page.fill("#vpExpires", "2027-03-27"); await page.waitForTimeout(100);
-const bad = await page.$eval("#vpResult", (e) => e.textContent);
+// вердикт — значок и цвет из общего набора (раньше были символы ❌/✅): ровно один статус, свой значок и правильная дата в тексте
+const verdict = () => page.$eval("#vpResult", (e) => ({bad: e.querySelectorAll('.bad use[href="#i-bad"]').length, ok: e.querySelectorAll('.ok use[href="#i-ok"]').length, text: e.textContent}));
+const bad = await verdict();
 await page.fill("#vpExpires", "2027-03-28"); await page.waitForTimeout(100);
-const good = await page.$eval("#vpResult", (e) => e.textContent);
-check("паспорт: 27.03.2027 мало, 28.03.2027 достаточно", bad.includes("❌") && good.includes("✅") && good.includes("28.03.2027"), good.slice(0, 80));
+const good = await verdict();
+check("паспорт: 27.03.2027 мало, 28.03.2027 достаточно", bad.bad === 1 && bad.ok === 0 && bad.text.includes("28.03.2027") && good.ok === 1 && good.bad === 0 && good.text.includes("28.03.2027"), good.text.slice(0, 80));
 
 // 6. PDF маршрута: структура и смещения xref
 const pdf = await page.evaluate(async () => {
