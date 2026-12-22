@@ -150,6 +150,22 @@ const tests = [
     await pick("text.png", Buffer.from("это не картинка")); const bad = await look();
     check("сторис: своё фото попадает в картинку 1080×1920", ok.size === "1080×1920" && ok.red && ok.own === "1600×1200" && !ok.toast, JSON.stringify(ok));
     check("сторис: маленькое фото — предупреждение; не картинка — понятное сообщение, прежнее фото остаётся", small.own === "300×200" && small.toast === small.want.small && bad.toast === bad.want.bad && bad.own === "300×200", small.toast + " | " + bad.toast);
+  },
+  async () => { // окно сторис в Safari: ширину колонки браузер брал из холста (1080 px), кнопки растягивались, текст шёл по букве в строке
+    const out = [];
+    for (const [width, height] of [[360, 640], [390, 844], [700, 500], [768, 1024], [1024, 600], [1470, 833]]) {
+      const p = await phone({}, {viewport: {width, height}, isMobile: false});
+      for (const lang of ["kk", "ru", "en"]) for (const fault of [false, true]) {
+        await p.evaluate(([l, fault]) => { QZ.S.lang = l; QZ.render(); QZ.openStoryStudio({type: "place", id: "paris-orsay"});
+          if (fault) document.querySelector("#modalSheet").insertAdjacentHTML("beforeend", "<style>.st-stage{aspect-ratio:auto!important}#stCanvas{height:auto!important}</style>"); }, [lang, fault]); // так размер холста считает Safari
+        const bad = await p.evaluate(() => { const g = (q) => document.querySelector(q).getBoundingClientRect(), b = document.querySelector(".st-body"), s = g(".st-stage"), h = g(".st-hint"), btn = [...document.querySelectorAll(".st-actions .btn")].map((x) => [x.getBoundingClientRect().height, x.scrollWidth - x.clientWidth]);
+          return [Math.abs(s.width / s.height - 9 / 16) > 0.01 && "превью не 9:16", b.scrollWidth > b.clientWidth + 1 && "прокрутка вбок", h.width < 200 && "подсказка узкая " + Math.round(h.width), btn.some(([y, x]) => y > 60 || x > 1) && "кнопки " + JSON.stringify(btn)].filter(Boolean).join(", "); });
+        if (bad) out.push(`${width}×${height} ${lang}${fault ? " как в Safari" : ""}: ${bad}`);
+        await p.evaluate(() => document.querySelector("#modalSheet .modal-close").click()); await p.waitForTimeout(30);
+      }
+      await p.context().close();
+    }
+    check("сторис: окно целое на всех ширинах и языках, даже если браузер берёт размер из холста (Safari)", !out.length, out.slice(0, 4).join("; "));
   }
 ];
 // по 4 «телефона» сразу: независимые проверки идут параллельно

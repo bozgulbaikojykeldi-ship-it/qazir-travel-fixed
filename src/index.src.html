@@ -691,10 +691,12 @@ details[open]>summary>.chev{transform:rotate(180deg)}
 .more-item>.ic:last-child{margin-left:auto;color:var(--muted)}
 .more-item[aria-current="page"]{color:var(--accent)}
 
-.st-body{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
-.st-top{display:grid;gap:12px;justify-items:center}
-.st-stage{position:relative;height:min(50vh,470px);aspect-ratio:9/16;border-radius:var(--r-m);overflow:hidden;background:#0B2545}
-.st-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+/* Размер превью задан числом: --st-h — высота, ширина = 9/16 от неё, холст лежит поверх (absolute).
+   Если отдать ширину браузеру, Safari берёт её из самого холста (1080 px), и окно разваливается. */
+.st-body{--st-h:min(50vh,470px);--st-w:calc(var(--st-h)*9/16);display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-content:start}
+.st-top{display:grid;gap:12px;justify-items:center;align-content:start;min-width:0}
+.st-stage{position:relative;width:var(--st-w);height:var(--st-h);border-radius:var(--r-m);overflow:hidden;background:#0B2545}
+.st-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 .st-load{position:absolute;left:10px;top:10px;padding:6px 10px;border-radius:var(--r-s);background:rgba(5,17,33,.72);color:#fff;font-size:12.5px;font-weight:600}
 .st-shot{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:rgba(4,14,28,.94);color:#fff;text-align:center;font-size:15px}
 .st-shot img{max-height:78vh;border-radius:var(--r)}
@@ -792,9 +794,8 @@ textarea.st-input{resize:vertical;min-height:120px}
   .modal-sheet.st-sheet{max-width:940px}
   .modal-sheet.sheet-s{max-width:440px}
   .modal-body{padding:22px 24px 26px}
-  .st-body{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:12px 28px}
+  .st-body{--st-h:min(66vh,560px);grid-template-columns:max(var(--st-w),250px) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:12px 28px}
   .st-top{grid-row:1/4}
-  .st-stage{height:min(66vh,560px)}
   .st-hint{text-align:left}
   .st-fonts{grid-template-columns:repeat(4,minmax(0,1fr))}
   .bar>.wrap{justify-content:flex-end}
@@ -881,7 +882,7 @@ textarea.st-input{resize:vertical;min-height:120px}
   .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
   .cols .col{display:block;min-width:0}
   .ph-cats{display:block;columns:2;column-gap:18px} /* карточки разной высоты: колонки заполняются без дыр */
-  .ph-cats>.card{break-inside:avoid;margin:0 0 18px}
+  .ph-cats>.card{display:inline-block;width:100%;vertical-align:top;break-inside:avoid;margin:0 0 18px} /* inline-block: Safari не переносит остаток отступа в начало второй колонки */
   .check-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
 }
 @media (min-width:960px) and (max-width:1023px){.logo .word{display:none}}
