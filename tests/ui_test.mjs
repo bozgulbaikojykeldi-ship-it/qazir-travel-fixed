@@ -90,6 +90,9 @@ check("кнопки на телефоне не ниже 36 px", !bad.tap.size, [
       const r = [], box = (e) => e.getBoundingClientRect(), tag = (x) => r.push(`${w} ${lang}: ${x}`);
       Object.assign(QZ.S, {lang, view: "plan", tier: 4, days: 14, cities: ["paris", "barcelona", "rome", "venice", "vienna", "amsterdam", "budapest", "prague"]}); QZ.render();
       document.querySelectorAll(".city .nm b").forEach((b) => { if (box(b).height > parseFloat(getComputedStyle(b).fontSize) * 1.9) tag("рвётся «" + b.textContent + "»"); });
+      Object.assign(QZ.S, {view: "result", days: 10, cities: ["lauterbrunnen", "milan", "amsterdam"]}); QZ.render();
+      document.querySelectorAll(".tot-pics figcaption b").forEach((b) => { if (b.scrollWidth > b.clientWidth + 1 || box(b).height > parseFloat(getComputedStyle(b).fontSize) * 1.9) tag("в шапке поездки не помещается «" + b.textContent + "»"); });
+      Object.assign(QZ.S, {view: "plan", days: 14, cities: ["paris", "barcelona", "rome", "venice", "vienna", "amsterdam", "budapest", "prague"]}); QZ.render();
       if (new Set([...document.querySelectorAll("#days button")].map((b) => Math.round(box(b).top))).size > 1) tag("дни в два ряда");
       if (document.documentElement.scrollWidth > w) tag("прокрутка вбок");
       if (w < 960) {

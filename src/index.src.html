@@ -327,6 +327,7 @@ main{padding-top:0}
 .city[aria-pressed="true"]::after{box-shadow:inset 0 0 0 3px #35B7D0,inset 0 0 0 5px rgba(5,17,33,.35)}
 .city[aria-pressed="true"] .mk{background:#35B7D0;color:#04212C}
 .city:focus-visible{outline-offset:3px}
+@media (max-width:344px){.city .nm{left:10px;right:6px}.city .nm b{font-size:15px;letter-spacing:-.03em}} /* «Лаутербруннен» целиком */
 
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:18px}
 .panel .sub:first-child{margin-top:0}
@@ -370,11 +371,11 @@ main{padding-top:0}
 .total{padding:0;overflow:hidden}
 .tot-pics{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--surface)}
 .tot-pics::-webkit-scrollbar{display:none}
-.tot-pics figure{position:relative;flex:1 0 112px;height:148px;overflow:hidden;background:#17375C}
+.tot-pics figure{position:relative;flex:1 0 max(100px,calc(var(--n)*8.8px + 20px));height:148px;overflow:hidden;background:#17375C}
 .tot-pics img{width:100%;height:100%;object-fit:cover}
 .tot-pics figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(5,17,33,.8),rgba(5,17,33,0) 66%)}
 .tot-pics figcaption{position:absolute;left:12px;right:8px;bottom:10px;z-index:1;color:#fff;line-height:1.2}
-.tot-pics figcaption b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
+.tot-pics figcaption b{display:block;font-size:15px;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
 .tot-pics figcaption small{font-size:13px;color:rgba(255,255,255,.92)}
 .tot-in{padding:18px}
 .tot-h h1{font-size:clamp(25px,6.6vw,34px);font-weight:800;letter-spacing:-.03em}
@@ -1211,7 +1212,7 @@ const FX = {
   date: "2026-11",            // дата резервного курса
   EUR_KZT: 600,               // 1 EUR = ... ₸  (резерв; живой курс перекрывает)
   EUR_USD: 1.10,              // 1 EUR = ... $
-  CHF_EUR: 1.07,              // 1 CHF = ... €  (Лугано считается в CHF)
+  CHF_EUR: 1.07,              // 1 CHF = ... €  (Лугано и Лаутербруннен считаются в CHF)
   EUR_HUF: 365,               // 1 EUR = ... Ft (Будапешт считается в форинтах; ЕЦБ, ноябрь 2026)
   EUR_CZK: 24.3,              // 1 EUR = ... Kč (Прага считается в кронах; ноябрь 2026)
   pricesYear: "2026"          // подпись «цены на 2026, примерные»
@@ -1306,18 +1307,33 @@ const TRAVEL = {
   "barcelona|prague": {h: 5.0, mode: "flight", p: [31, 130], via: V("BCN – PRG ~2 сағ 30 мин", "BCN – PRG ~2 ч 30 мин", "BCN – PRG ~2 h 30 min")},
   "barcelona|budapest": {h: 5.25, mode: "flight", p: [29, 150], via: V("BCN – BUD ~2 сағ 45 мин", "BCN – BUD ~2 ч 45 мин", "BCN – BUD ~2 h 45 min")},
   // Амстердам: уақыт — оценка «от двери до двери», цены не сверены → p: null («цена не уточнена»)
-  "amsterdam|vienna":   {h: 3.5,  mode: "flight", p: null, via: V("AMS – VIE, шамамен", "AMS – VIE, примерно", "AMS – VIE, estimate")},
-  "amsterdam|paris":    {h: 4.0,  mode: "train", p: null, via: V("Eurostar Амстердам – Париж ~3 сағ 20 мин (eurostar.com)", "Eurostar Амстердам – Париж ~3 ч 20 мин (eurostar.com)", "Eurostar Amsterdam – Paris ~3 h 20 min (eurostar.com)")},
-  "amsterdam|rome":     {h: 4.5,  mode: "flight", p: null, via: V("AMS – FCO, шамамен", "AMS – FCO, примерно", "AMS – FCO, estimate")},
-  "amsterdam|milan":    {h: 4.0,  mode: "flight", p: null, via: V("AMS – MXP/LIN, шамамен", "AMS – MXP/LIN, примерно", "AMS – MXP/LIN, estimate")},
-  "amsterdam|venice":   {h: 4.5,  mode: "flight", p: null, via: V("AMS – VCE, шамамен", "AMS – VCE, примерно", "AMS – VCE, estimate")},
-  "amsterdam|florence": {h: 6.0,  mode: "mixed", p: null, via: V("Миланға/Римге ұшу + Флоренцияға пойыз, шамамен", "Перелёт в Милан/Рим + поезд до Флоренции, примерно", "Fly to Milan/Rome + train to Florence, estimate")},
-  "amsterdam|como":     {h: 5.5,  mode: "mixed", p: null, via: V("Миланға ұшу + Комоға пойыз, шамамен", "Перелёт в Милан + поезд до Комо, примерно", "Fly to Milan + train to Como, estimate")},
-  "amsterdam|lugano":   {h: 6.0,  mode: "mixed", p: null, via: V("Миланға ұшу + Луганоға пойыз/автобус, шамамен", "Перелёт в Милан + поезд/автобус до Лугано, примерно", "Fly to Milan + train/bus to Lugano, estimate")},
-  "amsterdam|budapest": {h: 4.5,  mode: "flight", p: null, via: V("AMS – BUD, шамамен", "AMS – BUD, примерно", "AMS – BUD, estimate")},
-  "amsterdam|prague":   {h: 4.0,  mode: "flight", p: null, via: V("AMS – PRG, шамамен", "AMS – PRG, примерно", "AMS – PRG, estimate")},
-  "amsterdam|munich":   {h: 4.5,  mode: "flight", p: null, via: V("AMS – MUC, шамамен", "AMS – MUC, примерно", "AMS – MUC, estimate")},
-  "amsterdam|barcelona": {h: 5.0, mode: "flight", p: null, via: V("AMS – BCN, шамамен", "AMS – BCN, примерно", "AMS – BCN, estimate")},
+  // Лаутербруннен (2026-12-23): время — Trainline/Omio/Rome2Rio + пересадки, до аэропорта Цюриха поездом ~2 ч 40 мин (от 65 €).
+  "lauterbrunnen|milan":    {h: 4.0,  mode: "train", p: [40, 70],   via: V("Интерлакен, Шпиц, Домодоссола арқылы EuroCity", "через Интерлакен, Шпиц и Домодоссолу, EuroCity", "via Interlaken, Spiez and Domodossola, EuroCity")},
+  "lauterbrunnen|como":     {h: 5.0,  mode: "train", p: [45, 76],   via: V("Миланда ауысу", "пересадка в Милане", "change in Milan")},
+  "lauterbrunnen|lugano":   {h: 4.75, mode: "train", p: [50, 110],  via: V("Интерлакен мен Люцерн арқылы", "через Интерлакен и Люцерн", "via Interlaken and Lucerne")},
+  "lauterbrunnen|venice":   {h: 6.75, mode: "train", p: [61, 115],  via: V("Миланда ауысу, Frecciarossa / Italo", "пересадка в Милане, Frecciarossa / Italo", "change in Milan, Frecciarossa / Italo")},
+  "lauterbrunnen|florence": {h: 6.25, mode: "train", p: [53, 115],  via: V("Миланда ауысу, Frecciarossa / Italo", "пересадка в Милане, Frecciarossa / Italo", "change in Milan, Frecciarossa / Italo")},
+  "lauterbrunnen|rome":     {h: 7.5,  mode: "train", p: [65, 150],  via: V("Миланда ауысу, Frecciarossa / Italo", "пересадка в Милане, Frecciarossa / Italo", "change in Milan, Frecciarossa / Italo")},
+  "lauterbrunnen|paris":    {h: 6.25, mode: "train", p: [122, 225], via: V("Интерлакен мен Базель арқылы, TGV Lyria", "через Интерлакен и Базель, TGV Lyria", "via Interlaken and Basel, TGV Lyria")},
+  "lauterbrunnen|munich":   {h: 6.75, mode: "train", p: [55, 110],  via: V("Цюрих арқылы, 2–3 ауысу", "через Цюрих, 2–3 пересадки", "via Zürich, 2–3 changes")},
+  "lauterbrunnen|vienna":   {h: 6.5,  mode: "mixed", p: [95, 170],  via: V("Цюрих әуежайына пойыз + ZRH – VIE", "поезд в аэропорт Цюриха + ZRH – VIE", "train to Zürich Airport + ZRH – VIE")},
+  "lauterbrunnen|budapest": {h: 6.75, mode: "mixed", p: [140, 200], via: V("Цюрих әуежайына пойыз + ZRH – BUD", "поезд в аэропорт Цюриха + ZRH – BUD", "train to Zürich Airport + ZRH – BUD")},
+  "lauterbrunnen|barcelona": {h: 7.0, mode: "mixed", p: [100, 180], via: V("Цюрих әуежайына пойыз + ZRH – BCN", "поезд в аэропорт Цюриха + ZRH – BCN", "train to Zürich Airport + ZRH – BCN")},
+  "lauterbrunnen|prague":   {h: 6.5,  mode: "mixed", p: [123, 190], via: V("Цюрих әуежайына пойыз + ZRH – PRG, шамамен", "поезд в аэропорт Цюриха + ZRH – PRG, примерно", "train to Zürich Airport + ZRH – PRG, estimate")},
+  "lauterbrunnen|amsterdam": {h: 6.75, mode: "mixed", p: [140, 235], via: V("Цюрих әуежайына пойыз + ZRH – AMS, шамамен", "поезд в аэропорт Цюриха + ZRH – AMS, примерно", "train to Zürich Airport + ZRH – AMS, estimate")},
+  // Амстердам: цены найдены 2026-12-23 (Skyscanner, Kayak, Momondo, Omio; Eurostar — nsinternational.com). Флоренция, Комо, Лугано — через Милан, сумма частей.
+  "amsterdam|vienna":   {h: 3.5,  mode: "flight", p: [74, 130], via: V("AMS – VIE, шамамен", "AMS – VIE, примерно", "AMS – VIE, estimate")},
+  "amsterdam|paris":    {h: 4.0,  mode: "train", p: [35, 95], via: V("Eurostar Амстердам – Париж ~3 сағ 20 мин (eurostar.com)", "Eurostar Амстердам – Париж ~3 ч 20 мин (eurostar.com)", "Eurostar Amsterdam – Paris ~3 h 20 min (eurostar.com)")},
+  "amsterdam|rome":     {h: 4.5,  mode: "flight", p: [53, 115], via: V("AMS – FCO, шамамен", "AMS – FCO, примерно", "AMS – FCO, estimate")},
+  "amsterdam|milan":    {h: 4.0,  mode: "flight", p: [71, 100], via: V("AMS – MXP/LIN, шамамен", "AMS – MXP/LIN, примерно", "AMS – MXP/LIN, estimate")},
+  "amsterdam|venice":   {h: 4.5,  mode: "flight", p: [64, 140], via: V("AMS – VCE, шамамен", "AMS – VCE, примерно", "AMS – VCE, estimate")},
+  "amsterdam|florence": {h: 6.0,  mode: "mixed", p: [84, 145], via: V("Миланға/Римге ұшу + Флоренцияға пойыз, шамамен", "Перелёт в Милан/Рим + поезд до Флоренции, примерно", "Fly to Milan/Rome + train to Florence, estimate")},
+  "amsterdam|como":     {h: 5.5,  mode: "mixed", p: [76, 106], via: V("Миланға ұшу + Комоға пойыз, шамамен", "Перелёт в Милан + поезд до Комо, примерно", "Fly to Milan + train to Como, estimate")},
+  "amsterdam|lugano":   {h: 6.0,  mode: "mixed", p: [86, 125], via: V("Миланға ұшу + Луганоға пойыз/автобус, шамамен", "Перелёт в Милан + поезд/автобус до Лугано, примерно", "Fly to Milan + train/bus to Lugano, estimate")},
+  "amsterdam|budapest": {h: 4.5,  mode: "flight", p: [88, 170], via: V("AMS – BUD, шамамен", "AMS – BUD, примерно", "AMS – BUD, estimate")},
+  "amsterdam|prague":   {h: 4.0,  mode: "flight", p: [75, 110], via: V("AMS – PRG, шамамен", "AMS – PRG, примерно", "AMS – PRG, estimate")},
+  "amsterdam|munich":   {h: 4.5,  mode: "flight", p: [89, 150], via: V("AMS – MUC, шамамен", "AMS – MUC, примерно", "AMS – MUC, estimate")},
+  "amsterdam|barcelona": {h: 5.0, mode: "flight", p: [57, 120], via: V("AMS – BCN, шамамен", "AMS – BCN, примерно", "AMS – BCN, estimate")},
   "barcelona|florence": {h: 4.75, mode: "flight", p: [22, 120], via: V("BCN – FLR немесе Пиза (PSA) ~1 сағ 40 мин — кестені тексеріңіз", "BCN – FLR или Пиза (PSA) ~1 ч 40 мин — проверьте расписание", "BCN – FLR or Pisa (PSA) ~1 h 40 min — check the schedule")},
   "barcelona|como": {h: 5.5, mode: "mixed", p: [21, 116], via: V("Миланға ұшу + Комоға пойыз", "перелёт в Милан + поезд до Комо", "fly to Milan + train to Como")},
   // 2026-11-24: дозаполнены цены, которых не было (Google Flights, Kayak, Momondo, Skyscanner, Ryanair, Bahnpedia; «от» — найденный минимум,
@@ -1346,6 +1362,7 @@ const RETURN_FLIGHTS = {
     florence: {airport: "FLR", toAirportMin: 25, returnHours: 12, via: ["FRA", "AMS"],        direct: false, note: V("Әуежайға T2 трамвайы ~20 мин. Рейс аз болса — Пиза (PSA) немесе Римге/Миланға пойыз", "До аэропорта трамвай T2 ~20 мин. Если рейсов мало — Пиза (PSA) или поезд в Рим/Милан", "Tram T2 to the airport ~20 min. If flights are scarce — Pisa (PSA) or a train to Rome/Milan")},
     como:   {airport: "MXP", toAirportMin: 75, returnHours: 13,   via: ["IST", "FRA"],        direct: false, note: V("Мальпенсаға пойыз/автобуспен ~1 сағ 15 мин", "до Мальпенсы ~1 ч 15 мин поездом/автобусом", "~1 h 15 min to Malpensa by train/bus")},
     lugano: {airport: "MXP", toAirportMin: 80, returnHours: 13.5, via: ["IST", "FRA"],        direct: false, note: V("Лугано – Мальпенса автобусы ~1 сағ 15 мин; немесе Цюрихке пойыз ~2 сағ", "автобус Лугано – Мальпенса ~1 ч 15 мин; или поезд в Цюрих ~2 ч", "bus Lugano – Malpensa ~1 h 15 min; or train to Zürich ~2 h")},
+    lauterbrunnen: {airport: "ZRH", toAirportMin: 160, returnHours: 13, via: ["IST", "FRA"], direct: false, note: V("Цюрих әуежайына пойызбен ~2 сағ 40 мин. Цюрихтен Қазақстанға тікелей рейс таппадық — кестені тексеріңіз", "До аэропорта Цюриха ~2 ч 40 мин поездом. Прямых рейсов из Цюриха в Казахстан мы не нашли — проверьте расписание", "~2 h 40 min to Zürich Airport by train. We found no direct flights from Zürich to Kazakhstan — check the schedule")},
     amsterdam: {airport: "AMS", toAirportMin: 30, returnHours: 12, via: ["FRA", "IST", "WAW"], direct: false, note: V("Тікелей рейс расталмады (шамамен) — Air Astana немесе SCAT кестесін тексеріңіз", "Прямой рейс не проверен (оценка) — проверьте расписание Air Astana и SCAT", "No direct flight verified (estimate) — check the Air Astana and SCAT schedules")},
     budapest: {airport: "BUD", toAirportMin: 40, returnHours: 11, via: ["IST", "FRA", "WAW"], direct: false, note: V("Тікелей рейс 2026 жылы расталмады — Wizz Air мен Air Astana кестесін тексеріңіз", "Прямой рейс в 2026 году не подтверждён — проверьте расписание Wizz Air и Air Astana", "No direct flight confirmed for 2026 — check the Wizz Air and Air Astana schedules")},
     prague: {airport: "PRG", toAirportMin: 35, returnHours: 8.5, via: ["IST", "FRA", "WAW"], direct: true, note: V("SCAT, Прага – Астана, аптасына 2–4 рет (маусымға байланысты)", "SCAT, Прага – Астана, 2–4 раза в неделю (зависит от сезона)", "SCAT, Prague – Astana, 2–4 times a week (seasonal)")},
@@ -1357,7 +1374,7 @@ const RETURN_FLIGHTS = {
 
 /* 5. ГОРОДА. Одна структура на город:
    icon — стикер (эмодзи) города, flag — флаг страны, country — страна (3 языка), weight — «размер» города для
-   распределения дней (Рим/Париж 3, Вена 2.5, Милан/Венеция 1.5, Комо/Лугано 1),
+   распределения дней (Рим/Париж 3, Вена 2.5, Милан/Венеция 1.5, Комо/Лугано 1, Лаутербруннен 1.5),
    center — координаты для карты-маршрута в сторис, airport — аэропорт для вылета,
    photoKey — ключ обложки в PHOTOS, history/fact — история и факт города (3 языка),
    stay/food — диапазоны в день по 5 бюджетам, day — транспорт в день, activity — музеи,
@@ -3400,6 +3417,189 @@ const CITIES = {
     },
     eatSources: ["https://guide.michelin.com/en/ticino/massagno/restaurant/grotto-della-salute", "https://www.luganoregion.com/en/restaurants"]
   },
+  // Лаутербруннен — добавлен 2026-12-23. Источники: jungfrauregion.swiss, truemmelbachfaelle.ch, jungfrau.ch, myswitzerland.com, schilthorn.ch, maennlichen.ch
+  // (прочитаны через поиск по этим сайтам), Википедия (история, высоты). Цены подъёмников — тариф 2026, Юнгфрауйох — предложение до 10.12.2027.
+  // holidays: у каждого кантона свой список праздников — здесь кантон Берн, а не Тичино.
+  lauterbrunnen: {
+    cc: "ch",
+    country: {kk: "Швейцария", ru: "Швейцария", en: "Switzerland"},
+    holidays: "Bern",
+    lang: "de",
+    currency: "CHF",
+    weight: 1.5,
+    name: {kk: "Лаутербруннен", ru: "Лаутербруннен", en: "Lauterbrunnen"},
+    center: [46.595, 7.9075],
+    airport: "ZRH",
+    photoKey: "Lauterbrunnen",
+    history: {kk: "Лаутербруннен алғаш рет 1240 жылы «in claro fonte» — «мөлдір бұлақ» деген атпен жазылған. 1300 жылдар шамасында аңғарға вальзер халқы қоныстанып, Мюррен мен Гиммельвальд сияқты таулы ауылдарды салды. Интерлакеннен жол 1834 жылы, теміржол 1890 жылы келді, ал 1912 жылы Юнгфрауйохқа дейін теміржол ашылды.", ru: "Впервые Лаутербруннен упомянут в 1240 году как «in claro fonte» — «чистый источник». Около 1300 года в долине поселились вальзеры, они основали горные деревни, среди них Мюррен и Гиммельвальд. Дорога из Интерлакена пришла в 1834 году, железная дорога — в 1890-м, а в 1912-м открылась линия на Юнгфрауйох.", en: "Lauterbrunnen was first recorded in 1240 as 'in claro fonte', meaning 'clear spring'. Around 1300 Walser people settled in the valley and in mountain villages such as Mürren and Gimmelwald. The road from Interlaken arrived in 1834, the railway in 1890, and in 1912 the line to Jungfraujoch opened."},
+    fact: {kk: "Аңғарда 72 сарқырама бар. Биіктігі 297 метр Штауббах — Швейцариядағы ең биік еркін құлайтын сарқырама. Оны 1779 жылы көрген Гёте «Су үстіндегі рухтар жыры» өлеңін жазған.", ru: "В долине 72 водопада. Штауббах высотой 297 метров — самый высокий свободно падающий водопад Швейцарии. Гёте увидел его в 1779 году и написал «Песнь духов над водами».", en: "The valley has 72 waterfalls. At 297 metres, Staubbach is the highest free-falling waterfall in Switzerland. Goethe saw it in 1779 and wrote his 'Song of the Spirits over the Waters'."},
+    historySource: "https://en.wikipedia.org/wiki/Lauterbrunnen",
+    stay: [[45, 80], [80, 140], [150, 240], [270, 420], [500, 900]],
+    food: [[22, 35], [35, 55], [60, 90], [100, 160], [190, 330]],
+    day: [8, 20],
+    activity: [[0, 25], [20, 50], [45, 110], [100, 180], [180, 350]],
+    transport: {kk: "Interlaken Ost-тан пойызбен келеді. Ауылдан: Венгенге тісті пойыз (екі жаққа ~14,40 CHF), Мюрренге Grütschalp арқылы аспалы жол мен пойыз (~23,60 CHF), Штехельбергке автобус. Бағалар 2026 жылғы — sbb.ch сайтынан тексеріңіз. Swiss Travel Pass Мюрренге жолды жабады, ал Юнгфрауйох бөлек төленеді.", ru: "Приезжают поездом из Interlaken Ost. Из деревни: зубчатый поезд в Венген (~14,40 CHF туда-обратно), канатная дорога и поезд через Grütschalp в Мюррен (~23,60 CHF), автобус в Штехельберг. Цены 2026 года — сверьте на sbb.ch. Swiss Travel Pass покрывает дорогу в Мюррен, а Юнгфрауйох оплачивается отдельно.", en: "You arrive by train from Interlaken Ost. From the village: cog railway to Wengen (~CHF 14.40 return), cable car and train via Grütschalp to Mürren (~CHF 23.60 return), bus to Stechelberg. Fares are from 2026 — check sbb.ch. The Swiss Travel Pass covers the trip to Mürren; Jungfraujoch is paid separately."},
+    source: "https://www.jungfrau.ch/en-gb/prices-and-tickets/",
+    prices: {
+      currency: "CHF",
+      checked: "2026-12",
+      confidence: "estimate",
+      items: {coffee: [4, 6], breakfast: [10, 18], pizzaPasta: [20, 28], lunchCheap: [15, 25], dinnerMid: [50, 80]},
+      notes: {
+        lunchCheap: {kk: "Интерлакендегі Coop асханасы — ең арзан түскі ас; ауылда — дүкеннен сэндвич", ru: "Дешевле всего обед в столовой Coop в Интерлакене; в деревне — сэндвич из магазина", en: "The Coop canteen in Interlaken is the cheapest lunch; in the village, a sandwich from the shop"}
+      },
+      source: "https://viatravelers.com/budget/interlaken/"
+    },
+    shops: ["Coop", "Migros"],
+    spots: [
+      {
+        w: "Staubbach Falls",
+        n: {kk: "Штауббах сарқырамасы", ru: "Водопад Штауббах", en: "Staubbach Falls"},
+        h: 1,
+        p: 0,
+        tag: "b",
+        ll: [46.5908, 7.9037],
+        note: {kk: "Сарқырама жанындағы галерея тек жазда ашық", ru: "Галерея у водопада открыта только летом", en: "The gallery by the falls is open in summer only"},
+        storyId: "lauterbrunnen-staubbach",
+        tagline: {kk: "Ауылдың дәл үстінен құлайтын 297 метрлік су", ru: "297 метров воды прямо над деревней", en: "297 metres of falling water right above the village"},
+        history: {kk: "1779 жылы сарқыраманы Иоганн Вольфганг фон Гёте көріп, «Су үстіндегі рухтар жыры» өлеңін жазды. 1930 жылдары Штауббах Швейцарияның 3 сантимдік пошта маркасында бейнеленді.", ru: "В 1779 году водопад увидел Иоганн Вольфганг фон Гёте и написал «Песнь духов над водами». В 1930-х Штауббах был на швейцарской почтовой марке в 3 сантима.", en: "Johann Wolfgang von Goethe saw the waterfall in 1779, and it inspired his poem 'Song of the Spirits over the Waters'. In the 1930s Staubbach appeared on a 3-centime Swiss stamp."},
+        fact: {kk: "Су 297 метр биіктен еркін құлап, жерге жетпей тозаңға айналады. Атауы да содан: неміс тілінде «Staub» — шаң.", ru: "Вода свободно падает с высоты 297 метров и почти вся превращается в пыль, не долетев до земли. Отсюда и название: «Staub» по-немецки — пыль.", en: "The water falls freely for 297 metres and turns almost entirely to spray before it reaches the ground. That is where the name comes from: 'Staub' is German for dust."},
+        tip: {kk: "Су көктемде, қар еріген кезде және жаңбырдан кейін мол болады; құрғақ жазда ағын әлсірейді.", ru: "Больше всего воды весной, когда тает снег, и после дождя; в сухое лето поток слабеет.", en: "The flow is strongest in spring when the snow melts and after rain; in a dry summer it is much weaker."},
+        source: "https://jungfrauregion.swiss/en/map/detail/staubbachfall-72e97e9f-26fb-4ec2-ba72-c035d9d03e75.html"
+      },
+      {
+        w: "Trümmelbach Falls",
+        n: {kk: "Трюммельбах сарқырамалары", ru: "Водопады Трюммельбах", en: "Trümmelbach Falls"},
+        h: 1.5,
+        p: 18,
+        tag: "b",
+        ll: [46.5691, 7.915],
+        note: {kk: "Ересектер 18 CHF, 6–15 жас 8 CHF; сәуірдің басынан қарашаның басына дейін", ru: "Взрослые 18 CHF, 6–15 лет 8 CHF; с начала апреля до начала ноября", en: "Adults CHF 18, ages 6–15 CHF 8; early April to early November"},
+        storyId: "lauterbrunnen-truemmelbach",
+        tagline: {kk: "Таудың ішіндегі он сарқырама", ru: "Десять водопадов внутри горы", en: "Ten waterfalls inside a mountain"},
+        history: {kk: "Сарқырамалар келушілерге 1877 жылдан бері ашық: сол кезде алғашқы жолдар мен көпірлер салынды. Қазір таудың ішіне туннельдегі лифт көтереді, әрі қарай галереялар мен баспалдақтар.", ru: "Водопады открыты для посетителей с 1877 года, когда построили первые дорожки и мостики. Сейчас внутрь горы поднимает лифт в туннеле, дальше — галереи и лестницы.", en: "The falls have been open to visitors since 1877, when the first walkways and bridges were built. Today a tunnel lift takes you up inside the mountain, followed by galleries and stairs."},
+        fact: {kk: "Мұнда Эйгер, Мёнх және Юнгфрау мұздықтарының суы ағады — секундына 20 000 литрге дейін.", ru: "Здесь стекает талая вода ледников Эйгера, Мёнха и Юнгфрау — до 20 000 литров в секунду.", en: "This is where the meltwater of the Eiger, Mönch and Jungfrau glaciers runs — up to 20,000 litres per second."},
+        tip: {kk: "Іште салқын әрі дымқыл: жеңіл жаңбырлық пен тайғанамайтын аяқ киім алыңыз. Шілде мен тамызда 8:30–18:00, қалған кезде 9:00–17:00.", ru: "Внутри прохладно и сыро: возьмите лёгкий дождевик и нескользкую обувь. В июле и августе открыто 8:30–18:00, в остальное время 9:00–17:00.", en: "It is cool and wet inside: bring a light rain jacket and non-slip shoes. Open 8:30–18:00 in July and August, 9:00–17:00 the rest of the season."},
+        source: "https://www.truemmelbachfaelle.ch/e/"
+      },
+      {
+        w: "Jungfraujoch",
+        n: {kk: "Юнгфрауйох — Top of Europe", ru: "Юнгфрауйох — Top of Europe", en: "Jungfraujoch — Top of Europe"},
+        h: 7,
+        p: 224,
+        tag: "b",
+        ll: [46.5475, 7.9853],
+        note: {kk: "Лаутербрунненнен орын брондаумен бірге 224 CHF-тен. 1 мамыр – 31 қазан аралығында орын брондау міндетті. Бүкіл күнді алады", ru: "Из Лаутербруннена вместе с бронью места от 224 CHF. С 1 мая по 31 октября бронь места обязательна. Занимает весь день", en: "From CHF 224 from Lauterbrunnen including a seat reservation. Reservation is mandatory from 1 May to 31 October. Takes the whole day"},
+        storyId: "lauterbrunnen-jungfraujoch",
+        tagline: {kk: "Еуропадағы ең биік теміржол вокзалы — 3454 метр", ru: "Самый высокий железнодорожный вокзал Европы — 3454 метра", en: "Europe's highest railway station at 3,454 metres"},
+        history: {kk: "Кляйне-Шайдегтен шығатын теміржол 1912 жылы ашылды. Жолдың көп бөлігі Эйгер мен Мёнх тауларының ішіндегі туннельмен өтеді.", ru: "Железная дорога от Кляйне-Шайдег открылась в 1912 году. Почти весь путь проходит в туннеле внутри гор Эйгер и Мёнх.", en: "The railway from Kleine Scheidegg opened in 1912. Most of the way runs through a tunnel inside the Eiger and the Mönch."},
+        fact: {kk: "Осы жерден Алетш мұздығы басталады — Альпідегі ең ұзын мұздық. «Сфинкс» обсерваториясының көру алаңы 3572 метрде.", ru: "Отсюда начинается Алечский ледник — самый длинный в Альпах. Смотровая площадка обсерватории «Сфинкс» — на высоте 3572 метров.", en: "The Aletsch Glacier, the longest in the Alps, begins here. The viewing platform of the Sphinx Observatory stands at 3,572 metres."},
+        tip: {kk: "Шығар алдында веб-камераны қараңыз: бұлтты күні ештеңе көрінбейді. Жазда да жылы киім мен күннен қорғайтын көзілдірік алыңыз, биікте асықпай жүріңіз.", ru: "Перед выездом посмотрите веб-камеру: в облачный день не видно ничего. Даже летом возьмите тёплую одежду и солнечные очки, наверху ходите не спеша.", en: "Check the webcam before you set off: on a cloudy day you see nothing. Even in summer take warm clothes and sunglasses, and walk slowly at this altitude."},
+        source: "https://www.jungfrau.ch/en-gb/jungfraujoch-top-of-europe/"
+      },
+      {
+        w: "Mürren",
+        n: {kk: "Мюррен ауылы", ru: "Деревня Мюррен", en: "Mürren village"},
+        h: 3,
+        p: 23.6,
+        tag: "b",
+        ll: [46.5594, 7.8922],
+        note: {kk: "Grütschalp арқылы екі жаққа ~23,60 CHF (2026)", ru: "Через Grütschalp туда-обратно ~23,60 CHF (2026)", en: "Return via Grütschalp ~CHF 23.60 (2026)"},
+        storyId: "lauterbrunnen-muerren",
+        tagline: {kk: "Құз басындағы көліксіз ауыл — 1638 метр", ru: "Деревня без машин на краю обрыва, 1638 метров", en: "A car-free village on a cliff edge at 1,638 metres"},
+        history: {kk: "Мюррен 1257 жылы алғаш аталған. Бірінші қонақүй 1857 жылы ашылды, ал 1891 жылы таулы теміржол келгенге дейін мұнда тек қашырмен көтерілетін.", ru: "Мюррен впервые упомянут в 1257 году. Первый отель открылся в 1857-м, а до горной железной дороги 1891 года сюда добирались только на мулах.", en: "Mürren was first mentioned in 1257. Its first hotel opened in 1857, and until the mountain railway came in 1891 guests could only get here by mule."},
+        fact: {kk: "Мұнда шамамен 430 адам тұрады, ал қонақүйлерде 2000 орын бар. Ауылға көлік жолы жоқ.", ru: "Здесь живёт около 430 человек, а мест в отелях — 2000. Автомобильной дороги в деревню нет.", en: "About 430 people live here, while the hotels have 2,000 beds. No public road leads to the village."},
+        tip: {kk: "Grütschalp арқылы көтеріліп, Гиммельвальдқа жаяу түсіңіз, одан Штехельбергке аспалы жолмен, сосын автобуспен қайтыңыз.", ru: "Поднимитесь через Grütschalp, спуститесь пешком в Гиммельвальд, оттуда по канатной дороге в Штехельберг и автобусом обратно.", en: "Go up via Grütschalp, walk down to Gimmelwald, then take the cable car to Stechelberg and the bus back."},
+        source: "https://en.wikipedia.org/wiki/M%C3%BCrren"
+      },
+      {
+        w: "Schilthorn",
+        n: {kk: "Шильтхорн шыңы және Piz Gloria", ru: "Вершина Шильтхорн и Piz Gloria", en: "Schilthorn and Piz Gloria"},
+        h: 4,
+        p: 115,
+        tag: "b",
+        ll: [46.5574, 7.8353],
+        note: {kk: "Штехельбергтен екі жаққа 115 CHF (2026 тарифі)", ru: "Из Штехельберга туда-обратно 115 CHF (тариф 2026)", en: "Return from Stechelberg CHF 115 (2026 tariff)"},
+        storyId: "lauterbrunnen-schilthorn",
+        tagline: {kk: "Джеймс Бонд түсірілген шың — 2970 метр", ru: "Вершина из фильма о Джеймсе Бонде, 2970 метров", en: "The James Bond summit at 2,970 metres"},
+        history: {kk: "Шыңдағы Piz Gloria мейрамханасы 1969 жылғы «Ұлы мәртебелінің құпия қызметінде» фильмінде түсірілді: фильм продюсері айналмалы алаңның құрылысын аяқтауға ақша берген.", ru: "Ресторан Piz Gloria на вершине снимали в фильме 1969 года «На секретной службе Её Величества»: продюсер картины оплатил достройку вращающейся площадки.", en: "The summit restaurant Piz Gloria appeared in the 1969 film 'On Her Majesty's Secret Service': the producer paid to finish its revolving platform."},
+        fact: {kk: "Мейрамхана 45 минутта толық бір айналады. 2024 жылы ашылған Штехельберг – Мюррен аспалы жолы — әлемдегі ең тігі: еңістігі 159,4 %.", ru: "Ресторан делает полный оборот за 45 минут. А канатная дорога Штехельберг – Мюррен, открытая в 2024 году, самая крутая в мире: уклон 159,4 %.", en: "The restaurant makes a full turn in 45 minutes. The Stechelberg–Mürren cable car, opened in 2024, is the steepest in the world with a gradient of 159.4%."},
+        tip: {kk: "Таңертең ерте көтеріліңіз: ашық күні Эйгер, Мёнх, Юнгфрау, тіпті Монблан да көрінеді.", ru: "Поднимайтесь рано утром: в ясный день видны Эйгер, Мёнх, Юнгфрау и даже Монблан.", en: "Go up early in the morning: on a clear day you can see the Eiger, Mönch, Jungfrau and even Mont Blanc."},
+        source: "https://schilthorn.ch/en/Infos/Timetable__and__Tariff"
+      },
+      {
+        w: "Gimmelwald",
+        n: {kk: "Гиммельвальд ауылы", ru: "Деревня Гиммельвальд", en: "Gimmelwald village"},
+        h: 1.5,
+        p: 0,
+        tag: "b",
+        ll: [46.5469, 7.8936],
+        note: {kk: "Көліксіз ауыл, 1364 м: Мюрреннен жаяу немесе Штехельбергтен аспалы жолмен (ақылы)", ru: "Деревня без машин, 1364 м: пешком из Мюррена или канаткой из Штехельберга (платно)", en: "Car-free village at 1,364 m: on foot from Mürren or by cable car from Stechelberg (paid)"}
+      },
+      {
+        w: "Lauterbrunnen Valley",
+        n: {kk: "Аңғармен серуен: Штехельбергке дейін", ru: "Прогулка по долине до Штехельберга", en: "Valley walk to Stechelberg"},
+        h: 2,
+        p: 0,
+        tag: "b",
+        ll: [46.5535, 7.9035],
+        note: {kk: "~7 км, шамамен 1 сағ 45 мин, жол тегіс; қайтуға автобус бар", ru: "~7 км, около 1 ч 45 мин, путь ровный; обратно — автобус", en: "~7 km, about 1 h 45 min, flat path; bus back"}
+      },
+      {
+        w: "Wengen",
+        n: {kk: "Венген ауылы", ru: "Деревня Венген", en: "Wengen village"},
+        h: 2,
+        p: 14.4,
+        tag: "b",
+        ll: [46.6053, 7.9217],
+        note: {kk: "Тісті пойызбен екі жаққа ~14,40 CHF (2026)", ru: "На зубчатом поезде туда-обратно ~14,40 CHF (2026)", en: "Return by cog railway ~CHF 14.40 (2026)"},
+        storyId: "lauterbrunnen-wengen",
+        tagline: {kk: "Тісті пойызбен жететін күншуақ балкон", ru: "Солнечный балкон, куда поднимает зубчатый поезд", en: "A sunny balcony reached by cog railway"},
+        history: {kk: "Венген 1268 жылы құжаттарда аталған. 1817 жылы Байронның «Манфреді» мен Шеллидің жол жазбалары осы жерді бүкіл Еуропаға танытты. Теміржол 1890 жылдары ашылды.", ru: "Венген упомянут в документах в 1268 году. В 1817-м «Манфред» Байрона и путевые заметки Шелли прославили эти места на всю Европу. Железная дорога открылась в 1890-х.", en: "Wengen appears in documents from 1268. In 1817 Byron's 'Manfred' and the Shelleys' travel notes made the area famous across Europe. The railway opened in the 1890s."},
+        fact: {kk: "Мұнда жыл бойы 1150 адам тұрады, ал қыста ауылда 10 000-ға дейін адам болады. Қаңтарда әлем кубогының Лауберхорн жарысы өтеді.", ru: "Круглый год здесь живёт 1150 человек, а зимой в деревне бывает до 10 000. В январе проходят гонки Кубка мира Лауберхорн.", en: "About 1,150 people live here all year, and up to 10,000 fill the village in winter. The Lauberhorn World Cup ski races take place in January."},
+        tip: {kk: "Шіркеу жанындағы алаңға барыңыз: бүкіл аңғар мен Штауббах алақандағыдай көрінеді. Кешкі жарық ең әдемі.", ru: "Дойдите до площадки у церкви: вся долина и Штауббах как на ладони. Красивее всего в вечернем свете.", en: "Walk to the terrace by the church: the whole valley and Staubbach lie below you. Evening light is the most beautiful."},
+        source: "https://en.wikipedia.org/wiki/Wengen"
+      },
+      {
+        w: "Männlichen",
+        n: {kk: "Меннлихен көру алаңы", ru: "Смотровая Меннлихен", en: "Männlichen viewpoint"},
+        h: 3,
+        p: 62,
+        tag: "b",
+        ll: [46.6181, 7.9381],
+        note: {kk: "Венгеннен аспалы жол екі жаққа 62 CHF (2026 жазы)", ru: "Канатная дорога из Венгена туда-обратно 62 CHF (лето 2026)", en: "Cable car from Wengen CHF 62 return (summer 2026)"}
+      }
+    ],
+    trips: [
+      {w: "Harder Kulm", n: {kk: "Интерлакен және Harder Kulm көру алаңы (фуникулермен 8 мин)", ru: "Интерлакен и смотровая Harder Kulm (8 мин на фуникулёре)", en: "Interlaken and the Harder Kulm viewpoint (8 min by funicular)"}},
+      {w: "Grindelwald First", n: {kk: "Гриндельвальд және First: құз жиегіндегі көпір мен Бахальпзе көлі", ru: "Гриндельвальд и First: мостик над обрывом и озеро Бахальпзе", en: "Grindelwald and First: the cliff walk and Lake Bachalpsee"}}
+    ],
+    hacks: [
+      ["cable", {kk: "Тауға шығар алдында веб-камераны қараңыз: аңғарда ашық болса да, шың бұлтта қалуы мүмкін. Юнгфрауйох пен Шильтхорнды ең ашық күнге қалдырыңыз.", ru: "Перед подъёмом смотрите веб-камеры: в долине бывает ясно, а вершина в облаках. Юнгфрауйох и Шильтхорн оставьте на самый ясный день.", en: "Check the webcams before going up: the valley can be clear while the summit is in cloud. Save Jungfraujoch and the Schilthorn for the clearest day."}],
+      ["ticket", {kk: "Қонаққа орналасқанда қонақ картасын (Guest Card) сұраңыз: Лаутербрунненнің аңғар мұражайы тегін, қыста Штехельбергке автобус та тегін.", ru: "При заселении попросите гостевую карту (Guest Card): музей долины в Лаутербруннене бесплатно, зимой бесплатен и автобус до Штехельберга.", en: "Ask for the guest card at check-in: the Valley Museum in Lauterbrunnen is free, and so is the bus to Stechelberg in winter."}],
+      ["exchange", {kk: "Валюта — швейцар франкі (CHF). Кейбір кафе тек қолма-қол ақша алады: аздап франк ала жүріңіз.", ru: "Валюта — швейцарский франк (CHF). Часть кафе принимает только наличные: возьмите немного франков.", en: "The currency is the Swiss franc (CHF). Some cafés take cash only, so carry a few francs."}],
+      ["train", {kk: "Венген мен Мюрренге көлік жүрмейді. Ол жақта тұрсаңыз, соңғы пойыздың уақытын алдын ала қараңыз.", ru: "В Венген и Мюррен на машине не проехать. Если живёте там, заранее посмотрите время последнего поезда.", en: "You cannot drive to Wengen or Mürren. If you stay there, check the time of the last train."}]
+    ],
+    eat: {
+      local: [
+        ["Hotel Oberland Restaurant", {kk: "Швейцар асханасы: фондю мен рёшти, Лаутербруннен", ru: "Швейцарская кухня: фондю и рёшти, Лаутербруннен", en: "Swiss classics: fondue and rösti, Lauterbrunnen"}, "€€"],
+        ["Airtime Café Bakery", {kk: "Кофе, нан тоқаш, сэндвич; тек қолма-қол ақша", ru: "Кофе, выпечка, сэндвичи; только наличные", en: "Coffee, baking and sandwiches; cash only"}, "€"],
+        ["Horner Pub", {kk: "Қарапайым паб асханасы, Лаутербруннен", ru: "Простая паб-кухня, Лаутербруннен", en: "Simple pub food, Lauterbrunnen"}, "€€"]
+      ],
+      vegan: [
+        ["Airtime Café Bakery", {kk: "Вегандық сэндвич пен тәттілер бар", ru: "Есть веганские сэндвичи и выпечка", en: "Has vegan sandwiches and cakes"}, "€"]
+      ],
+      halal: [
+        ["Layaly Beirut", {kk: "Ливан асханасы, Centralstrasse, Интерлакен", ru: "Ливанская кухня, Centralstrasse, Интерлакен", en: "Lebanese, Centralstrasse, Interlaken"}, "€€"],
+        ["Restaurant Taj Mahal", {kk: "Үнді асханасы, Marktgasse, Интерлакен", ru: "Индийская кухня, Marktgasse, Интерлакен", en: "Indian, Marktgasse, Interlaken"}, "€€"],
+        ["India Village Restaurant", {kk: "Үнді асханасы, Brienzstrasse, Интерлакен", ru: "Индийская кухня, Brienzstrasse, Интерлакен", en: "Indian, Brienzstrasse, Interlaken"}, "€€"]
+      ]
+    },
+    eatNotes: {
+      halal: {kk: "Халал мейрамханалар ауылда емес, Интерлакенде. Тізім Интерлакен туристік кеңсесінің белгісі бойынша; сертификатын мейрамханадан сұраңыз.", ru: "Халяльные рестораны — в Интерлакене, а не в деревне. Список — по отметкам турофиса Интерлакена; о сертификате спросите в ресторане.", en: "The halal restaurants are in Interlaken, not in the village. The list follows the Interlaken tourist office's labels; ask the restaurant about certification."}
+    },
+    eatSources: ["https://www.interlaken.swiss/en/gastro/layaly-beirut-interlaken", "https://lauterbrunnen.swiss/en/map/detail/airtime-cafe-bakery-c270e017-7440-4129-9571-d578280c973e.html"]
+  },
   budapest: {
     cc: "hu",
     country: {kk: "Венгрия", ru: "Венгрия", en: "Hungary"},
@@ -4378,30 +4578,66 @@ const CITIES = {
     historySource: "https://whc.unesco.org/en/list/1349",
     stay: [[90, 140], [150, 220], [250, 380], [420, 650], [700, 1100]],
     food: [[25, 40], [40, 70], [70, 110], [110, 160], [160, 250]],
-    day: [8, 10],
+    day: [8, 10.5],
     activity: [[0, 20], [20, 50], [50, 100], [100, 180], [180, 300]],
-    transport: {kk: "GVB трамвайлары, автобустары мен метросы бір билетпен жүреді. Баға мен билет түрлерін gvb.nl сайтынан тексеріңіз. Амстердамда велосипед — ең жылдам көлік.", ru: "Трамваи, автобусы и метро GVB работают по одному билету. Цены и виды билетов проверьте на gvb.nl. В Амстердаме велосипед часто самый быстрый способ передвижения.", en: "GVB trams, buses and the metro use one ticket system. Check prices and ticket types on gvb.nl. In Amsterdam the bicycle is often the fastest way around."},
-    source: "https://www.gvb.nl/en",
+    transport: {kk: "GVB трамвайы, автобусы мен метросы бір билетпен жүреді. 2027 жылы 1 сағат — 3,70 €, бір күн — 10,50 €. Банк картасымен кіріп-шықсаңыз, күніне 10,50 €-дан артық алынбайды. Вокзал артындағы IJ паромдары тегін.", ru: "Трамваи, автобусы и метро GVB ходят по одному билету. В 2027 году час — 3,70 €, день — 10,50 €. Если отмечаться банковской картой, за день спишут не больше 10,50 €. Паромы через IJ за вокзалом бесплатные.", en: "GVB trams, buses and the metro share one ticket. In 2027 one hour costs €3.70 and a day €10.50. Tap in and out with a bank card and you never pay more than €10.50 a day. The IJ ferries behind the station are free."},
+    source: "https://www.gvb.nl/en/prices",
+    prices: {
+      currency: "EUR",
+      checked: "2026-12",
+      confidence: "estimate",
+      items: {lunchCheap: [8, 14], dinnerMid: [30, 42]}, // ужин: половина цены на двоих, 59–84 €
+      notes: {
+        lunchCheap: {kk: "Сэндвич пен сусын; мейрамханада түскі ас 15–45 €", ru: "Сэндвич с напитком; обед в ресторане 15–45 €", en: "A sandwich and a drink; lunch in a restaurant is €15–45"}
+      },
+      source: "https://expatistan.com/price/dinner/amsterdam/EUR"
+    },
+    shops: ["Albert Heijn", "Jumbo", "Lidl"],
     spots: [
       {
         w: "Anne Frank House",
         n: {kk: "Анна Франк үйі", ru: "Дом Анны Франк", en: "Anne Frank House"},
         h: 1.5,
-        p: 16.5,
+        p: 17,
         tag: "c",
         ll: [52.3752, 4.8840],
-        note: {kk: "Билет тек annefrank.org сайтынан, кіру уақыты бойынша. 16,50 € — үшінші тарап мәліметі, сайтта тексеріңіз", ru: "Билеты только на annefrank.org, с временем входа. 16,50 € — по сторонним данным, уточните на сайте", en: "Tickets only from annefrank.org, with a timed entry. €16.50 from third-party guides; check the official site"},
-        source: "https://www.annefrank.org/ticketsales"
+        note: {kk: "Билет тек annefrank.org сайтында: 2027 жылы 17 €, 10–17 жас 7 €. Әр сейсенбі сағат 10:00-де алты аптадан кейінгі күндерге билет ашылады", ru: "Билеты только на annefrank.org: в 2027 году 17 €, 10–17 лет — 7 €. Каждый вторник в 10:00 открывают даты через шесть недель", en: "Tickets only on annefrank.org: €17 in 2027, ages 10–17 €7. Every Tuesday at 10:00 tickets go on sale for dates six weeks ahead"},
+        storyId: "amsterdam-anne-frank",
+        tagline: {kk: "Күнделік жазылған жасырын үй", ru: "Тайное убежище, где был написан дневник", en: "The hiding place where the diary was written"},
+        history: {kk: "Соғыс кезінде Анна Франк отбасымен және тағы төрт адаммен XVII ғасырдағы канал бойындағы үйдің артқы бөлмелерінде жасырынды. Күнделігі 1947 жылы шықты, ал мұражай 1960 жылғы 3 мамырда ашылды.", ru: "Во время войны Анна Франк с семьёй и ещё четырьмя людьми пряталась в задних комнатах дома XVII века на канале. Дневник вышел в 1947 году, а музей открылся 3 мая 1960 года.", en: "During the war Anne Frank, her family and four other people hid in the back rooms of a 17th-century canal house. The diary was published in 1947, and the museum opened on 3 May 1960."},
+        fact: {kk: "Жасырын бөлмелерге кіретін есікті 1942 жылы жасалған жылжымалы кітап сөресі жауып тұрды.", ru: "Вход в убежище закрывал поворотный книжный шкаф, сделанный в 1942 году.", en: "The entrance to the annex was hidden behind a movable bookcase built in 1942."},
+        tip: {kk: "Билет таусылса, баратын аптаның алдындағы сейсенбіде түстен кейін қайта қараңыз: қайтарылған билеттер шығады.", ru: "Если билетов нет, проверьте ещё раз во вторник днём за неделю до визита: появляются возвращённые билеты.", en: "If it is sold out, check again on the Tuesday afternoon of the week before your visit, when returned tickets appear."},
+        source: "https://www.annefrank.org/en/museum/tickets/"
       },
       {
         w: "Rijksmuseum",
         n: {kk: "Рейксмюзеум", ru: "Рейксмюзеум", en: "Rijksmuseum"},
         h: 3,
-        p: "paid",
+        p: 26.5,
         tag: "c",
         ll: [52.3600, 4.8852],
-        note: {kk: "Бағасы сайттарда әртүрлі — rijksmuseum.nl-дан тексеріңіз. Кіру уақыт слотымен", ru: "Цены в источниках расходятся: проверьте на rijksmuseum.nl. Вход по временному слоту", en: "Prices differ between sources: check rijksmuseum.nl. Entry by timed slot"},
-        source: "https://www.rijksmuseum.nl/en/general-information/opening-hours-and-prices"
+        note: {kk: "2027 жылы 26,50 €, 18 жасқа дейін тегін; күн сайын 9:00–17:00. Билетті сайттан алыңыз", ru: "В 2027 году 26,50 €, до 18 лет бесплатно; ежедневно 9:00–17:00. Билет берите на сайте", en: "€26.50 in 2027, free up to age 18; daily 9:00–17:00. Buy your ticket online"},
+        storyId: "amsterdam-rijksmuseum",
+        tagline: {kk: "Рембрандт пен Вермеердің үйі", ru: "Дом Рембрандта и Вермеера", en: "The home of Rembrandt and Vermeer"},
+        history: {kk: "Мұражай 1798 жылы Гаагада құрылып, 1808 жылы Амстердамға көшті. Қазіргі ғимаратты Питер Кёйперс салды, ол 1885 жылы ашылды; он жылдық жөндеуден кейін 2013 жылы қайта ашылды.", ru: "Музей основали в 1798 году в Гааге, а в 1808-м перевезли в Амстердам. Нынешнее здание построил Питер Кёйперс, оно открылось в 1885 году; после десяти лет ремонта — снова в 2013-м.", en: "The museum was founded in The Hague in 1798 and moved to Amsterdam in 1808. The present building by Pierre Cuypers opened in 1885 and reopened in 2013 after ten years of renovation."},
+        fact: {kk: "Мұнда миллион зат сақталады, бірақ көрсетілетіні — 8000-ы. Солардың ішінде Рембрандттың «Түнгі күзеті» бар.", ru: "Здесь хранится миллион предметов, а выставлено 8000. Среди них — «Ночной дозор» Рембрандта.", en: "The collection holds one million objects, but only 8,000 are on display — Rembrandt's 'Night Watch' among them."},
+        tip: {kk: "Алдымен «Түнгі күзетке» барыңыз: таңертең адам аз.", ru: "Начните с «Ночного дозора»: утром людей меньше.", en: "Start with the 'Night Watch': there are fewer people in the morning."},
+        source: "https://www.rijksmuseum.nl/en/visit/practical-info/opening-hours-and-prices"
+      },
+      {
+        w: "Van Gogh Museum",
+        n: {kk: "Ван Гог мұражайы", ru: "Музей Ван Гога", en: "Van Gogh Museum"},
+        h: 2,
+        p: 26,
+        tag: "c",
+        ll: [52.3584, 4.8811],
+        note: {kk: "2027 жылдан 26 €, 18 жасқа дейін тегін. Билет сайтта, кіру уақытымен", ru: "С 2027 года 26 €, до 18 лет бесплатно. Билет на сайте, на время входа", en: "€26 from 2027, free under 18. Book online with a start time"},
+        storyId: "amsterdam-van-gogh",
+        tagline: {kk: "Әлемдегі ең үлкен Ван Гог жинағы", ru: "Самая большая в мире коллекция Ван Гога", en: "The world's largest Van Gogh collection"},
+        history: {kk: "Ван Гог 1890 жылы қайтыс болғанда, сатылмаған суреттері інісі Теоға, содан кейін Теоның жесірі Йоханнаға қалды. Йоханна көрмелер ұйымдастырып, суретшіні әлемге танытты. Мұражай 1973 жылы ашылды.", ru: "Когда Ван Гог умер в 1890 году, непроданные картины достались его брату Тео, а потом вдове Тео Йоханне. Она устраивала выставки и прославила художника. Музей открылся в 1973 году.", en: "When Van Gogh died in 1890, his unsold paintings went to his brother Theo and then to Theo's widow Johanna. She organised exhibitions that made the artist famous. The museum opened in 1973."},
+        fact: {kk: "1991 жылы мұражайдан 20 сурет ұрланды, бірақ бәрі 35 минуттан кейін тастап кеткен көліктен табылды.", ru: "В 1991 году из музея украли 20 картин, но все нашли через 35 минут в брошенной машине.", en: "In 1991 thieves stole 20 paintings from the museum, but all were found 35 minutes later in an abandoned car."},
+        tip: {kk: "Билетті алдын ала алыңыз. Рейксмюзеум бірнеше минуттық жерде, екеуін бір күнге қоюға болады.", ru: "Берите билет заранее. Рейксмюзеум в нескольких минутах пешком, их удобно посетить в один день.", en: "Book ahead. The Rijksmuseum is a few minutes' walk away, so you can see both in one day."},
+        source: "https://www.vangoghmuseum.nl/en/visit/tickets-and-ticket-prices"
       },
       {
         w: "Canal Ring (Grachtengordel)",
@@ -4411,7 +4647,12 @@ const CITIES = {
         tag: "c",
         ll: [52.3700, 4.8911],
         note: {kk: "Тегін. Қайықпен экскурсия — ақылы", ru: "Бесплатно. Экскурсия на лодке — платная", en: "Free. Boat tours are paid"},
-        source: "https://whc.unesco.org/en/list/1349"
+        storyId: "amsterdam-canals",
+        tagline: {kk: "ЮНЕСКО қорғайтын каналдар сақинасы", ru: "Кольцо каналов под охраной ЮНЕСКО", en: "The canal ring protected by UNESCO"},
+        history: {kk: "Херенграхт, Кейзерсграхт және Принсенграхт каналдарын XVII ғасырда, қала тез өскен кезде бір жоспармен қазған. Құрылыс 1613 жылы басталды.", ru: "Каналы Херенграхт, Кейзерсграхт и Принсенграхт вырыли в XVII веке по единому плану, когда город быстро рос. Строить начали в 1613 году.", en: "The Herengracht, Keizersgracht and Prinsengracht were dug in the 17th century to a single plan as the city grew. Work began in 1613."},
+        fact: {kk: "Қалада 100 километрден астам канал мен 1500-дей көпір бар, ал басты каналдардың бойында — 1550 ескерткіш үй.", ru: "В городе больше 100 километров каналов и около 1500 мостов, а вдоль главных каналов стоят 1550 домов-памятников.", en: "The city has more than 100 kilometres of canals and about 1,500 bridges, with 1,550 monumental buildings along the main canals."},
+        tip: {kk: "Ең әдемі уақыт — кеш: көпірлер мен терезелерде шам жанады. Велосипед жолына шығып кетпеңіз.", ru: "Красивее всего вечером, когда зажигаются огни мостов и окон. Не выходите на велодорожку.", en: "It is loveliest in the evening, when the bridges and windows light up. Keep off the bike lane."},
+        source: "https://en.wikipedia.org/wiki/Canals_of_Amsterdam"
       },
       {
         w: "Royal Palace Amsterdam",
@@ -4420,8 +4661,13 @@ const CITIES = {
         p: 13.5,
         tag: "c",
         ll: [52.3731, 4.8919],
-        note: {kk: "Үшінші тарап мәліметі бойынша ~13,50 € (сайттан тексеріңіз). Корольдік қабылдаулар кезінде жабық: ашық күндерін сайттағы күнтізбеден қараңыз", ru: "По сторонним данным ~13,50 € (проверьте на сайте). Во время королевских приёмов закрыт: смотрите календарь на сайте", en: "Around €13.50 per third-party guides (check the site). Closed during royal receptions: see the calendar on the site"},
-        source: "https://www.paleisamsterdam.nl/en/visit"
+        note: {kk: "13,50 €, 18 жасқа дейін тегін. Корольдік қабылдаулар кезінде жабық: ашық күндерін сайттағы күнтізбеден қараңыз", ru: "13,50 €, до 18 лет бесплатно. Во время королевских приёмов закрыт: смотрите календарь на сайте", en: "€13.50, free under 18. Closed during royal receptions: see the calendar on the site"},
+        storyId: "amsterdam-royal-palace",
+        tagline: {kk: "Патша сарайына айналған қала әкімдігі", ru: "Ратуша, которая стала дворцом", en: "The city hall that became a palace"},
+        history: {kk: "Ғимарат XVII ғасырда қала ратушасы ретінде салынды: сәулетші Якоб ван Кампен, 1655 жылы ашылды. 1808 жылы Наполеонның інісі, король Луи Бонапарт оны сарайға айналдырды.", ru: "Здание построили в XVII веке как городскую ратушу: архитектор Якоб ван Кампен, открытие в 1655 году. В 1808-м король Луи Бонапарт, брат Наполеона, сделал его дворцом.", en: "It was built in the 17th century as the city hall by architect Jacob van Campen and opened in 1655. In 1808 King Louis Bonaparte, Napoleon's brother, turned it into his palace."},
+        fact: {kk: "Сарай 13 659 ағаш қаданың үстінде тұр.", ru: "Дворец стоит на 13 659 деревянных сваях.", en: "The palace stands on 13,659 wooden piles."},
+        tip: {kk: "Кірер алдында сайттағы күнтізбені қараңыз: мемлекеттік қабылдаулар кезінде сарай жабылады.", ru: "Перед визитом проверьте календарь на сайте: на время государственных приёмов дворец закрывают.", en: "Check the calendar on the website first: the palace closes for state receptions."},
+        source: "https://www.paleisamsterdam.nl/en/visit/"
       },
       {
         w: "Begijnhof",
@@ -4431,7 +4677,12 @@ const CITIES = {
         tag: "c",
         ll: [52.3681, 4.8934],
         note: {kk: "Тегін (қаласаңыз, қайырымдылық жасай аласыз). Бұл — тұрғындар тұратын аула, тыныштық сақтаңыз", ru: "Бесплатно (можно пожертвовать). Это двор, где живут люди, соблюдайте тишину", en: "Free (donations welcome). It is a courtyard where people live; keep quiet"},
-        source: "https://www.begijnhofamsterdam.nl"
+        storyId: "amsterdam-begijnhof",
+        tagline: {kk: "Қала ортасындағы тыныш аула", ru: "Тихий двор в самом центре", en: "A quiet courtyard in the very centre"},
+        history: {kk: "Мұнда бегиналар — монастырь антын бермей, бірге тұрған діндар әйелдер қауымы өмір сүрген. Аула туралы алғашқы жазба 1389 жылға жатады.", ru: "Здесь жили бегинки — община верующих женщин, которые селились вместе, не становясь монахинями. Первое упоминание двора — 1389 год.", en: "This was home to the beguines, religious women who lived together without becoming nuns. The courtyard is first mentioned in 1389."},
+        fact: {kk: "Ауладағы 34-үй — Амстердамдағы ең көне ағаш үй, шамамен 1420 жылы салынған.", ru: "Дом 34 во дворе — старейший деревянный дом Амстердама, построен около 1420 года.", en: "House number 34 is the oldest wooden house in Amsterdam, built around 1420."},
+        tip: {kk: "Мұнда әлі де адамдар тұрады: ақырын сөйлеңіз, терезелерді суретке түсірмеңіз.", ru: "Здесь до сих пор живут люди: говорите тихо и не фотографируйте окна.", en: "People still live here: speak quietly and do not photograph the windows."},
+        source: "https://en.wikipedia.org/wiki/Begijnhof,_Amsterdam"
       },
       {
         w: "Vondelpark",
@@ -4441,7 +4692,12 @@ const CITIES = {
         tag: "m",
         ll: [52.3580, 4.8686],
         note: {kk: "Тегін. Велосипед жолдары мен кафелер көп", ru: "Бесплатно. Много велодорожек и кафе", en: "Free. Plenty of bike paths and cafés"},
-        source: "https://www.iamsterdam.com/en"
+        storyId: "amsterdam-vondelpark",
+        tagline: {kk: "Амстердамдықтардың сүйікті саябағы", ru: "Любимый парк амстердамцев", en: "Amsterdam's favourite park"},
+        history: {kk: "Саябақ 1865 жылы «Жаңа саябақ» деген атпен ашылды. 1867 жылы ақын Йост ван ден Вонделге ескерткіш қойылған соң, халық оны Вондел саябағы деп атап кетті.", ru: "Парк открыли в 1865 году под названием «Новый парк». В 1867-м здесь поставили памятник поэту Йосту ван ден Вонделу, и люди стали называть парк его именем.", en: "The park opened in 1865 as the 'New Park'. After a statue of the poet Joost van den Vondel was placed here in 1867, people began calling it by his name."},
+        fact: {kk: "1880 жылдары-ақ велосипедшілер мұнда мәселе болған: саябақта аттың желісінен жылдам жүргендерге айыппұл салынған.", ru: "Уже в 1880-х велосипедисты были здесь проблемой: тех, кто ехал быстрее лошадиной рыси, штрафовали.", en: "Cyclists were already a problem here in the 1880s: anyone riding faster than a horse's trot was fined."},
+        tip: {kk: "Рейксмюзеум мен Ван Гог мұражайынан кейін демалуға ыңғайлы: саябақ Музейлер алаңының жанында.", ru: "Удобно отдохнуть после Рейксмюзеума и музея Ван Гога: парк рядом с Музейной площадью.", en: "A good place to rest after the Rijksmuseum and the Van Gogh Museum: the park is next to Museumplein."},
+        source: "https://en.wikipedia.org/wiki/Vondelpark"
       },
       {
         w: "NEMO Science Museum",
@@ -4479,13 +4735,25 @@ const CITIES = {
       ["bike", {kk: "Велосипед жолына және трамвай рельсіне назар аударыңыз: велосипедшілердің басымдығы бар.", ru: "Смотрите под ноги на велодорожках и трамвайных рельсах: у велосипедистов приоритет.", en: "Watch out for bike lanes and tram tracks: cyclists have priority."}],
       ["ticket", {kk: "Анна Франк үйі мен Рейксмюзеумға уақыт слотымен кіреді. Алдын ала брондаңыз, әсіресе жазда.", ru: "В Дом Анны Франк и Рейксмюзеум входят по времени. Бронируйте заранее, особенно летом.", en: "The Anne Frank House and the Rijksmuseum use timed entry. Book ahead, especially in summer."}]
     ],
-    eat: {local: [], vegan: [], halal: []},
-    eatNotes: {
-      local: {kk: "Тексерілген тізім әлі жоқ — Google Maps-тен іздеңіз", ru: "Проверенный список ещё не составлен — ищите на Google Maps", en: "A verified list is not ready yet — search on Google Maps"},
-      vegan: {kk: "Тексерілген тізім әлі жоқ — Google Maps-тен іздеңіз", ru: "Проверенный список ещё не составлен — ищите на Google Maps", en: "A verified list is not ready yet — search on Google Maps"},
-      halal: {kk: "Тексерілген тізім әлі жоқ — Google Maps-тен іздеңіз", ru: "Проверенный список ещё не составлен — ищите на Google Maps", en: "A verified list is not ready yet — search on Google Maps"}
+    eat: {
+      local: [
+        ["Moeders", {kk: "Голландтың үй тағамы: стамппот, Rozengracht 251", ru: "Домашняя голландская кухня: стамппот, Rozengracht 251", en: "Dutch home cooking: stamppot, Rozengracht 251"}, "€€"],
+        ["The Pancake Bakery", {kk: "1973 жылдан бері құймақ, каналдағы XVII ғасыр үйінде", ru: "Блины с 1973 года, в доме XVII века у канала", en: "Pancakes since 1973, in a 17th-century canal building"}, "€€"],
+        ["Winkel 43", {kk: "Әйгілі алма бәліші, Noordermarkt", ru: "Знаменитый яблочный пирог, Noordermarkt", en: "Famous apple pie, Noordermarkt"}, "€"]
+      ],
+      vegan: [
+        ["Vegan Sushi Bar", {kk: "Kinkerstraat 83H", ru: "Kinkerstraat 83H", en: "Kinkerstraat 83H"}, "€€"],
+        ["Madre", {kk: "Westerstraat 186", ru: "Westerstraat 186", en: "Westerstraat 186"}, "€€"]
+      ],
+      halal: [
+        ["Malva", {kk: "Оңтүстік Африка асханасы, мәзір толық халал, Rooseveltlaan 67", ru: "Южноафриканская кухня, меню полностью халяль, Rooseveltlaan 67", en: "South African, fully halal menu, Rooseveltlaan 67"}, "€€"],
+        ["Wan Pipel", {kk: "Үнді асханасы, алкоголь жоқ, Albert Cuypstraat 140 (HalalTrip бойынша)", ru: "Индийская кухня, без алкоголя, Albert Cuypstraat 140 (по HalalTrip)", en: "Indian, no alcohol, Albert Cuypstraat 140 (per HalalTrip)"}, "€€"]
+      ]
     },
-    eatSources: []
+    eatNotes: {
+      halal: {kk: "Барар алдында халал екенін мейрамханадан нақтылап алыңыз.", ru: "Перед визитом уточните в ресторане, что всё халяль.", en: "Confirm with the restaurant that everything is halal before you go."}
+    },
+    eatSources: ["https://www.iamsterdam.com/en/see-and-do/restaurant-and-bars/best-dutch-food-restaurants-in-amsterdam", "https://www.iamsterdam.com/en/see-and-do/restaurant-and-bars/best-vegan-restaurants-in-amsterdam", "https://www.iamsterdam.com/en/see-and-do/restaurant-and-bars/best-sub-saharan-african-restaurants-in-amsterdam"]
   }
 };
 
@@ -4605,6 +4873,18 @@ const PHOTOS = {
   "LAC Lugano Arte e Cultura": {file: "LAC Lugano 06.jpg", p: "commons/d/d2", w: 3888, h: 2592, author: "Dario Crespi", license: "CC BY-SA 4.0"},
   "Gandria": {file: "Gandria and the Lake.jpg", p: "commons/3/30", w: 5152, h: 3864, author: "Ruben Holthuijsen", license: "CC BY 2.0"},
   // Будапешт и Прага: главное фото статьи Википедии, автор и лицензия — через API en.wikipedia.org (2026-11)
+  "Lauterbrunnen": {file: "043 Lauterbrunnen Photo by Giles Laurent.jpg", p: "commons/4/4c", w: 5929, h: 4981, author: "Giles Laurent", license: "CC BY-SA 4.0", f: "50% 38%"},
+  "Staubbach Falls": {file: "Staubbachfall in Lauterbrunnen BE.jpg", p: "commons/c/cb", w: 2880, h: 3840, author: "JoachimKohler-HB", license: "CC BY-SA 4.0", f: "30% 20%"},
+  "Trümmelbach Falls": {file: "20190921 - Trümmelbachfälle im Lauterbrunnental.jpg", p: "commons/5/5a", w: 3888, h: 5184, author: "JoachimKohler-HB", license: "CC BY-SA 4.0", f: "40% 55%"},
+  "Jungfraujoch": {file: "CH.BE.Grindelwald 2021-04-20 Jungfraujoch Sphinx-Observatory.jpg", p: "commons/7/73", w: 7680, h: 5120, author: "Roy Egloff", license: "CC BY-SA 4.0", f: "18% 40%"},
+  "Schilthorn": {file: "Station schilthorn dji 0255 webalbum print.jpg", p: "commons/5/54", w: 9000, h: 5997, author: "Schilthornbahn", license: "CC BY-SA 4.0", f: "62% 50%"},
+  "Männlichen": {file: "1 lauterbrunnen valley wengen 2022.jpg", p: "commons/2/29", w: 14077, h: 9464, author: "Chensiyuan", license: "CC BY-SA 4.0", f: "60% 50%"},
+  "Lauterbrunnen Valley": {file: "View of Lauterbrunnen Valley from Wengen.jpg", p: "commons/e/e8", w: 4288, h: 2848, author: "Ben & Gab", license: "CC BY 2.0", f: "50% 50%"},
+  "Mürren": {file: "IMG_4868 - Mürren", u: "https://www.flickr.com/photos/25622716@N02/3035521262/", w: 3648, h: 2736, c: [12, 4, 88, 84], author: "thisisbossi", license: "CC BY-SA 2.0", f: "60% 45%"},
+  "Wengen": {file: "Wengen Town", u: "https://www.flickr.com/photos/12449076@N05/3083429626/", w: 3072, h: 2304, author: "James Trosh", license: "CC BY 2.0", f: "78% 45%"},
+  "Gimmelwald": {file: "Walking from Murren to Gimmelwald", u: "https://www.flickr.com/photos/91347030@N00/4884772067/", w: 3000, h: 4000, author: "cyrildoussin", license: "CC BY-SA 2.0", f: "50% 42%"},
+  "Harder Kulm": {file: "Interlaken vu d'en haut", u: "https://www.flickr.com/photos/41282011@N00/5756138275/", w: 5184, h: 3456, author: "Julien Carnot", license: "CC BY-SA 2.0", f: "50% 50%"},
+  "Grindelwald First": {file: "bachalpsee", u: "https://www.flickr.com/photos/30713600@N00/5114843073/", w: 3648, h: 2736, author: "twicepix", license: "CC BY-SA 2.0", f: "50% 60%"},
   "Budapest": {file: "View from Gellért Hill to the Danube, Hungary - Budapest (28493220635).jpg", p: "commons/5/53", w: 2500, h: 1293, author: "Visions of Domino", license: "CC BY 2.0"},
   "Budapest (story)": {file: "IMG_7985", u: "https://www.flickr.com/photos/46936561@N00/411693533/", w: 2304, h: 3456, author: "Neil Rickards", license: "CC BY 2.0", f: "50% 40%"},
   "Hungarian Parliament Building": {file: "Hungarian Parliament Building from across the Danube, 2025-01-11.jpg", p: "commons/9/99", w: 4731, h: 2649, author: "Kilyann Le Hen", license: "CC BY 4.0"},
@@ -4696,6 +4976,7 @@ const PHOTOS = {
   "Amsterdam": {file: "Imagen de los canales concéntricos en Ámsterdam.png", p: "commons/5/57", w: 2480, h: 1654, author: "Andrés Barrios", license: "CC BY-SA 4.0"},
   "Anne Frank House": {file: "Amsterdam (NL), Anne-Frank-Huis -- 2015 -- 7185.jpg", p: "commons/c/cb", w: 4073, h: 3176, author: "Dietmar Rabich", license: "CC BY-SA 4.0"},
   "Rijksmuseum": {file: "South facade of the Rijksmuseum Amsterdam (DSCF0528).jpg", p: "commons/8/80", w: 4291, h: 3123, author: "Trougnouf (Benoit Brummer)", license: "CC BY 4.0"},
+  "Van Gogh Museum": {file: "Van Gogh Museum", u: "https://www.flickr.com/photos/72559856@N00/3796319548/", w: 3072, h: 2304, author: "pdbreen", license: "CC BY 2.0", f: "62% 45%"},
   "Canal Ring (Grachtengordel)": {file: "Amsterdam (8697325011).jpg", p: "commons/0/03", w: 4608, h: 3456, author: "Sergey Galyonkin from Berlin, Germany", license: "CC BY-SA 2.0"},
   "Royal Palace Amsterdam": {file: "Paleis op de Dam 2026.jpg", p: "commons/5/5c", w: 7008, h: 4672, author: "Deerpeter", license: "CC BY-SA 4.0"},
   "Begijnhof": {file: "BegijnhofAmsterdamPanorama.jpg", p: "commons/7/7d", w: 4000, h: 2179, author: "Massimo Catarinella", license: "CC BY-SA 3.0"},
@@ -5094,6 +5375,28 @@ const PHRASES = {
       ["sos", "¡Déjeme en paz!", "дЭхэмэ эн пас", {"kk": "Мені мазаламаңыз!", "ru": "Оставьте меня в покое!", "en": "Leave me alone!"}],
       ["sos", "¡Llame a la policía!", "йАмэ а ла полисИа", {"kk": "Полиция шақырыңыз!", "ru": "Вызовите полицию!", "en": "Call the police!"}]
     ]
+  },
+  nl: {
+    name: {kk: "Нидерланд", ru: "Нидерландский", en: "Dutch"},
+    tl: "nl",
+    list: [
+      ["greet", "Hallo!", "хАлло", {kk: "Сәлем!", ru: "Привет!", en: "Hello!"}],
+      ["greet", "Dank u wel!", "данк ю вЭл", {kk: "Көп рахмет!", ru: "Большое спасибо!", en: "Thank you very much!"}],
+      ["greet", "Pardon", "пардОн", {kk: "Кешіріңіз", ru: "Извините", en: "Excuse me"}],
+      ["greet", "Nee, dank u", "нэй, дАнк ю", {kk: "Жоқ, рахмет", ru: "Нет, спасибо", en: "No, thank you"}],
+      ["greet", "Spreekt u Engels?", "спрэйкт ю Энгелс", {kk: "Ағылшынша сөйлейсіз бе?", ru: "Вы говорите по-английски?", en: "Do you speak English?"}],
+      ["trans", "Waar is de metro?", "вар ис де мЭтро", {kk: "Метро қайда?", ru: "Где метро?", en: "Where is the metro?"}],
+      ["trans", "Eén kaartje, alstublieft", "эйн кАртье, алстюблИфт", {kk: "Бір билет беріңізші", ru: "Один билет, пожалуйста", en: "One ticket, please"}],
+      ["trans", "Waar is het toilet?", "вар ис хет туалЕт", {kk: "Дәретхана қайда?", ru: "Где туалет?", en: "Where is the toilet?"}],
+      ["shop", "Hoeveel kost dit?", "хувЭйл кост дит", {kk: "Бұл қанша тұрады?", ru: "Сколько это стоит?", en: "How much is it?"}],
+      ["shop", "Kan ik met kaart betalen?", "кан ик мет карт бетАлен", {kk: "Картамен төлеуге бола ма?", ru: "Можно оплатить картой?", en: "Can I pay by card?"}],
+      ["food", "De rekening, alstublieft", "де рЭйкенинг, алстюблИфт", {kk: "Есепшотты беріңізші", ru: "Счёт, пожалуйста", en: "The bill, please"}],
+      ["food", "Kraanwater, alstublieft", "крАнватер, алстюблИфт", {kk: "Кран суын беріңізші", ru: "Воду из-под крана, пожалуйста", en: "Tap water, please"}],
+      ["sos", "Help!", "хелп", {kk: "Көмектесіңдер!", ru: "Помогите!", en: "Help!"}],
+      ["sos", "Waar is de apotheek?", "вар ис де апотЭйк", {kk: "Дәріхана қайда?", ru: "Где аптека?", en: "Where is the pharmacy?"}],
+      ["sos", "Laat me met rust!", "лат ме мет рюст", {kk: "Мені мазаламаңыз!", ru: "Оставьте меня в покое!", en: "Leave me alone!"}],
+      ["sos", "Bel de politie!", "бел де полИтси", {kk: "Полиция шақырыңыз!", ru: "Вызовите полицию!", en: "Call the police!"}]
+    ]
   }
 };
 
@@ -5188,7 +5491,7 @@ const EMBASSIES = [
     phones: [["main", "+33 1 45 61 52 00"], ["consular", "+33 1 45 61 52 02"]],
     email: "paris@mfa.kz", src: "https://www.gov.kz/memleket/entities/mfa-paris"},
   {country: "Switzerland", cc: "ch", name: V("Швейцариядағы ҚР елшілігі (Берн)", "Посольство Казахстана в Швейцарии (Берн)", "Embassy of Kazakhstan in Switzerland (Bern)"),
-    covers: V("Лугано", "Лугано", "Lugano"), address: "Tavelweg 2, 3074 Muri bei Bern",
+    covers: V("Лугано, Лаутербруннен", "Лугано, Лаутербруннен", "Lugano, Lauterbrunnen"), address: "Tavelweg 2, 3074 Muri bei Bern",
     phones: [["main", "+41 31 310 14 70"], ["emergency", "+41 79 435 80 97"]],
     src: "https://www.gov.kz/mfa-bern"},
   // Германия и Испания — сверено по gov.kz 2026-11-24. Генконсульство во Франкфурте Баварию не обслуживает (по его странице), поэтому для Мюнхена — Берлин.
@@ -5217,6 +5520,14 @@ const EMBASSIES = [
    Не добавлять места без источника: другой ИИ уже придумывал адреса. */
 const PRAYER_CHECKED = "2026-11";
 const PRAYER = {
+  lauterbrunnen: [ // 2026-12-23
+    {type: "mosque", name: "Islamisches Kulturzentrum Ikre Thun", addr: "Rampenstrasse 1, 3600 Thun", level: "check", ll: [46.755, 7.628],
+      note: V("Тун қаласында, пойызбен Интерлакен арқылы. Залдар тек намаз уақытында ашық — барар алдында ikre.ch сайтынан қараңыз. Интерлакенде тексерілген мешіт таппадық", "В городе Тун, поездом через Интерлакен. Залы открыты только во время намаза — перед поездкой посмотрите ikre.ch. Проверенной мечети в Интерлакене мы не нашли", "In Thun, by train via Interlaken. The prayer rooms open only at prayer times — check ikre.ch before you go. We found no verified mosque in Interlaken"),
+      src: "https://www.relinfo.ch/lexikon/islam/sunniten-und-schiiten/moscheevereine/islamisches-kulturzentrum-ikre-thun/"},
+    {type: "airport", name: "Zurich Airport (ZRH)", addr: "Zurich Airport", level: "ok",
+      note: V("Check-in 2 жалпы аймағында бөлме бар (бақылауға дейін), тағы біреуі — D гейттері аймағында. Барлық дін өкілдеріне арналған", "Комната в общей зоне Check-in 2 (до контроля), ещё одна — в зоне выходов D. Для людей любой веры", "A room in the public area at Check-in 2 (before security) and another at Gates D. Open to all faiths"),
+      src: "https://www.flughafen-zuerich.ch/en/passengers/shopping-and-enjoy/services/all-services/prayer-room"}
+  ],
   amsterdam: [ // 2026-12-22: адрес — сайт города, координаты — статья Westermoskee в Википедии
     {type: "mosque", name: "Westermoskee (Ayasofya)", addr: "Piri Reisplein 101, 1057 KH Amsterdam", level: "ok", ll: [52.3661, 4.8606],
       note: V("Амстердамдағы ең үлкен мешіт, орталықтан батысқа қарай. Намаз уақытын westermoskee.nl сайтынан тексеріңіз", "Крупнейшая мечеть Амстердама, к западу от центра. Время намаза уточните на westermoskee.nl", "The largest mosque in Amsterdam, west of the centre. Check prayer times at westermoskee.nl"),
@@ -5371,6 +5682,9 @@ const CLOSURES = {
     partial: {wd: [1, 2, 3, 4, 5], months: [11, 12, 1, 2, 3], text: V("Қарашадан наурызға дейін жұмыс күндері тек экскурсиямен: 11:00, 13:30, 15:00", "С ноября по март в будни — только с экскурсией в 11:00, 13:30 и 15:00", "November to March on weekdays: guided tours only, at 11:00, 13:30 and 15:00")}},
   // Комо и Лугано
   "Tempio Voltiano": {wd: [1], src: "https://www.comune.como.it/vivere-il-comune/luoghi/Tempio-Voltiano/"},
+  // Лаутербруннен, 2026-12-23
+  "Trümmelbach Falls": {season: ["04-01", "11-08"], src: "https://www.truemmelbachfaelle.ch/e/", note: V("нақты күндері ауа райына байланысты", "точные даты зависят от погоды", "exact dates depend on the weather")},
+  "Männlichen": {wd: [0, 1, 2, 3, 4, 5, 6], months: [4, 5, 11], level: "check", why: V("маусым арасында аспалы жол жөндеуге жабылады", "между сезонами канатная дорога закрывается на обслуживание", "the cable car closes for maintenance between seasons"), src: "https://www.maennlichen.ch/en/summer/information/timetable.html"},
   "LAC Lugano Arte e Cultura": {wd: [1], src: "https://www.masilugano.ch/en/",
     note: V("MASI мұражайы жабық", "закрыт музей MASI", "the MASI museum is closed")},
   "Monte San Salvatore": {season: ["03-13", "11-08"], src: "https://www.montesansalvatore.ch/en/timetable-and-fares",
@@ -5426,6 +5740,11 @@ const HOLIDAYS = {
     fixed: {"01-01": HD.ny, "05-01": HD.lab, "05-08": V("Жеңіс күні (1945)", "День Победы (1945)", "Victory in Europe Day"), "07-14": V("Францияның ұлттық мерекесі", "День взятия Бастилии", "Bastille Day"),
       "08-15": HD.ass, "11-01": HD.saints, "11-11": V("Бітімгершілік күні (1918)", "День перемирия (1918)", "Armistice Day"), "12-25": HD.xmas},
     easter: {1: HD.eMon, 39: HD.asc, 50: HD.whit}},
+  // Кантон Берн (Лаутербруннен): закон BSG 555.1, ст. 2; проверено 2026-12-23. Ключ — поле holidays города. 1 мая там рабочий день.
+  Bern: {src: "https://www.belex.sites.be.ch/app/de/texts_of_law/555.1",
+    fixed: {"01-01": HD.ny, "01-02": V("Берхтольд күні", "День Берхтольда", "Berchtold's Day"), "08-01": V("Швейцарияның ұлттық күні", "Национальный день Швейцарии", "Swiss National Day"), "12-25": HD.xmas, "12-26": HD.steph},
+    easter: {"-2": HD.gf, 1: HD.eMon, 39: HD.asc, 50: HD.whit}},
+  // Кантон Тичино (Лугано)
   Switzerland: {src: "https://m3.ti.ch/CAN/RLeggi/public/index.php/raccolta-leggi/pdfatto/atto/568",
     fixed: {"01-01": HD.ny, "01-06": HD.epi, "03-19": HD.joseph, "05-01": HD.lab, "06-29": HD.pp, "08-01": V("Швейцарияның ұлттық күні", "Национальный день Швейцарии", "Swiss National Day"),
       "08-15": HD.ass, "11-01": HD.saints, "12-08": HD.imm, "12-25": HD.xmas, "12-26": HD.steph},
@@ -5492,6 +5811,7 @@ const CITY_DATES = {
   ],
   rome: [{months: [8], icon: "umbrella-beach", text: V("Тамыз: кейбір шағын дүкендер, барлар мен мейрамханалар демалысқа жабылады, әсіресе айдың ортасында", "Август: часть небольших магазинов, баров и ресторанов закрыта на отпуск, особенно в середине месяца", "August: some small shops, bars and restaurants close for holidays, especially mid-month")}],
   paris: [{dates: ["07-14"], icon: "festive", text: V("Таңертең Елисей алаңдарында әскери шеру (орталық жабық), кешке Эйфель мұнарасында салют", "Утром военный парад на Елисейских Полях (центр перекрыт), вечером салют у Эйфелевой башни", "Military parade on the Champs-Élysées in the morning (centre closed), fireworks at the Eiffel Tower in the evening")}],
+  lauterbrunnen: [{wd: [0], icon: "cart", text: V("Жексенбі: дүкендердің көбі жабық", "Воскресенье: большинство магазинов закрыто", "Sunday: most shops are closed")}],
   lugano: [{wd: [0], icon: "cart", text: V("Жексенбі: дүкендердің көбі жабық", "Воскресенье: большинство магазинов закрыто", "Sunday: most shops are closed")}],
   munich: [
     {wd: [0], icon: "cart", text: V("Жексенбі: дүкендер жабық, азық-түлікті Hauptbahnhof вокзалындағы дүкендерден алуға болады", "Воскресенье: магазины закрыты, продукты можно купить в магазинах на главном вокзале", "Sunday: shops are closed; groceries are sold at the Hauptbahnhof station shops")},
@@ -5524,6 +5844,7 @@ const CLIMATE = {
   venice: {hi: [8, 9, 13, 17, 22, 26, 29, 28, 24, 19, 13, 8], lo: [0, 1, 5, 9, 14, 17, 19, 19, 15, 11, 6, 1], days: [6, 5, 6, 8, 8, 9, 6, 6, 6, 7, 6, 6], st: "Venezia", src: "https://en.wikipedia.org/wiki/Venice#Climate"},
   florence: {hi: [11, 13, 16, 20, 24, 29, 32, 32, 27, 22, 16, 11], lo: [2, 3, 5, 8, 12, 16, 18, 19, 15, 11, 6, 3], days: [8, 7, 7, 9, 8, 5, 3, 4, 6, 9, 10, 10], st: "Firenze Peretola", src: "https://en.wikipedia.org/wiki/Florence#Climate"},
   como: {hi: [6, 8, 13, 17, 23, 27, 30, 29, 23, 19, 12, 9], lo: [-2, -1, 4, 7, 12, 16, 19, 19, 13, 9, 4, 2], days: [9, 8, 10, 12, 13, 11, 8, 9, 8, 10, 11, 9], st: "Como", src: "https://en.wikipedia.org/wiki/Como#Climate"},
+  lauterbrunnen: {hi: [3, 5, 11, 15, 19, 22, 24, 24, 19, 14, 8, 4], lo: [-3, -3, 1, 4, 8, 12, 14, 14, 10, 6, 1, -2], days: [9, 9, 10, 10, 13, 13, 13, 13, 10, 9, 10, 10], st: "Interlaken, 577 m", src: "https://en.wikipedia.org/wiki/Interlaken#Climate"}, // вверху намного холоднее
   lugano: {hi: [7, 9, 14, 17, 21, 25, 27, 27, 22, 17, 12, 8], lo: [1, 2, 5, 9, 12, 16, 18, 18, 14, 10, 6, 2], days: [5, 5, 6, 10, 12, 10, 8, 10, 9, 9, 9, 6], st: "Lugano", src: "https://en.wikipedia.org/wiki/Lugano#Climate"},
   budapest: {hi: [3, 6, 11, 18, 23, 26, 28, 28, 23, 16, 9, 4], lo: [-2, -1, 2, 7, 12, 15, 17, 17, 12, 7, 3, -1], days: [6, 6, 6, 6, 8, 7, 8, 5, 6, 6, 7, 7], st: "Budapest Pestszentlőrinc", src: "https://en.wikipedia.org/wiki/Budapest#Climate"},
   prague: {hi: [4, 6, 10, 16, 21, 24, 27, 26, 20, 14, 9, 5], lo: [0, 0, 3, 7, 11, 15, 17, 16, 12, 8, 4, 1], days: null, st: "Praha Klementinum", src: "https://en.wikipedia.org/wiki/Prague#Climate"},
@@ -5563,6 +5884,15 @@ const STAY = {
   como: {areas: [
     ["Città murata", V("Қамал қабырғасы ішіндегі ескі қала: көл жағалауы мен Брунате фуникулеріне жаяу.", "Старый город в крепостных стенах: пешком до набережной и фуникулёра в Брунате.", "The walled old town: walk to the lakefront and the Brunate funicular.")],
     ["Como San Giovanni", V("Вокзал маңы: Милан мен Луганоға пойызға ыңғайлы, ескі қалаға жаяу ~10 мин.", "У вокзала: удобно к поездам в Милан и Лугано, до старого города ~10 мин пешком.", "By the station: handy for trains to Milan and Lugano; ~10 min walk to the old town.")]]},
+  amsterdam: {areas: [
+    ["Grachtengordel", V("Каналдар сақинасы: негізгі орындардың бәрі жаяу, бірақ ең қымбаты.", "Кольцо каналов: до всего пешком, но дороже всего.", "The canal ring: everything within walking distance, but the most expensive.")],
+    ["Jordaan", V("Тар көшелер, галереялар, Анна Франк үйі жанында: орталықта, бірақ тынышырақ.", "Узкие улочки, галереи, рядом Дом Анны Франк: центр, но спокойнее.", "Narrow streets and galleries next to the Anne Frank House: central but calmer.")],
+    ["De Pijp", V("Жанды аудан: Albert Cuyp базары, кафелер; Музейлер алаңына жақын.", "Живой район: рынок Albert Cuyp, кафе; рядом Музейная площадь.", "A lively area with the Albert Cuyp market and cafés, near Museumplein.")],
+    ["Noord", V("Вокзал қарсысындағы жаға: тегін паром, әдетте арзанырақ.", "Берег напротив вокзала: бесплатный паром, обычно дешевле.", "The bank opposite the station: free ferry, usually cheaper.")]]},
+  lauterbrunnen: {areas: [
+    ["Lauterbrunnen", V("Аңғардағы ауыл: вокзал, сарқырамалар және барлық көтергіштер жанында. Ең ыңғайлысы.", "Деревня в долине: рядом вокзал, водопады и все подъёмники. Самый удобный вариант.", "The valley village: station, waterfalls and all lifts close by. The most convenient base.")],
+    ["Wengen, Mürren", V("Тау басындағы көліксіз ауылдар: тыныш, көрінісі ең әдемі. Бірақ чемоданмен пойызға ауысасыз.", "Горные деревни без машин: тихо и лучшие виды. Но с чемоданом придётся пересаживаться на поезд.", "Car-free mountain villages: quiet, with the best views. But you change trains with your luggage.")],
+    ["Interlaken", V("Аңғардың түбіндегі қала: қонақүй мен халал асхана көп, пойызбен ауылға жақын.", "Город у входа в долину: много отелей и халяльная еда, до деревни недалеко на поезде.", "The town at the mouth of the valley: many hotels and halal food, a short train ride away.")]]},
   lugano: {areas: [
     ["Centro", V("Piazza della Riforma мен көл жағалауы: кемелер мен дүкендерге жаяу.", "Piazza della Riforma и набережная: пешком до корабликов и магазинов.", "Piazza della Riforma and the lakefront: walk to the boats and shops.")],
     ["Stazione", V("Вокзал төбеде: пойыздарға ыңғайлы, орталыққа фуникулермен ~2 мин.", "Вокзал наверху: удобно к поездам, до центра ~2 мин на фуникулёре.", "The station is up the hill: handy for trains, ~2 min to the centre by funicular.")]]},
@@ -6072,6 +6402,8 @@ const STYLE_IDS = ["classic", "modern", "mix"];
 const CITY_EN = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [id, c.name.en]));
 // Более точные запросы для Google Maps там, где название статьи Wikipedia слишком общее
 const MAPQ = {
+  "Harder Kulm": "Harder Kulm, Interlaken", "Grindelwald First": "First Cliff Walk, Grindelwald", "Jungfraujoch": "Jungfraujoch Top of Europe", "Schilthorn": "Schilthorn Piz Gloria",
+  "Lauterbrunnen Valley": "Stechelberg, Lauterbrunnen", "Mürren": "Mürren, Switzerland", "Wengen": "Wengen, Switzerland", "Gimmelwald": "Gimmelwald, Switzerland", "Männlichen": "Männlichen, Wengen",
   "Petřín": "Petřín Lookout Tower, Prague", "Kutná Hora": "Sedlec Ossuary, Kutná Hora", "Karlštejn": "Karlštejn Castle", "Szentendre": "Szentendre, Hungary",
   "Esztergom": "Esztergom Basilica", "Josefov": "Old New Synagogue, Prague", "Szimpla Kert": "Szimpla Kert, Budapest",
   "Prater": "Wiener Riesenrad, Vienna", "Donaukanal": "Donaukanal Schwedenplatz, Vienna", "Donauinsel": "Donauinsel, Vienna",
@@ -6299,10 +6631,10 @@ const legH = (a, b) => leg(a, b).h;
 const returnHours = (id) => (RETURN_FLIGHTS.cities[id] && RETURN_FLIGHTS.cities[id].returnHours) || 12;
 function pathHours(order) { let s = 0; for (let i = 1; i < order.length; i++) s += legH(order[i - 1], order[i]); return s; }
 
-/* Точный перебор (Held-Karp): O(2^n · n²), для всех 13 городов ~1,4 млн шагов — несколько миллисекунд.
+/* Точный перебор (Held-Karp): O(2^n · n²), для всех 14 городов ~3,2 млн шагов — десяток миллисекунд.
    ids — все выбранные города, startId — старт, endId — финиш или null (авто: минимизируем
    «часы в пути + часы обратного вылета из финиша»). */
-const EXACT_MAX = 13;
+const EXACT_MAX = 14;
 function solveExact(ids, startId, endId) {
   const n = ids.length, s = ids.indexOf(startId), FULL = (1 << n) - 1, H = ids.map((a) => ids.map((b) => legH(a, b)));
   // строка таблицы — набор пройденных городов (mask), столбец — где сейчас: меньше всего часов и откуда приехали
@@ -6387,18 +6719,22 @@ function currentRoute() {
 }
 
 /* ---------- План по дням внутри города ---------- */
+const isDayLong = (s) => s.h >= 5;
 function buildCityDays(cityId, nDays) {
   const c = CITIES[cityId];
   nDays = Math.max(1, nDays || 1);
   const pool = c.spots.filter((s) => (S.style === "classic" ? s.tag !== "m" : S.style === "modern" ? s.tag !== "c" : true));
   const P = S.pace || 3; // мест в день (темп поездки)
-  const left = pool.slice(0, nDays * P);
+  // место на 5 часов и больше занимает весь день: рядом с ним ничего не ставим
+  const left = []; let room = nDays * P;
+  pool.forEach((s) => { const n = isDayLong(s) ? P : 1; if (n <= room) { left.push(s); room -= n; } });
   const days = [];
   while (left.length && days.length < nDays) {
     const group = [left.shift()];
-    while (group.length < P && left.length) { // ближайшая к последней точке
-      const last = group[group.length - 1]; let best = 0;
-      left.forEach((s, i) => { if (km(s.ll, last.ll) < km(left[best].ll, last.ll)) best = i; });
+    while (group.length < P && !isDayLong(group[0])) { // ближайшая к последней точке
+      const last = group[group.length - 1]; let best = -1;
+      left.forEach((s, i) => { if (!isDayLong(s) && (best < 0 || km(s.ll, last.ll) < km(left[best].ll, last.ll))) best = i; });
+      if (best < 0) break;
       group.push(left.splice(best, 1)[0]);
     }
     days.push({spots: group});
@@ -6734,7 +7070,7 @@ function returnText(route) {
 // шапка плана: фото городов, даты, люди и сумма в выбранной валюте (по умолчанию тенге), рядом — две другие
 function totalHTML(route, per, tot) {
   const r = rate(), start = parseISO(S.start), sum = moneyCur(tot[0], tot[1], S.cur);
-  return `<div class="tot-pics">${route.order.map((id, i) => `<figure>${imgTag(CITIES[id].photoKey, "", "m")}<figcaption><b>${esc(cityName(id))}</b><small>${daysText(per[i])}</small></figcaption></figure>`).join("")}</div>
+  return `<div class="tot-pics">${route.order.map((id, i) => `<figure style="--n:${cityName(id).length}">${imgTag(CITIES[id].photoKey, "", "m")}<figcaption><b>${esc(cityName(id))}</b><small>${daysText(per[i])}</small></figcaption></figure>`).join("")}</div>
     <div class="tot-in"><div class="tot-h"><h1>${tf("resTitle", {n: S.days, d: plural(S.days, t("dayForms"))})}</h1>
       <ul class="tot-meta"><li>${icon("route")}<span>${routeLine(route.order)}</span></li><li>${icon("calendar")}<span>${fmtRange(start, tripEnd())}</span></li><li>${icon("users")}<span>${peopleShort()}</span></li></ul></div>
     <div class="tot-price"><div class="tot-head"><div class="lbl">${t("totalLbl")}</div>
@@ -7432,8 +7768,10 @@ function closureOn(key, d) {
 }
 // onWd / offWd — праздник зависит от дня недели (День короля: 27 апреля, а если это воскресенье — суббота 26-го)
 const wdFits = (r, d) => (r.onWd === undefined || d.getDay() === r.onWd) && (r.offWd === undefined || d.getDay() !== r.offWd);
+// список праздников города: по стране, а где у кантона свой — по полю holidays
+const holidaysOf = (cityId) => HOLIDAYS[CITIES[cityId].holidays || CITIES[cityId].country.en];
 function holidayOn(cityId, d) {
-  const H = HOLIDAYS[CITIES[cityId].country.en], k = mmdd(d), local = LOCAL_HOLIDAYS[cityId] && LOCAL_HOLIDAYS[cityId][k];
+  const H = holidaysOf(cityId), k = mmdd(d), local = LOCAL_HOLIDAYS[cityId] && LOCAL_HOLIDAYS[cityId][k];
   if (local) return local;
   if (!H) return null;
   const f = H.fixed[k];
@@ -7443,7 +7781,7 @@ function holidayOn(cityId, d) {
 // заметки дня: праздник и события города
 function dayNotes(cityId, d) {
   const out = [], h = holidayOn(cityId, d);
-  if (h) out.push({kind: "holiday", icon: "calendar", text: tf("dHoliday", {name: L(h)}), src: HOLIDAYS[CITIES[cityId].country.en] && HOLIDAYS[CITIES[cityId].country.en].src});
+  if (h) out.push({kind: "holiday", icon: "calendar", text: tf("dHoliday", {name: L(h)}), src: (holidaysOf(cityId) || {}).src});
   (CITY_DATES[cityId] || []).forEach((ev) => {
     let text = null;
     if (!wdFits(ev, d)) return;
@@ -7487,9 +7825,9 @@ function planCity(cityId, nDays, firstDate, light) {
   days.forEach((day, i) => {
     if (!day.spots) return;
     day.spots.forEach((s, si) => {
-      if (itemCost(s.w, dates[i]) < 10) return;
+      if (isDayLong(s) || itemCost(s.w, dates[i]) < 10) return;
       for (let j = 0; j < days.length; j++) {
-        if (j === i || !days[j].spots || itemCost(s.w, dates[j])) continue;
+        if (j === i || !days[j].spots || days[j].spots.some(isDayLong) || itemCost(s.w, dates[j])) continue;
         const ti = days[j].spots.findIndex((x) => !itemCost(x.w, dates[i]));
         if (ti >= 0) { const tmp = days[j].spots[ti]; days[j].spots[ti] = s; day.spots[si] = tmp; return; }
         if (days[j].spots.length < (S.pace || 3)) { days[j].spots.push(s); day.spots.splice(si, 1); return; }
@@ -7503,7 +7841,7 @@ function planCity(cityId, nDays, firstDate, light) {
     if (!day.spots) return;
     day.spots.forEach((s, si) => {
       const cl = closureOn(s.w, dates[i]); if (!cl || cl.level !== "closed") return;
-      const alt = pool.find((x) => !used.has(x.w) && !itemCost(x.w, dates[i]));
+      const alt = pool.find((x) => !used.has(x.w) && !isDayLong(x) && !itemCost(x.w, dates[i]));
       if (!alt) return;
       used.add(alt.w); day.spots[si] = alt;
       moved.push({key: s.w, why: cl.text, from: dates[i], to: alt.w});
@@ -7826,7 +8164,7 @@ function visaResultHTML() {
    тот же код подойдёт для ссылки Telegram Mini App (t.me/<бот>/<app>?startapp=<код>), когда появится бот.
    Код идёт после «#», поэтому не уходит на сервер. Коды городов НЕ менять: старые ссылки перестанут открываться.
    Новый город → новый код здесь (tests/share_test.mjs проверит, что код есть у каждого города). */
-const TRIP_CODE = {vienna: "vi", rome: "ro", paris: "pa", milan: "mi", venice: "ve", florence: "fl", como: "co", lugano: "lu",
+const TRIP_CODE = {vienna: "vi", rome: "ro", paris: "pa", milan: "mi", venice: "ve", florence: "fl", como: "co", lugano: "lu", lauterbrunnen: "la",
   budapest: "bu", prague: "pr", munich: "mu", barcelona: "ba", amsterdam: "am"};
 const TRIP_STYLE = {classic: "c", modern: "m", mix: "x"};
 const codeCity = (cc) => Object.keys(TRIP_CODE).find((id) => TRIP_CODE[id] === cc && CITIES[id]);
@@ -7917,7 +8255,7 @@ async function shareTrip(btn) {
    Только то, что уже есть в приложении: окно подачи на визу (VISA), места, где в наших данных сказано бронировать
    билет на время (BOOK_AHEAD, по заметкам мест), и день перед вылетом. Прошедшие даты не добавляем. */
 const BOOK_AHEAD = {"Santa Maria delle Grazie": 60, "Vatican Museums": 30, "Louvre": 30, "Belvedere, Vienna": 30, "St Mark's Basilica": 30, "Florence Cathedral": 30,
-  "Galleria dell'Accademia": 30, "Hungarian Parliament Building": 30, "Nymphenburg Palace": 30, "Sagrada Família": 30, "Park Güell": 30, "Anne Frank House": 30, "Rijksmuseum": 30, "NEMO Science Museum": 30}; // дней до визита: «Тайная вечеря» — за 1–2 месяца (так в заметке)
+  "Galleria dell'Accademia": 30, "Hungarian Parliament Building": 30, "Nymphenburg Palace": 30, "Sagrada Família": 30, "Park Güell": 30, "Anne Frank House": 42, "Van Gogh Museum": 30, "Rijksmuseum": 30, "NEMO Science Museum": 30, "Jungfraujoch": 30}; // за сколько дней: «Тайная вечеря» — 1–2 месяца, Дом Анны Франк — билеты открывают за шесть недель
 const icsDate = (d) => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
 const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/([;,])/g, "\\$1").replace(/\r?\n/g, "\\n");
 function icsFold(line) { // строки не длиннее 75 байт (RFC 5545), не разрезая букву
@@ -7932,7 +8270,7 @@ function calEvents() {
   if (today <= w.late) add("visa-open", w.early > today ? w.early : addDays(today, 1), t("calVisaOpen"), tf("calVisaOpenD", {a: fmtD(w.early), b: fmtD(w.late), wa: "+" + CONTACT.whatsapp}), ["PT9H"]);
   add("visa-last", w.late, t("calVisaLast"), tf("calVisaLastD", {a: fmtD(v.start), b: fmtD(v.end)}), ["-P6DT15H", "PT9H"]);
   const plan = planTrip(v.route, v.per, v.start), lead = {};
-  plan.days.forEach(({cityId, date, day}) => dayItems(day).forEach((k) => { if (!BOOK_AHEAD[k]) return; const n = BOOK_AHEAD[k]; (lead[n] = lead[n] || []).push(`${fmtD(date)} · ${itemName(cityId, k)}`); }));
+  plan.days.forEach(({cityId, date, day}) => dayItems(day).forEach((k) => { if (!BOOK_AHEAD[k]) return; const n = BOOK_AHEAD[k]; const s = CITIES[cityId].spots.find((x) => x.w === k); (lead[n] = lead[n] || []).push(`${fmtD(date)} · ${itemName(cityId, k)}${s && s.note ? ` (${L(s.note)})` : ""}`); }));
   Object.entries(lead).forEach(([n, rows]) => { const d = addDays(v.start, -n); add("book-" + n, d < today ? addDays(today, 1) : d, t("calBook"), [t("calBookD"), ...rows].join("\n"), ["PT9H"]); });
   add("trip", addDays(v.start, -1), tf("calTrip", {r: v.route.order.map(cityName).join(" → ")}), tf("calTripD", {u: url || CONTACT.site}), ["PT9H"]);
   return ev.sort((a, b) => a.date - b.date);
