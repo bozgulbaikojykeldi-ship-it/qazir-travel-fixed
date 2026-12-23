@@ -694,6 +694,17 @@ details[open]>summary>.chev{transform:rotate(180deg)}
 .more-item[aria-current="page"]{color:var(--accent)}
 /* переключатель раздела «Намаз»: строка меню, справа — тумблер */
 .pr-hide{margin-top:18px;text-align:center}
+.more-foot{flex:none;padding:4px 20px calc(10px + var(--safe-b));border-top:1px solid var(--line)}
+.priv h3{margin:20px 0 8px;font-size:16.5px;font-weight:700}
+.priv h3:first-child{margin-top:0}
+.priv ul{padding-left:18px;list-style:disc}
+.priv li{margin:7px 0;line-height:1.5}
+.priv p{margin-top:18px;line-height:1.5}
+.v-main .v small{font-size:.62em;font-weight:500;color:var(--muted)}
+.v-main .v{flex-wrap:wrap;gap:4px 10px}
+.v-main .v .nw{display:inline-flex;align-items:center;gap:9px}
+.tot-h .warn{margin-top:14px}
+.rate-src{display:inline-block;padding:5px 0}
 .more-set{align-items:center;padding:12px 2px;text-align:left}
 .more-set>span{flex:1;min-width:0;line-height:1.3}
 .more-set small{display:block;margin-top:3px;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--muted)}
@@ -5973,7 +5984,7 @@ const T = {
     tiers: [["Бэкпекер", "хостел, көше тағамы"], ["Үнемді", "арзан қонақүй"], ["Жайлы", "3 жұлдызды қонақүй"], ["Премиум", "4 жұлдыз, мейрамханалар"], ["Люкс", "5 жұлдыз"]],
     styles: [["classic", "Классика", "мұражай, сарай, собор"], ["modern", "Заманауи", "стрит-арт, жаңа аудандар"], ["mix", "Микс", "бәрінен аздап"]], tVisa: "Виза",
     visaBanner: "Шенген визасы керек пе? Рәсімдеуге көмектесеміз", visaBannerBtn: "Толығырақ",
-    datesHint: "Мұражайлардың демалыс күндері мен мерекелерді ескереміз: жабық орындарды басқа күнге қоямыз.", tTrip: "Сапарда", setTitle: "Баптаулар", prShow: "«Намаз» бөлімін көрсету", prShowText: "Сапар күндеріне намаз уақыты, құбыла және жақын мешіт. Таңдауыңыз тек осы құрылғыда сақталады.", prHide: "Бөлімді жасыру", prOn: "«Намаз» бөлімі мәзірге қосылды", prOff: "«Намаз» бөлімі жасырылды. Қайта қосу: {where}", tPrayer: "Намаз", sPrefs: "Бюджет, стиль және қарқын",
+    datesHint: "Мұражайлардың демалыс күндері мен мерекелерді ескереміз: жабық орындарды басқа күнге қоямыз.", tTrip: "Сапарда", visaOr: "не", visaEqual: "күндер тең", visaWhyTie: "Бұл елдерде күн саны бірдей: {list}. Әдетте осылардың кез келгеніне тапсыруға болады — өтінім кезінде нақтылаймыз.", dGone: "{from}: {why}. Сіздің күндеріңізде жабық, сондықтан жоспардан алып тастадық", visaPassBad3: "Берілген күні болашақта тұр — тексеріңіз.", saveFail: "Бұл телефонға сақталмады: жад толы немесе жабық. Сапар сілтемесін өзіңізге жіберіп қойыңыз.", tripPast: "Бұл сапар {a} аяқталған, сондықтан жаңа күндер қойдық: {b}. Күндерді тексеріңіз.", privTitle: "Құпиялық", privStay: "Осы құрылғыда ғана қалады", privGo: "Сіз батырманы басқанда жіберіледі", privAuto: "Қосымша өзі жүктейтіндері", privStayL: ["Жоспарыңыз, сақталған сапарлар, белгілер мен баптаулар.", "Төлқұжат күндері мүлде сақталмайды: бетті жапсаңыз, өшеді.", "PDF-ке жазған аты-жөніңіз бен өз фотоңыз да ешқайда жіберілмейді."], privGoL: ["WhatsApp пен Telegram: маршрут, күндер, адам саны, балалардың жасы және жоспар сілтемесі. Мәтінді жіберер алдында көресіз.", "Google Maps: карта ашылғанда орын атаулары.", "Сөйлесу кітапшасындағы дыбыс: сөз тіркесі Google Translate-ке жіберіледі."], privAutoL: ["Сайт GitHub Pages-те тұр, валюта бағамы open.er-api.com-нан келеді, сторис қаріптері Google Fonts-тан, кейде фото Wikimedia-дан. Кез келген сайт сияқты, олар құрылғының IP-мекенжайын көреді.", "Telegram ішінде Telegram-ның өз скрипті жүктеледі.", "Қосымшада статистика да, жарнама да жоқ."], privDel: "Бәрін өшіру үшін браузер баптауларынан осы сайттың деректерін өшіріңіз. Сұрақтар бойынша бізге жазыңыз:", setTitle: "Баптаулар", prShow: "«Намаз» бөлімін көрсету", prShowText: "Сапар күндеріне намаз уақыты, құбыла және жақын мешіт. Таңдауыңыз тек осы құрылғыда сақталады.", prHide: "Бөлімді жасыру", prOn: "«Намаз» бөлімі мәзірге қосылды", prOff: "«Намаз» бөлімі жасырылды. Қайта қосу: {where}", tPrayer: "Намаз", sPrefs: "Бюджет, стиль және қарқын",
     sPace: "Сапар қарқыны", paces: [["calm", "Баяу", "Күніне 2 орын, асықпай"], ["walk", "Орташа", "Күніне 3 орын"], ["active", "Белсенді", "Күніне 4 орын, көбірек көресіз"]],
     paceNote: "Келген күні және 3 сағаттан ұзақ жолдан кейін — бір орын кем", adultsLbl: "Ересектер", kidsLbl: "Балалар", kidsSub: "0–17 жас", kidAge: "{n}-баланың жасы", agePick: "Таңдаңыз",
     ageUnder1: "1 жасқа дейін", ageWord: "жас", adultForms: ["ересек", "ересек", "ересек"], kidForms: ["бала", "бала", "бала"], agesWord: "жасы", daysOpen: "Барлық күнді ашу",
@@ -6043,7 +6054,7 @@ const T = {
     // виза
     visaHeroTitle: "Qazir Travel-мен Шенген визасы", visaHeroText: "Қай консулдыққа тапсыру керегін айтамыз, құжаттарды тексереміз және тапсыруға жазылуға көмектесеміз. Бәрі WhatsApp арқылы.",
     visaTripTitle: "Сіздің сапарыңыз", visaNoPlan: "«Жоспар» бөлімінде қалаларды таңдаңыз — қай консулдыққа тапсыру керегін көрсетеміз.", visaToPlan: "Жоспар құру", visaEditPlan: "Жоспарды өзгерту",
-    visaConsulate: "Тапсыратын консулдық", visaWhyMost: "Сапардың ең көп күні осы елде.", visaWhyFirst: "Күндер тең: әдетте алғаш кіретін елге тапсырады. Өтінім кезінде нақтылаймыз.",
+    visaConsulate: "Тапсыратын консулдық", visaWhyMost: "Сапардың ең көп күні осы елде.",
     visaRule: "ЕО Визалық кодексі, 5-бап", visaWhenTitle: "Қашан тапсыру керек", visaWindow: "Тапсыру мерзімі: {a} – {b}", visaNowOk: "Қазір тапсыруға болады.",
     visaTooEarly: "{a} бастап тапсыруға болады.", visaLate: "Сапарға 15 күннен аз қалды. Әдетте мұндай кеш құжат қабылданбайды — бізге жазыңыз, не істеуге болатынын айтамыз.",
     visaAdvice: "Сапардан 1–2 ай бұрын тапсырған дұрыс: тапсыруға жазылу бос болмауы мүмкін.", visaProcess: "Қарау мерзімі әдетте {a} күнге дейін, жекелеген жағдайда {b} күнге дейін.",
@@ -6127,7 +6138,7 @@ const T = {
     tiers: [["Бэкпекер", "хостел, уличная еда"], ["Эконом", "недорогой отель"], ["Комфорт", "отель 3 звезды"], ["Премиум", "4 звезды, рестораны"], ["Люкс", "5 звёзд"]],
     styles: [["classic", "Классика", "музеи, дворцы, соборы"], ["modern", "Современное", "стрит-арт, новые районы"], ["mix", "Микс", "всего понемногу"]], tVisa: "Виза",
     visaBanner: "Нужна шенгенская виза? Поможем оформить", visaBannerBtn: "Подробнее", datesHint: "Учтём выходные дни музеев и праздники: закрытые места поставим на другой день.", tTrip: "В поездке",
-    tPrayer: "Намаз", sPrefs: "Бюджет, стиль и темп", setTitle: "Настройки", prShow: "Показывать раздел «Намаз»", prShowText: "Время намаза в дни поездки, кибла и ближайшая мечеть. Ваш выбор хранится только на этом устройстве.", prHide: "Скрыть раздел", prOn: "Раздел «Намаз» добавлен в меню", prOff: "Раздел «Намаз» скрыт. Включить снова: {where}", sPace: "Темп поездки",
+    tPrayer: "Намаз", sPrefs: "Бюджет, стиль и темп", visaOr: "или", visaEqual: "дней поровну", visaWhyTie: "Дней поровну: {list}. Обычно подать можно в любое из этих консульств — уточним при заявке.", dGone: "{from}: {why}. На ваши даты место закрыто, поэтому убрали его из плана", visaPassBad3: "Дата выдачи ещё не наступила — проверьте её.", saveFail: "В этом телефоне не сохранилось: память заполнена или закрыта. Отправьте ссылку на поездку себе.", tripPast: "Эта поездка закончилась {a}, поэтому мы поставили новые даты: {b}. Проверьте их.", privTitle: "Конфиденциальность", privStay: "Остаётся только на этом устройстве", privGo: "Отправляется, когда вы нажимаете кнопку", privAuto: "Что приложение загружает само", privStayL: ["Ваш план, сохранённые поездки, отметки и настройки.", "Даты паспорта не сохраняются совсем: закроете страницу — исчезнут.", "Имя, которое вы вписали в PDF, и ваше фото для сторис тоже никуда не отправляются."], privGoL: ["WhatsApp и Telegram: маршрут, даты, число людей, возраст детей и ссылка на план. Текст вы видите до отправки.", "Google Maps: названия мест, когда открываете карту.", "Звук в разговорнике: фраза уходит в Google Translate."], privAutoL: ["Сайт размещён на GitHub Pages, курс валют приходит с open.er-api.com, шрифты для сторис — с Google Fonts, иногда фото — с Wikimedia. Как любой сайт, они видят IP-адрес устройства.", "Внутри Telegram загружается собственный скрипт Telegram.", "Статистики и рекламы в приложении нет."], privDel: "Чтобы стереть всё, удалите данные этого сайта в настройках браузера. По вопросам напишите нам:", setTitle: "Настройки", prShow: "Показывать раздел «Намаз»", prShowText: "Время намаза в дни поездки, кибла и ближайшая мечеть. Ваш выбор хранится только на этом устройстве.", prHide: "Скрыть раздел", prOn: "Раздел «Намаз» добавлен в меню", prOff: "Раздел «Намаз» скрыт. Включить снова: {where}", sPace: "Темп поездки",
     paces: [["calm", "Спокойно", "2 места в день, без спешки"], ["walk", "Обычно", "3 места в день"], ["active", "Активно", "4 места в день, успеете больше"]],
     paceNote: "В день прилёта и после переезда дольше 3 часов — на одно место меньше", adultsLbl: "Взрослые", kidsLbl: "Дети", kidsSub: "0–17 лет", kidAge: "Возраст {n}-го ребёнка",
     agePick: "Выберите", ageUnder1: "до 1 года", ageWord: "", adultForms: ["взрослый", "взрослых", "взрослых"], kidForms: ["ребёнок", "ребёнка", "детей"], agesWord: "возраст",
@@ -6195,7 +6206,7 @@ const T = {
     // виза
     visaHeroTitle: "Шенгенская виза с Qazir Travel", visaHeroText: "Подскажем, в какое консульство подавать, проверим документы и поможем записаться на подачу. Всё через WhatsApp.",
     visaTripTitle: "Ваша поездка", visaNoPlan: "Выберите города во вкладке «План» — покажем, в какое консульство подавать.", visaToPlan: "Составить план", visaEditPlan: "Изменить план",
-    visaConsulate: "Подавать в консульство", visaWhyMost: "Здесь больше всего дней поездки.", visaWhyFirst: "Дней поровну: обычно подают в страну первого въезда. Уточним при заявке.",
+    visaConsulate: "Подавать в консульство", visaWhyMost: "Здесь больше всего дней поездки.",
     visaRule: "Визовый кодекс ЕС, статья 5", visaWhenTitle: "Когда подавать", visaWindow: "Срок подачи: {a} – {b}", visaNowOk: "Подавать можно уже сейчас.", visaTooEarly: "Подать можно будет с {a}.",
     visaLate: "До поездки меньше 15 дней. Обычно так поздно документы не принимают — напишите нам, подскажем, что можно сделать.",
     visaAdvice: "Лучше подавать за 1–2 месяца до поездки: свободных дат для записи бывает мало.", visaProcess: "Рассмотрение обычно до {a} дней, в отдельных случаях до {b}.",
@@ -6275,7 +6286,7 @@ const T = {
     tiers: [["Backpacker", "hostel, street food"], ["Budget", "cheap hotel"], ["Comfort", "3-star hotel"], ["Premium", "4 stars, restaurants"], ["Luxury", "5 stars"]],
     styles: [["classic", "Classic", "museums, palaces, churches"], ["modern", "Modern", "street art, new districts"], ["mix", "Mix", "a bit of everything"]], tVisa: "Visa",
     visaBanner: "Need a Schengen visa? We can help", visaBannerBtn: "Learn more", datesHint: "We take museum closing days and public holidays into account and move closed places to another day.",
-    tTrip: "On the trip", setTitle: "Settings", prShow: "Show the Prayer section", prShowText: "Prayer times for your trip days, the qibla and the nearest mosque. Your choice is stored on this device only.", prHide: "Hide this section", prOn: "The Prayer section is now in the menu", prOff: "The Prayer section is hidden. Turn it back on in: {where}", tPrayer: "Prayer", sPrefs: "Budget, style and pace", sPace: "Pace",
+    tTrip: "On the trip", visaOr: "or", visaEqual: "equal days", visaWhyTie: "Equal days: {list}. You can usually apply to any of these consulates — we confirm it with you.", dGone: "{from}: {why}. It is closed on your dates, so we left it out of the plan", visaPassBad3: "The issue date is in the future — please check it.", saveFail: "Not saved on this phone: storage is full or blocked. Send yourself the trip link instead.", tripPast: "This trip ended on {a}, so we set new dates: {b}. Please check them.", privTitle: "Privacy", privStay: "Stays on this device only", privGo: "Sent when you press a button", privAuto: "What the app loads by itself", privStayL: ["Your plan, saved trips, ticks and settings.", "Passport dates are never saved: close the page and they are gone.", "The name you type for the PDF and your own Story photo are not sent anywhere either."], privGoL: ["WhatsApp and Telegram: route, dates, number of people, children's ages and the plan link. You see the text before you send it.", "Google Maps: place names when you open a map.", "Phrasebook sound: the phrase goes to Google Translate."], privAutoL: ["The site is hosted on GitHub Pages, exchange rates come from open.er-api.com, Story fonts from Google Fonts and sometimes a photo from Wikimedia. Like any website, they see the device's IP address.", "Inside Telegram, Telegram's own script is loaded.", "The app has no analytics and no ads."], privDel: "To erase everything, delete this site's data in your browser settings. For questions, write to us:", setTitle: "Settings", prShow: "Show the Prayer section", prShowText: "Prayer times for your trip days, the qibla and the nearest mosque. Your choice is stored on this device only.", prHide: "Hide this section", prOn: "The Prayer section is now in the menu", prOff: "The Prayer section is hidden. Turn it back on in: {where}", tPrayer: "Prayer", sPrefs: "Budget, style and pace", sPace: "Pace",
     paces: [["calm", "Relaxed", "2 places a day, no rush"], ["walk", "Standard", "3 places a day"], ["active", "Active", "4 places a day, see more"]],
     paceNote: "On arrival day and after a transfer longer than 3 hours, one place fewer", adultsLbl: "Adults", kidsLbl: "Children", kidsSub: "ages 0–17", kidAge: "Child {n}: age", agePick: "Select",
     ageUnder1: "under 1", ageWord: "", adultForms: ["adult", "adults"], kidForms: ["child", "children"], agesWord: "ages", daysOpen: "Expand all days", daysClose: "Collapse all", more: "More",
@@ -6341,7 +6352,7 @@ const T = {
     // виза
     visaHeroTitle: "Schengen visa with Qazir Travel", visaHeroText: "We tell you which consulate to apply to, check your documents and help you book an appointment. All on WhatsApp.",
     visaTripTitle: "Your trip", visaNoPlan: "Pick cities on the Plan tab and we will show which consulate to apply to.", visaToPlan: "Make a plan", visaEditPlan: "Edit plan",
-    visaConsulate: "Apply to the consulate of", visaWhyMost: "Most days of the trip are here.", visaWhyFirst: "Equal days: you usually apply to the country of first entry. We confirm it with you.",
+    visaConsulate: "Apply to the consulate of", visaWhyMost: "Most days of the trip are here.",
     visaRule: "EU Visa Code, Article 5", visaWhenTitle: "When to apply", visaWindow: "Application window: {a} – {b}", visaNowOk: "You can apply now.", visaTooEarly: "You can apply from {a}.",
     visaLate: "Less than 15 days before the trip. Applications this late are usually not accepted — message us and we will see what can be done.",
     visaAdvice: "Apply 1–2 months before the trip: appointment slots can be scarce.", visaProcess: "A decision usually takes up to {a} days, in some cases up to {b}.", visaPassTitle: "Passport check",
@@ -6440,7 +6451,7 @@ const MAPQ = {
 /* ---------- Состояние ---------- */
 const store = {
   get(k, d) { try { const v = localStorage.getItem("qz_" + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem("qz_" + k, JSON.stringify(v)); } catch (e) {} }
+  set(k, v) { try { localStorage.setItem("qz_" + k, JSON.stringify(v)); return true; } catch (e) { return false; } } // false — память заполнена или закрыта
 };
 const tg = window.Telegram && window.Telegram.WebApp;
 const tgLang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
@@ -6565,6 +6576,7 @@ function toast(html) {
 }
 // курс: живой (open.er-api.com) или резервный из FX
 // курсы: сколько единиц валюты за 1 евро
+const RATE_CREDIT = () => extLink("https://www.exchangerate-api.com", "Rates By Exchange Rate API", "rate-src"); // условие бесплатного курса: указать источник
 const rate = () => S.rate || {KZT: FX.EUR_KZT, USD: FX.EUR_USD, CHF: 1 / FX.CHF_EUR, HUF: FX.EUR_HUF, CZK: FX.EUR_CZK, date: FX.date, fallback: true};
 const toEur = (v, cur) => (!cur || cur === "EUR" ? v : v / rate()[cur]);
 const CUR_SYM = {EUR: "€", CHF: "CHF", HUF: "Ft", CZK: "Kč"};
@@ -7092,7 +7104,7 @@ function totalHTML(route, per, tot) {
   const r = rate(), start = parseISO(S.start), sum = moneyCur(tot[0], tot[1], S.cur);
   return `<div class="tot-pics">${route.order.map((id, i) => `<figure style="--n:${cityName(id).length}">${imgTag(CITIES[id].photoKey, "", "m")}<figcaption><b>${esc(cityName(id))}</b><small>${daysText(per[i])}</small></figcaption></figure>`).join("")}</div>
     <div class="tot-in"><div class="tot-h"><h1>${tf("resTitle", {n: S.days, d: plural(S.days, t("dayForms"))})}</h1>
-      <ul class="tot-meta"><li>${icon("route")}<span>${routeLine(route.order)}</span></li><li>${icon("calendar")}<span>${fmtRange(start, tripEnd())}</span></li><li>${icon("users")}<span>${peopleShort()}</span></li></ul></div>
+      <ul class="tot-meta"><li>${icon("route")}<span>${routeLine(route.order)}</span></li><li>${icon("calendar")}<span>${fmtRange(start, tripEnd())}</span></li><li>${icon("users")}<span>${peopleShort()}</span></li></ul>${S.shift && S.shift.start === S.start ? msgHTML("warn", tf("tripPast", {a: fmtD(parseISO(S.shift.end)), b: fmtRange(start, tripEnd())})) : ""}</div>
     <div class="tot-price"><div class="tot-head"><div class="lbl">${t("totalLbl")}</div>
       <div class="cur-seg" role="group" aria-label="${esc(t("curLbl"))}">${CURS.map((c) => `<button type="button" data-cur="${c}" aria-pressed="${S.cur === c}" aria-label="${c}">${CUR_INFO[c][0]}</button>`).join("")}</div></div>
       <div class="big${sum.length > 18 ? " long" : ""}">${sum}</div>
@@ -7261,7 +7273,7 @@ function renderEat(id) {
 }
 function renderCredits() {
   const keys = [...usedPhotos].filter((k) => PHOTOS[k]);
-  $("#credits").innerHTML = `<details><summary>${icon("camera")}${t("photosCredits")} (${keys.length})${icon("down", "chev")}</summary><div class="lines">${keys.map((k) => `<div class="ln"><span class="small">${esc(photoTitle(k))}</span>${extLink(photoPage(k), `${esc(PHOTOS[k].author)}, ${esc(PHOTOS[k].license)}`, "small")}</div>`).join("")}</div><p class="src">${tf("photosNote", {src: photoSites(keys)})}</p></details>`;
+  $("#credits").innerHTML = `<details><summary>${icon("camera")}${t("photosCredits")} (${keys.length})${icon("down", "chev")}</summary><div class="lines">${keys.map((k) => `<div class="ln"><span class="small">${esc(photoTitle(k))}</span>${extLink(photoPage(k), `${esc(PHOTOS[k].author)}, ${esc(PHOTOS[k].license)}`, "small")}</div>`).join("")}</div><p class="src">${tf("photosNote", {src: photoSites(keys)})}</p></details><p class="src">${RATE_CREDIT()}</p>${privacyBtn()}`;
 }
 // подпись к фото в списке авторов: название места на языке интерфейса, а не ключ из данных
 function photoTitle(key) {
@@ -7854,8 +7866,17 @@ function planCity(cityId, nDays, firstDate, light) {
       }
     });
   });
+  // день прилёта/переезда полегче: лишнее место убираем (сначала закрытое, потом последнее по списку)
+  const shut = (k, i) => itemCost(k, dates[i]) >= 10, cap = Math.max(1, (S.pace || 3) - 1), moved = [];
+  if (light && days[0]) {
+    days[0].light = true; const sp = days[0].spots;
+    while (sp && sp.length > cap) { let k = sp.length - 1; for (let i = k; i >= 0; i--) if (shut(sp[i].w, 0)) { k = i; break; }
+      const [x] = sp.splice(k, 1);
+      if (dates.every((_, i) => shut(x.w, i))) moved.push({key: x.w, why: closureOn(x.w, dates[0]).text, from: dates[0], gone: true}); // закрыто на все дни в городе — скажем об этом
+    }
+  }
   // перенести некуда (например, в городе один день) — заменяем открытым местом из того же города, которого нет в плане
-  const moved = [], c = CITIES[cityId], used = new Set(days.flatMap(dayItems));
+  const c = CITIES[cityId], used = new Set(days.flatMap(dayItems));
   const pool = c.spots.filter((x) => (S.style === "classic" ? x.tag !== "m" : S.style === "modern" ? x.tag !== "c" : true));
   days.forEach((day, i) => {
     if (!day.spots) return;
@@ -7867,10 +7888,15 @@ function planCity(cityId, nDays, firstDate, light) {
       moved.push({key: s.w, why: cl.text, from: dates[i], to: alt.w});
     });
   });
-  // день прилёта/переезда полегче: лишнее место убираем (оно не закрыто — просто не успеть после дороги)
-  const cap = Math.max(1, (S.pace || 3) - 1);
-  if (light && days[0] && days[0].spots && days[0].spots.length > cap) { days[0].spots = days[0].spots.slice(0, cap); days[0].light = true; }
-  else if (light && days[0]) days[0].light = true;
+  // заменить нечем — закрытое место в план не ставим: ни на экран, ни в план для консульства. Пустой день — поездка за город или свободный
+  days.forEach((day, i) => {
+    dayItems(day).filter((k) => shut(k, i)).forEach((k) => moved.push({key: k, why: closureOn(k, dates[i]).text, from: dates[i], gone: true}));
+    if (day.spots) day.spots = day.spots.filter((x) => !shut(x.w, i));
+    if (day.trip && shut(day.trip.w, i)) delete day.trip;
+    if (day.trip || day.free || (day.spots && day.spots.length)) return;
+    delete day.spots; const trip = i || !light ? c.trips.find((x) => !used.has(x.w) && !itemCost(x.w, dates[i])) : null;
+    if (trip) { used.add(trip.w); day.trip = trip; } else day.free = true;
+  });
   // что перенесли: место было бы закрыто в исходный день, а теперь открыто
   base.forEach((day, i) => dayItems(day).forEach((k) => {
     const c = closureOn(k, dates[i]); if (!c || c.level === "partial") return;
@@ -7898,7 +7924,7 @@ const dayNotesHTML = (notes) => notes.map((n) => `<div class="day-flag ${n.kind}
 function datesCardHTML(plan) {
   const rows = [], groups = new Map();
   plan.moved.forEach((m) => rows.push({d: m.from, kind: "moved", icon: DL_ICON.moved, head: esc(itemName(m.cityId, m.key)),
-    text: m.to ? tf("dReplaced", {from: fmtDate(m.from), why: m.why, other: itemName(m.cityId, m.to)}) : tf("dMoved", {from: fmtDate(m.from), why: m.why, date: fmtDate(m.date)})}));
+    text: m.gone ? tf("dGone", {from: fmtDate(m.from), why: m.why}) : m.to ? tf("dReplaced", {from: fmtDate(m.from), why: m.why, other: itemName(m.cityId, m.to)}) : tf("dMoved", {from: fmtDate(m.from), why: m.why, date: fmtDate(m.date)})}));
   plan.days.forEach(({cityId, date, day}) => {
     dayItems(day).forEach((k) => { const c = closureOn(k, date); if (c) rows.push({d: date, kind: c.level, icon: DL_ICON[c.level], head: `${fmtDate(date)} · ${esc(itemName(cityId, k))}`, text: c.level === "closed" ? `${c.text}. ${t("dNoOther")}` : c.text}); });
     dayNotes(cityId, date).forEach((n) => {
@@ -8070,7 +8096,7 @@ function renderTrip() {
     <label class="field"><span>${t("cvAmount")}</span><input id="cvAmount" type="text" inputmode="decimal" autocomplete="off" value="${esc(S.cv.amount)}"></label>
     <div class="cv-out" id="cvOut" aria-live="polite">${cvOutHTML()}</div>
     <div class="chips cv-quick" data-n="${quick.length}" style="--n:${quick.length}">${quick.map((n) => `<button type="button" data-cv-n="${n}">${fmt(n)}</button>`).join("")}</div>
-    <p class="note">${t("cvHint")}. ${r.fallback ? tf("rateFallback", {d: fmtYM(r.date)}) : tf("rateNote", {d: r.date})}</p>`, "cv"), 0]);
+    <p class="note">${t("cvHint")}. ${r.fallback ? tf("rateFallback", {d: fmtYM(r.date)}) : tf("rateNote", {d: r.date})} ${RATE_CREDIT()}</p>`, "cv"), 0]);
   const embHTML = (e) => `<div class="emb">
       <div class="emb-h">${flag(e.cc)}<b>${esc(L(e.name))}</b>${onTrip.includes(e.country) ? tripTag() : ""}</div>
       <div class="small emb-c">${t("sosCovers")}: ${esc(L(e.covers))}</div>
@@ -8087,7 +8113,7 @@ function renderTrip() {
 
 /* ---------- Виза ----------
    Консульство: страна, где больше всего дней (Визовый кодекс ЕС, ст. 5). Если дней поровну —
-   страна первого въезда (первый город маршрута). Сроки и правила — в VISA (блок данных). */
+   подходят все страны с наибольшим числом дней, показываем их вместе; страна первого въезда, где дней меньше, не подходит. Сроки и правила — в VISA (блок данных). */
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
 const addMonths = (d, n) => { const x = new Date(d), day = x.getDate(); x.setDate(1); x.setMonth(x.getMonth() + n); x.setDate(Math.min(day, new Date(x.getFullYear(), x.getMonth() + 1, 0).getDate())); return x; };
 const dayStart = (d) => { const x = new Date(d); x.setHours(0, 0, 0, 0); return x; };
@@ -8109,19 +8135,23 @@ function visaTrip() {
   });
   const max = Math.max(...list.map((e) => e.days)), top = list.filter((e) => e.days === max), tie = top.length > 1;
   const start = parseISO(S.start), end = addDays(start, S.days - 1);
-  return {route, per, list: list.slice().sort((a, b) => b.days - a.days || a.first - b.first), main: tie ? list[0] : top[0], tie, start, end};
+  return {route, per, list: list.slice().sort((a, b) => b.days - a.days || a.first - b.first), main: top[0], top, tie, start, end};
 }
 function visaMessage() {
   const v = visaTrip(), out = [t("visaMsgHello")];
   if (v) out.push(`${t("visaMsgTrip")}: ${fmtD(v.start)} – ${fmtD(v.end)} (${S.days} ${t("days")})`, `${t("visaMsgRoute")}: ${v.route.order.map(cityName).join(" → ")}`,
-    `${t("visaMsgCons")}: ${L(v.main.country)}`, `${t("visaMsgPeople")}: ${peopleText()}`);
+    `${t("visaMsgCons")}: ${visaMainName(v)}${v.tie ? ` (${t("visaEqual")})` : ""}`, `${t("visaMsgPeople")}: ${peopleText()}`);
   else out.push(t("visaMsgNoPlan"));
   const link = shareUrl(); if (v && link) out.push(`${t("shareLinkLbl")}: ${link}`); // менеджер открывает тот же план одним нажатием
   out.push("", `— ${t("visaMsgFrom")}`);
   return out.join("\n");
 }
-const visaMainHTML = (v) => `<div class="v-main"><div class="k">${t("visaConsulate")}</div><div class="v">${flag(v.main.cc)}${esc(L(v.main.country))}</div>
-  <div class="small">${t(v.tie ? "visaWhyFirst" : "visaWhyMost")} ${extLink(VISA.law, t("visaRule"))}</div></div>`;
+/* Дней поровну в двух странах — основными считаются именно они, а не страна первого въезда, где дней меньше
+   (Руководство к Визовому кодексу, C(2024) 4319: 6 дней Бельгия, 6 дней Франция, въезд через Амстердам — подавать не в Нидерланды). */
+const visaCountries = (v, sep) => v.top.map((e) => L(e.country)).join(sep);
+const visaMainName = (v) => (v.tie ? visaCountries(v, ` ${t("visaOr")} `) : L(v.main.country));
+const visaMainHTML = (v) => `<div class="v-main"><div class="k">${t("visaConsulate")}</div><div class="v">${v.top.map((e, i) => `<span class="nw">${i ? `<small>${t("visaOr")}</small> ` : ""}${flag(e.cc)}${esc(L(e.country))}</span>`).join(" ")}</div>
+  <div class="small">${v.tie ? tf("visaWhyTie", {list: esc(visaCountries(v, ", "))}) : t("visaWhyMost")} ${extLink(VISA.law, t("visaRule"))}</div></div>`;
 const waBtn = (label) => extLink(waUrl(visaMessage()), icon("whatsapp") + label, "btn btn-wa");
 // строка-сообщение: ok — всё в порядке, warn — внимание, bad — не подходит, info — справка
 const MSG_ICON = {ok: "ok", warn: "warn", bad: "bad", info: "info"};
@@ -8130,7 +8160,8 @@ function passportResultHTML() {
   const out = [], today = dayStart(new Date()), need = addMonths(addDays(parseISO(S.start), S.days - 1), VISA.passportMonthsAfter);
   const ex = parseISO(S.passport.expires), is = parseISO(S.passport.issued);
   if (ex) out.push(ex >= need ? msgHTML("ok", tf("visaPassOk1", {d: fmtD(need)})) : msgHTML("bad", tf("visaPassBad1", {d: fmtD(need)})));
-  if (is) out.push(is >= addMonths(today, -12 * VISA.passportMaxYears) ? msgHTML("ok", t("visaPassOk2")) : msgHTML("bad", t("visaPassBad2")));
+  if (is && is > today) out.push(msgHTML("bad", t("visaPassBad3")));
+  else if (is) out.push(is >= addMonths(today, -12 * VISA.passportMaxYears) ? msgHTML("ok", t("visaPassOk2")) : msgHTML("bad", t("visaPassBad2")));
   if (out.length) out.push(`<p class="note">${t("visaPages")}</p>`);
   return out.join("");
 }
@@ -8220,6 +8251,11 @@ function parseTripCode(code) {
   out.pace = tp ? +tp[1] : 3;
   return out;
 }
+// закончившуюся поездку открываем с новыми датами — но говорим об этом: {from, to} для строки на экране плана
+function dateShift(code, p) {
+  const m = /-(\d{4})(\d{2})(\d{2})(?:-|$)/.exec(String(code)), iso = m && `${m[1]}-${m[2]}-${m[3]}`;
+  return iso && isISODate(iso) && iso !== p.start ? {end: isoPlus(iso, p.days - 1), start: p.start} : null;
+}
 function shareUrl() {
   const code = tripCode(); if (!code) return "";
   // с компьютера разработчика (file://, localhost) отдаём адрес сайта — иначе ссылка у получателя не откроется
@@ -8249,7 +8285,7 @@ function applyIncomingTrip() {
   } catch (e) {}
   const p = parseTripCode(inc.code); if (!p) return null;
   keepPrevTrip(inc.code); // чужая ссылка не должна стирать план, который клиент собирал сам
-  Object.assign(S, p); S.openDays = null; savePlan(); S.view = "result";
+  Object.assign(S, p); S.shift = dateShift(inc.code, p); S.openDays = null; savePlan(); S.view = "result";
   return inc;
 }
 // коротко о поездке: для сообщения в WhatsApp/Telegram и для меню «Поделиться»
@@ -8290,7 +8326,7 @@ function calEvents() {
   if (today <= w.late) add("visa-open", w.early > today ? w.early : addDays(today, 1), t("calVisaOpen"), tf("calVisaOpenD", {a: fmtD(w.early), b: fmtD(w.late), wa: "+" + CONTACT.whatsapp}), ["PT9H"]);
   add("visa-last", w.late, t("calVisaLast"), tf("calVisaLastD", {a: fmtD(v.start), b: fmtD(v.end)}), ["-P6DT15H", "PT9H"]);
   const plan = planTrip(v.route, v.per, v.start), lead = {};
-  plan.days.forEach(({cityId, date, day}) => dayItems(day).forEach((k) => { if (!BOOK_AHEAD[k]) return; const n = BOOK_AHEAD[k]; const s = CITIES[cityId].spots.find((x) => x.w === k); (lead[n] = lead[n] || []).push(`${fmtD(date)} · ${itemName(cityId, k)}${s && s.note ? ` (${L(s.note)})` : ""}`); }));
+  plan.days.forEach(({cityId, date, day}) => dayItems(day).forEach((k) => { if (!BOOK_AHEAD[k] || date <= today) return; const n = BOOK_AHEAD[k]; const s = CITIES[cityId].spots.find((x) => x.w === k); (lead[n] = lead[n] || []).push(`${fmtD(date)} · ${itemName(cityId, k)}${s && s.note ? ` (${L(s.note)})` : ""}`); }));
   Object.entries(lead).forEach(([n, rows]) => { const d = addDays(v.start, -n); add("book-" + n, d < today ? addDays(today, 1) : d, t("calBook"), [t("calBookD"), ...rows].join("\n"), ["PT9H"]); });
   add("trip", addDays(v.start, -1), tf("calTrip", {r: v.route.order.map(cityName).join(" → ")}), tf("calTripD", {u: url || CONTACT.site}), ["PT9H"]);
   return ev.sort((a, b) => a.date - b.date);
@@ -8340,7 +8376,7 @@ function itinerary() {
     ["Applicant", (S.vname || "").trim().toUpperCase() || "________________________"],
     ["Dates", `${enDate(v.start)} - ${enDate(v.end)} (${S.days} days)`],
     ["Travellers", S.kids.length ? `${adultsN()} adult${adultsN() > 1 ? "s" : ""} + ${S.kids.length} child${S.kids.length > 1 ? "ren" : ""} (age${S.kids.length > 1 ? "s" : ""} ${S.kids.map((x) => (x === null ? "?" : x)).join(", ")})` : String(S.people)],
-    ["Main destination", `${v.main.country.en} (${v.tie ? "country of first entry" : `${v.main.days} of ${S.days} days`})`],
+    ["Main destination", v.tie ? v.top.map((e) => e.country.en).join(" / ") + ` (equal stay: ${v.main.days} of ${S.days} days each)` : `${v.main.country.en} (${v.main.days} of ${S.days} days)`],
     ["Route", v.route.order.map((id) => `${CITIES[id].name.en} (${CITIES[id].country.en})`).join(" -> ")]
   ];
   return {head, rows};
@@ -8834,12 +8870,18 @@ function renderBnav() {
   $("#bnav").innerHTML = [["plan", "tPlan"], ["visa", "tVisa"], ["trip", "tTrip"]].map(([v, k]) => item(`data-view="${v}"`, cur === v, v, k)).join("") + item("data-more", inMore, "more", "more", true);
 }
 function openMore() {
-  openModal(modalHead(t("more")) + `<div class="modal-body more-list">${MORE_VIEWS.filter(([v]) => viewOn(v)).map(([v, k, ic]) => `<button type="button" class="more-item" data-view="${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(ic)}<span>${t(k)}</span>${icon("right")}</button>`).join("")}${prayerSwitch()}</div>`, "sheet-s");
+  openModal(modalHead(t("more")) + `<div class="modal-body more-list">${MORE_VIEWS.filter(([v]) => viewOn(v)).map(([v, k, ic]) => `<button type="button" class="more-item" data-view="${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(ic)}<span>${t(k)}</span>${icon("right")}</button>`).join("")}${prayerSwitch()}</div><div class="more-foot">${privacyBtn()}</div>`, "sheet-s");
 }
 /* Раздел «Намаз» — по желанию (решение владельца 2026-12-23): скрыт, пока клиент сам его не включит.
    Переключатель: на телефоне — в «Ещё», на широком экране — в настройках (кнопка в шапке). */
 const prayerSwitch = () => `<button type="button" class="more-item more-set" role="switch" aria-checked="${S.prayer}" data-prayer-toggle>${icon("mosque")}<span>${t("prShow")}<small>${t("prShowText")}</small></span><span class="tog" aria-hidden="true"><i></i></span></button>`;
-function openSettings() { openModal(modalHead(t("setTitle")) + `<div class="modal-body more-list">${prayerSwitch()}</div>`, "sheet-s"); }
+function openSettings() { openModal(modalHead(t("setTitle")) + `<div class="modal-body more-list">${prayerSwitch()}</div><div class="more-foot">${privacyBtn()}</div>`, "sheet-s"); }
+/* Что остаётся в телефоне и что уходит — простыми словами. Поменялось поведение приложения — поправить и здесь (tests/release_test.mjs сверяет адреса). */
+const privacyBtn = () => `<button type="button" class="link-btn priv-btn" data-privacy>${icon("shield")}${t("privTitle")}</button>`;
+function openPrivacy() {
+  const block = (k) => `<h3>${t(k)}</h3><ul>${t(k + "L").map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  openModal(modalHead(t("privTitle")) + `<div class="modal-body priv">${block("privStay")}${block("privGo")}${block("privAuto")}<p>${t("privDel")} ${extLink(`https://wa.me/${CONTACT.whatsapp}`, "WhatsApp")}</p></div>`);
+}
 const settingsPlace = () => t(window.matchMedia("(min-width:960px)").matches ? "setTitle" : "more");
 function togglePrayer() {
   S.prayer = !S.prayer; store.set("prayer", S.prayer); haptic();
@@ -8892,10 +8934,15 @@ function tgBack() {
   try { if (modalOpen() || S.view !== "plan") b.show(); else b.hide(); } catch (e) {}
 }
 /* ---------- «Мои поездки»: код плана в памяти телефона ---------- */
+// приложение может быть открыто в двух вкладках: перед записью берём свежий список, чтобы не стереть поездку, сохранённую в другой
+function syncTrips() { const v = store.get("trips", null); if (Array.isArray(v)) S.trips = cleanTrips(v); }
+window.addEventListener("storage", (e) => { if (e.key === "qz_trips") { syncTrips(); if (!modalOpen()) render(); } });
 function saveTrip() {
   const code = tripCode(); if (!code) return;
+  syncTrips();
   if (S.trips.some((x) => x.code === code)) { toast(t("tripSavedAlready")); return; }
-  S.trips = [{code, at: Date.now()}, ...S.trips].slice(0, MAX_TRIPS); store.set("trips", S.trips);
+  S.trips = [{code, at: Date.now()}, ...S.trips].slice(0, MAX_TRIPS);
+  if (!store.set("trips", S.trips)) { S.trips = S.trips.slice(1); toast(t("saveFail")); return; } // не пишем «сохранено», если не сохранилось
   toast(t("tripSaved")); renderShareCard();
 }
 /* Открыли чужую ссылку, а в телефоне уже собран свой план: кладём его в «Мои поездки» с пометкой «сохранено автоматически».
@@ -8971,6 +9018,7 @@ const ACTIONS = {
   view: (v) => go(v),
   more: () => openMore(),
   settings: () => openSettings(),
+  privacy: () => openPrivacy(),
   prayerToggle: () => togglePrayer(),
   openPlace: (v) => openPlaceModal(v),
   openStory: (v) => openStoryStudio({type: "place", id: v}),
@@ -8983,9 +9031,9 @@ const ACTIONS = {
   bookPdf: (_, b) => { b.classList.remove("pulse"); bookPdf(b); },
   calIcs: (_, b) => { b.classList.remove("pulse"); calIcs(); },
   saveTrip: () => saveTrip(),
-  tripOpen: (i) => { const p = parseTripCode((S.trips[+i] || {}).code); if (!p) return; Object.assign(S, p); S.openDays = null; savePlan(); go("result"); },
-  tripDel: (i) => { S.tripGone = {i: +i, x: S.trips[+i]}; S.trips = S.trips.filter((_, n) => n !== +i); store.set("trips", S.trips); render(); toast(`${t("tripDeleted")} <button type="button" data-trip-undo>${t("undo")}</button>`); },
-  tripUndo: () => { const g = S.tripGone; if (!g || !g.x) return; S.tripGone = null; S.trips = [...S.trips.slice(0, g.i), g.x, ...S.trips.slice(g.i)]; store.set("trips", S.trips); $("#toast").classList.add("hidden"); render(); },
+  tripOpen: (i) => { const code = (S.trips[+i] || {}).code, p = parseTripCode(code); if (!p) return; Object.assign(S, p); S.shift = dateShift(code, p); S.openDays = null; savePlan(); go("result"); },
+  tripDel: (i) => { const x = S.trips[+i]; if (!x) return; syncTrips(); S.tripGone = {i: +i, x}; S.trips = S.trips.filter((y) => y.code !== x.code); store.set("trips", S.trips); render(); toast(`${t("tripDeleted")} <button type="button" data-trip-undo>${t("undo")}</button>`); },
+  tripUndo: () => { const g = S.tripGone; if (!g || !g.x) return; S.tripGone = null; syncTrips(); S.trips = [...S.trips.slice(0, g.i), g.x, ...S.trips.slice(g.i)]; store.set("trips", S.trips); $("#toast").classList.add("hidden"); render(); },
   cur: (v) => { S.cur = v; store.set("cur", v); keepFocus(renderMoney); watchPhotos(); },
   daysAll: (v) => document.querySelectorAll("#plan details.day").forEach((d) => { d.open = v === "1"; }),
   visit: (k) => { if (S.visited[k]) delete S.visited[k]; else S.visited[k] = true; store.set("visited", S.visited); redrawDays(); },
