@@ -27,7 +27,7 @@ const tests = [
     await p.click("#go"); await p.waitForSelector("#plan .card");
     check("прошедшие дни свёрнуты под кнопку, сегодняшний виден", (await p.locator("[data-past-toggle]").count()) === 1 && (await p.locator("#plan details.day").count()) === 5, String(await p.locator("#plan details.day").count()));
     const last = await phone(plan({start: iso(-6)})), over = await phone(plan({start: iso(-7)}));
-    check("последний день — ещё та же поездка, на следующий — новая дата через 30 дней", (await last.evaluate(() => QZ.S.start)) === iso(-6) && (await over.evaluate(() => QZ.S.start)) === iso(30));
+    check("последний день — ещё та же поездка, на следующий — новая дата через 60 дней", (await last.evaluate(() => QZ.S.start)) === iso(-6) && (await over.evaluate(() => QZ.S.start)) === iso(60));
   },
   async () => { // ссылка на идущую поездку
     const p = await phone(), code = `2x-vibu-d7-p2-${iso(-1).replace(/-/g, "")}`;

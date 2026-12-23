@@ -63,7 +63,7 @@ const plan = {qz_plan: JSON.stringify({tier: 2, style: "mix", cities: ["vienna",
 }
 { // ссылки, пересылка, PDF
   const {p} = await open(LAUNCH, plan); await p.click("#go"); const url = p.url();
-  await p.click("#barWa"); const wa = await p.evaluate(() => __tg.last("openLink"));
+  await p.click("#barWa"); check("план по ссылке: сначала окно проверки дат, WhatsApp ещё не открыт", (await p.locator("[data-ask-go]").count()) === 1 && !(await p.evaluate(() => __tg.last("openLink")))); await p.click('[data-ask-d="1"]'); await p.click("[data-ask-go]"); await p.waitForTimeout(150); const wa = await p.evaluate(() => __tg.last("openLink"));
   check("WhatsApp открывается через Telegram, с текстом заявки", /^https:\/\/wa\.me\/77719895607\?text=.+trip/.test(wa || ""), wa);
   await p.evaluate(() => document.querySelector("#plan details.day .route-open, #plan a[href*='google.com/maps']").click());
   check("карта открывается через Telegram", /google\.[a-z]+\/maps/.test((await p.evaluate(() => __tg.last("openLink"))) || ""));
