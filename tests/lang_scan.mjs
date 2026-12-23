@@ -13,7 +13,12 @@ page.on("pageerror", (e) => errors.push("PAGEERROR " + e.message));
 async function goView(v) {
   const b = page.locator(`#bnav [data-view="${v}"]`);
   if (await b.count()) await b.click();
-  else { await page.click("#bnav [data-more]"); await page.click(`.more-list [data-view="${v}"]`); }
+  else {
+    await page.click("#bnav [data-more]");
+    // «Намаз» по умолчанию скрыт (решение владельца 2026-12-23): включаем его переключателем, как клиент
+    if (v === "prayer" && !(await page.locator('.more-list [data-view="prayer"]').count())) await page.click(".more-list [data-prayer-toggle]");
+    await page.click(`.more-list [data-view="${v}"]`);
+  }
 }
 
 const visibleText = (sel) => page.evaluate((sel) => {

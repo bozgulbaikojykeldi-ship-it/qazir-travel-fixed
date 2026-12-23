@@ -213,6 +213,7 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left}
 .langs button[aria-pressed="true"]{color:var(--ink)}
 .langs button[aria-pressed="true"]::after{content:"";position:absolute;left:9px;right:9px;bottom:7px;height:2px;border-radius:2px;background:var(--accent)}
 .theme-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:var(--r);color:var(--ink);margin-right:-10px}
+.set-btn{display:none}
 .theme-btn .i-sun{display:none}
 [data-theme="dark"] .theme-btn .i-sun{display:block}
 [data-theme="dark"] .theme-btn .i-moon{display:none}
@@ -691,6 +692,15 @@ details[open]>summary>.chev{transform:rotate(180deg)}
 .more-item>.ic:first-child{width:24px;height:24px;color:var(--accent)}
 .more-item>.ic:last-child{margin-left:auto;color:var(--muted)}
 .more-item[aria-current="page"]{color:var(--accent)}
+/* переключатель раздела «Намаз»: строка меню, справа — тумблер */
+.pr-hide{margin-top:18px;text-align:center}
+.more-set{align-items:center;padding:12px 2px;text-align:left}
+.more-set>span{flex:1;min-width:0;line-height:1.3}
+.more-set small{display:block;margin-top:3px;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--muted)}
+.more-set .tog{flex:none;width:52px;height:32px;padding:3px;border-radius:20px;background:var(--line-2);transition:background-color .15s}
+.more-set .tog i{display:block;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.more-set[aria-checked="true"] .tog{background:var(--accent)}
+.more-set[aria-checked="true"] .tog i{transform:translateX(20px)}
 
 /* Размер превью задан числом: --st-h — высота, ширина = 9/16 от неё, холст лежит поверх (absolute).
    Если отдать ширину браузеру, Safari берёт её из самого холста (1080 px), и окно разваливается. */
@@ -818,6 +828,7 @@ textarea.st-input{resize:vertical;min-height:120px}
   .bnav,.bar{display:none}
   .top>.wrap{gap:14px}
   .tabs{display:flex;margin:0 auto 0 0}
+  .set-btn{display:inline-flex;margin-right:-8px}
   .tabs button{position:relative;min-height:44px;padding:0 8px;font-size:14px;font-weight:500;color:var(--muted);white-space:nowrap;border-radius:var(--r-s);transition:color .15s}
   .tabs button:hover{color:var(--ink)}
   .tabs button[aria-current="page"]{color:var(--ink);font-weight:600}
@@ -887,12 +898,15 @@ textarea.st-input{resize:vertical;min-height:120px}
   .check-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;align-items:start}
 }
 @media (min-width:960px) and (max-width:1023px){.logo .word{display:none}}
+/* седьмая вкладка («Намаз» включён): чуть плотнее, чтобы казахские названия поместились */
+@media (min-width:960px) and (max-width:1179px){.has-pr .tabs button{padding:0 6px}.has-pr .tabs button[aria-current="page"]::after{left:6px;right:6px}.has-pr .langs button{min-width:35px;padding:0 4px}}
 @media (min-width:1180px){
   .top>.wrap{gap:24px}
   .logo .word{width:128px}
   .tabs{--tp:clamp(10px,.95vw,14px);gap:6px;margin-left:8px}
   .tabs button{font-size:15px;padding:0 var(--tp)}
   .tabs button[aria-current="page"]::after{left:var(--tp);right:var(--tp)}
+  .has-pr .tabs{--tp:clamp(7px,.72vw,14px);gap:clamp(2px,.3vw,6px)}
   .story-list{grid-template-columns:repeat(4,minmax(0,1fr))}
   .plan-grid{grid-template-columns:minmax(0,1fr) 392px;gap:44px}
   .cities{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:150px}
@@ -1005,6 +1019,7 @@ textarea.st-input{resize:vertical;min-height:120px}
 <symbol id="i-sandwich" viewBox="0 0 24 24"><path d="M2.37 11.223l8.372-6.777a2 2 0 0 1 2.516 0l8.371 6.777M21 15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-5.25M3 15a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1h9M6.67 15l6.13 4.6a2 2 0 0 0 2.8-.4l3.15-4.2M3 11h18a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-18a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z"/></symbol>
 <symbol id="i-saved" viewBox="0 0 24 24"><path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2zM9 10l2 2 4-4"/></symbol>
 <symbol id="i-search" viewBox="0 0 24 24"><path d="M21 21l-4.34-4.34M3 11a8 8 0 1 0 16 0a8 8 0 1 0 -16 0"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 6h9M16 6h5M3 12h3M10 12h11M3 18h11M18 18h3M14 4a2 2 0 1 0 0 4a2 2 0 0 0 0 -4M8 10a2 2 0 1 0 0 4a2 2 0 0 0 0 -4M16 16a2 2 0 1 0 0 4a2 2 0 0 0 0 -4"/></symbol>
 <symbol id="i-share" viewBox="0 0 24 24"><path d="M15 5a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M3 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M15 19a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M8.59 13.51L15.42 17.49M15.41 6.51L8.59 10.49"/></symbol>
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1zM9 12l2 2 4-4"/></symbol>
 <symbol id="i-ship" viewBox="0 0 24 24"><path d="M12 2v2M12 9.189V13M19 12V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v6M19.38 19A11.6 11.6 0 0 0 21 13l-8.188-3.639a2 2 0 0 0-1.624 0L3 13.001a11.6 11.6 0 0 0 2.81 7.76M2 20c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1s1.2 1 2.5 1c2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
@@ -1066,6 +1081,7 @@ textarea.st-input{resize:vertical;min-height:120px}
       <div class="langs" role="group" id="langs">
         <button type="button" data-lang="kk" lang="kk">Қаз</button><button type="button" data-lang="ru" lang="ru">Рус</button><button type="button" data-lang="en" lang="en">Eng</button>
       </div>
+      <button class="theme-btn set-btn" id="setBtn" data-settings type="button"><svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg></button>
       <button class="theme-btn" id="themeBtn" data-theme-toggle type="button"><svg class="ic i-moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="ic i-sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
     </div>
   </div>
@@ -5957,7 +5973,7 @@ const T = {
     tiers: [["Бэкпекер", "хостел, көше тағамы"], ["Үнемді", "арзан қонақүй"], ["Жайлы", "3 жұлдызды қонақүй"], ["Премиум", "4 жұлдыз, мейрамханалар"], ["Люкс", "5 жұлдыз"]],
     styles: [["classic", "Классика", "мұражай, сарай, собор"], ["modern", "Заманауи", "стрит-арт, жаңа аудандар"], ["mix", "Микс", "бәрінен аздап"]], tVisa: "Виза",
     visaBanner: "Шенген визасы керек пе? Рәсімдеуге көмектесеміз", visaBannerBtn: "Толығырақ",
-    datesHint: "Мұражайлардың демалыс күндері мен мерекелерді ескереміз: жабық орындарды басқа күнге қоямыз.", tTrip: "Сапарда", tPrayer: "Намаз", sPrefs: "Бюджет, стиль және қарқын",
+    datesHint: "Мұражайлардың демалыс күндері мен мерекелерді ескереміз: жабық орындарды басқа күнге қоямыз.", tTrip: "Сапарда", setTitle: "Баптаулар", prShow: "«Намаз» бөлімін көрсету", prShowText: "Сапар күндеріне намаз уақыты, құбыла және жақын мешіт. Таңдауыңыз тек осы құрылғыда сақталады.", prHide: "Бөлімді жасыру", prOn: "«Намаз» бөлімі мәзірге қосылды", prOff: "«Намаз» бөлімі жасырылды. Қайта қосу: {where}", tPrayer: "Намаз", sPrefs: "Бюджет, стиль және қарқын",
     sPace: "Сапар қарқыны", paces: [["calm", "Баяу", "Күніне 2 орын, асықпай"], ["walk", "Орташа", "Күніне 3 орын"], ["active", "Белсенді", "Күніне 4 орын, көбірек көресіз"]],
     paceNote: "Келген күні және 3 сағаттан ұзақ жолдан кейін — бір орын кем", adultsLbl: "Ересектер", kidsLbl: "Балалар", kidsSub: "0–17 жас", kidAge: "{n}-баланың жасы", agePick: "Таңдаңыз",
     ageUnder1: "1 жасқа дейін", ageWord: "жас", adultForms: ["ересек", "ересек", "ересек"], kidForms: ["бала", "бала", "бала"], agesWord: "жасы", daysOpen: "Барлық күнді ашу",
@@ -6111,7 +6127,7 @@ const T = {
     tiers: [["Бэкпекер", "хостел, уличная еда"], ["Эконом", "недорогой отель"], ["Комфорт", "отель 3 звезды"], ["Премиум", "4 звезды, рестораны"], ["Люкс", "5 звёзд"]],
     styles: [["classic", "Классика", "музеи, дворцы, соборы"], ["modern", "Современное", "стрит-арт, новые районы"], ["mix", "Микс", "всего понемногу"]], tVisa: "Виза",
     visaBanner: "Нужна шенгенская виза? Поможем оформить", visaBannerBtn: "Подробнее", datesHint: "Учтём выходные дни музеев и праздники: закрытые места поставим на другой день.", tTrip: "В поездке",
-    tPrayer: "Намаз", sPrefs: "Бюджет, стиль и темп", sPace: "Темп поездки",
+    tPrayer: "Намаз", sPrefs: "Бюджет, стиль и темп", setTitle: "Настройки", prShow: "Показывать раздел «Намаз»", prShowText: "Время намаза в дни поездки, кибла и ближайшая мечеть. Ваш выбор хранится только на этом устройстве.", prHide: "Скрыть раздел", prOn: "Раздел «Намаз» добавлен в меню", prOff: "Раздел «Намаз» скрыт. Включить снова: {where}", sPace: "Темп поездки",
     paces: [["calm", "Спокойно", "2 места в день, без спешки"], ["walk", "Обычно", "3 места в день"], ["active", "Активно", "4 места в день, успеете больше"]],
     paceNote: "В день прилёта и после переезда дольше 3 часов — на одно место меньше", adultsLbl: "Взрослые", kidsLbl: "Дети", kidsSub: "0–17 лет", kidAge: "Возраст {n}-го ребёнка",
     agePick: "Выберите", ageUnder1: "до 1 года", ageWord: "", adultForms: ["взрослый", "взрослых", "взрослых"], kidForms: ["ребёнок", "ребёнка", "детей"], agesWord: "возраст",
@@ -6259,7 +6275,7 @@ const T = {
     tiers: [["Backpacker", "hostel, street food"], ["Budget", "cheap hotel"], ["Comfort", "3-star hotel"], ["Premium", "4 stars, restaurants"], ["Luxury", "5 stars"]],
     styles: [["classic", "Classic", "museums, palaces, churches"], ["modern", "Modern", "street art, new districts"], ["mix", "Mix", "a bit of everything"]], tVisa: "Visa",
     visaBanner: "Need a Schengen visa? We can help", visaBannerBtn: "Learn more", datesHint: "We take museum closing days and public holidays into account and move closed places to another day.",
-    tTrip: "On the trip", tPrayer: "Prayer", sPrefs: "Budget, style and pace", sPace: "Pace",
+    tTrip: "On the trip", setTitle: "Settings", prShow: "Show the Prayer section", prShowText: "Prayer times for your trip days, the qibla and the nearest mosque. Your choice is stored on this device only.", prHide: "Hide this section", prOn: "The Prayer section is now in the menu", prOff: "The Prayer section is hidden. Turn it back on in: {where}", tPrayer: "Prayer", sPrefs: "Budget, style and pace", sPace: "Pace",
     paces: [["calm", "Relaxed", "2 places a day, no rush"], ["walk", "Standard", "3 places a day"], ["active", "Active", "4 places a day, see more"]],
     paceNote: "On arrival day and after a transfer longer than 3 hours, one place fewer", adultsLbl: "Adults", kidsLbl: "Children", kidsSub: "ages 0–17", kidAge: "Child {n}: age", agePick: "Select",
     ageUnder1: "under 1", ageWord: "", adultForms: ["adult", "adults"], kidForms: ["child", "children"], agesWord: "ages", daysOpen: "Expand all days", daysClose: "Collapse all", more: "More",
@@ -6472,6 +6488,7 @@ const S = {
   manual: saved.manual === true,                                   // true = города в порядке, который выбрал человек (стрелки)
   visited: asFlags(store.get("visited", {})),                      // «уже были»: ключ "город|место" → true
   showPast: false, showVisited: false,                             // прошедшие дни и посещённые места скрыты, пока не открыть
+  prayer: store.get("prayer", false) === true,                     // раздел «Намаз»: по умолчанию скрыт, включает сам клиент
   phLang: "de", eatTab: {}, checks: asFlags(store.get("checks", {})),
   rate: null, route: null, guideCity: "all", guideQuery: "",
   st: null, // открытый редактор сторис
@@ -6854,7 +6871,9 @@ function renderThemeBtn() {
   const b = $("#themeBtn"); if (!b) return;
   const label = t(curTheme() === "dark" ? "themeToLight" : "themeToDark");
   b.setAttribute("aria-label", label); b.title = label;
+  const g = $("#setBtn"); g.setAttribute("aria-label", t("setTitle")); g.title = t("setTitle");
 }
+const viewOn = (v) => v !== "prayer" || S.prayer; // скрытый раздел не показываем в меню
 const TABS = [["plan", "tPlan"], ["visa", "tVisa"], ["trip", "tTrip"], ["guide", "tGuide"], ["phrases", "tPhrases"], ["check", "tCheck"], ["prayer", "tPrayer"]];
 function renderTexts() {
   document.documentElement.lang = S.lang;
@@ -6866,8 +6885,9 @@ function renderTexts() {
   renderThemeBtn();
 }
 function renderTabs() {
+  document.body.classList.toggle("has-pr", S.prayer);
   $("#tabs").setAttribute("aria-label", t("menuLbl"));
-  $("#tabs").innerHTML = TABS.map(([v, k]) => `<button type="button" aria-current="${S.view === v || (v === "plan" && S.view === "result") ? "page" : "false"}" data-view="${v}">${t(k)}</button>`).join("");
+  $("#tabs").innerHTML = TABS.filter(([v]) => viewOn(v)).map(([v, k]) => `<button type="button" aria-current="${S.view === v || (v === "plan" && S.view === "result") ? "page" : "false"}" data-view="${v}">${t(k)}</button>`).join("");
 }
 const optBtn = (on, attr, ic, label, off) => `<button type="button" aria-pressed="${on}" ${attr}${off ? " disabled" : ""}>${ic ? icon(ic) : ""}${label}</button>`;
 /* Плитки городов строим один раз на язык, дальше меняем только отметки: фото не мигают, фокус остаётся на месте.
@@ -8022,7 +8042,7 @@ function renderPrayer() {
   cells.push([cardHTML("luggage", t("prTravelTitle"), `${tipsHTML(t("prTravel"))}<p class="note">${extLink("https://www.muftyat.kz/kk/qa/namaz/2022-08-01/40134-zholaushy-adam-namazdy-kalai-okidy/", t("prTravelSrc"))}</p>`), 1]);
   cells.push([cardHTML("water", t("prWuduTitle"), `${tipsHTML(t("prWudu"))}<p class="note">${t("prWuduPlaces")}</p>`), 1]);
   cells.push([prayerCard(), 1]);
-  $("#view-prayer").innerHTML = pageHead(t("tPrayer"), t("prHeroText")) + cols2(cells);
+  $("#view-prayer").innerHTML = pageHead(t("tPrayer"), t("prHeroText")) + cols2(cells) + (S.prayer ? `<p class="pr-hide"><button type="button" class="link-btn" data-prayer-toggle>${icon("x")}${t("prHide")}</button></p>` : "");
 }
 // список стран или городов: сначала те, что в маршруте, остальные — под раскрывашкой (без маршрута — все сразу)
 const groupHTML = (near, far, html, moreKey) => near.map((x) => html(x)).join("") + (near.length && far.length
@@ -8814,7 +8834,20 @@ function renderBnav() {
   $("#bnav").innerHTML = [["plan", "tPlan"], ["visa", "tVisa"], ["trip", "tTrip"]].map(([v, k]) => item(`data-view="${v}"`, cur === v, v, k)).join("") + item("data-more", inMore, "more", "more", true);
 }
 function openMore() {
-  openModal(modalHead(t("more")) + `<div class="modal-body more-list">${MORE_VIEWS.map(([v, k, ic]) => `<button type="button" class="more-item" data-view="${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(ic)}<span>${t(k)}</span>${icon("right")}</button>`).join("")}</div>`, "sheet-s");
+  openModal(modalHead(t("more")) + `<div class="modal-body more-list">${MORE_VIEWS.filter(([v]) => viewOn(v)).map(([v, k, ic]) => `<button type="button" class="more-item" data-view="${v}" aria-current="${S.view === v ? "page" : "false"}">${icon(ic)}<span>${t(k)}</span>${icon("right")}</button>`).join("")}${prayerSwitch()}</div>`, "sheet-s");
+}
+/* Раздел «Намаз» — по желанию (решение владельца 2026-12-23): скрыт, пока клиент сам его не включит.
+   Переключатель: на телефоне — в «Ещё», на широком экране — в настройках (кнопка в шапке). */
+const prayerSwitch = () => `<button type="button" class="more-item more-set" role="switch" aria-checked="${S.prayer}" data-prayer-toggle>${icon("mosque")}<span>${t("prShow")}<small>${t("prShowText")}</small></span><span class="tog" aria-hidden="true"><i></i></span></button>`;
+function openSettings() { openModal(modalHead(t("setTitle")) + `<div class="modal-body more-list">${prayerSwitch()}</div>`, "sheet-s"); }
+const settingsPlace = () => t(window.matchMedia("(min-width:960px)").matches ? "setTitle" : "more");
+function togglePrayer() {
+  S.prayer = !S.prayer; store.set("prayer", S.prayer); haptic();
+  if (!S.prayer && S.view === "prayer") go("plan"); // раздел закрыли, стоя на нём
+  else { render(); if (modalOpen()) keepFocus(document.querySelector("#modalSheet [data-view]") ? openMore : openSettings); }
+  // в «Ещё» на телефоне новая строка видна сразу — сообщение только закрыло бы её
+  const inMenu = modalOpen() && document.querySelector("#modalSheet [data-view]");
+  if (!inMenu) toast(S.prayer ? t("prOn") : tf("prOff", {where: settingsPlace()}));
 }
 /* ---------- История переходов ----------
    «Назад» (кнопка или жест телефона, браузер, Telegram) сначала закрывает открытое окно, затем возвращает на прошлый экран
@@ -8850,7 +8883,7 @@ window.addEventListener("popstate", (e) => {
   const st = e.state; if (!st || !st.qz) return; // переход по якорю, не наш
   const wasOpen = modalOpen(); closeModal(true);
   nav.modal = false; nav.depth = st.depth;
-  if (!wasOpen || st.view !== S.view) { S.view = VIEWS[st.view] ? st.view : "plan"; render(); window.scrollTo(0, st.y || 0); focusView(); }
+  if (!wasOpen || st.view !== S.view) { S.view = VIEWS[st.view] && viewOn(st.view) ? st.view : "plan"; render(); window.scrollTo(0, st.y || 0); focusView(); }
   tgBack();
 });
 // Telegram: кнопка «Назад» в шапке мини-приложения (на Android — и системная) работает так же, как в браузере
@@ -8937,6 +8970,8 @@ const ACTIONS = {
   lang: (v) => { S.lang = v; store.set("lang", v); render(); },
   view: (v) => go(v),
   more: () => openMore(),
+  settings: () => openSettings(),
+  prayerToggle: () => togglePrayer(),
   openPlace: (v) => openPlaceModal(v),
   openStory: (v) => openStoryStudio({type: "place", id: v}),
   openCityStory: (v) => openStoryStudio({type: "city", id: v}),
@@ -9064,7 +9099,8 @@ try { history.scrollRestoration = "manual"; } catch (e) {}
 const incoming = applyIncomingTrip();
 // обновили страницу — остаёмся на том же экране
 const kept = !incoming && history.state && history.state.qz && VIEWS[history.state.view] ? history.state : null;
-if (kept) { S.view = kept.view; nav.depth = Math.max(0, kept.depth - (kept.modal ? 1 : 0)) || 0; }
+if (kept && kept.view === "prayer" && store.get("prayer", null) === null) { S.prayer = true; store.set("prayer", true); }
+if (kept) { S.view = viewOn(kept.view) ? kept.view : "plan"; nav.depth = Math.max(0, kept.depth - (kept.modal ? 1 : 0)) || 0; }
 render(); navWrite("replaceState", navState(false)); tgBack();
 if (incoming) greetIncoming(incoming);
 // ссылку открыли, когда приложение уже запущено в этой же вкладке: страница не перезагружается, меняется только адрес
