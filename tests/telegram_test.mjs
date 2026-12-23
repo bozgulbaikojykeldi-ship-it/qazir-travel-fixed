@@ -71,6 +71,8 @@ const plan = {qz_plan: JSON.stringify({tier: 2, style: "mix", cities: ["vienna",
   const q = new URL(sh || "https://x/"); check("«Поделиться» открывает окно пересылки Telegram со ссылкой на маршрут", q.href.startsWith("https://t.me/share/url?") && /#trip=2x-/.test(q.searchParams.get("url") || "") && (q.searchParams.get("text") || "").length > 40, sh);
   await p.evaluate(() => document.querySelector("[data-book-pdf]").click()); await p.waitForTimeout(100); const bk = await p.evaluate(() => __tg.last("openLink"));
   check("книжка PDF: где Telegram не умеет сохранять файлы, тот же план открывается в браузере", /#trip=2x-.+&book=1$/.test(bk || ""), bk);
+  await p.evaluate(() => document.querySelector("#shareCard [data-cal-ics]").click()); await p.waitForTimeout(100); const ic = await p.evaluate(() => __tg.last("openLink"));
+  check("напоминания в календарь: из Telegram тот же план открывается в браузере", /#trip=2x-.+&ics=1$/.test(ic || ""), ic);
   await p.evaluate(() => { document.querySelector('#bnav [data-view="visa"]').click(); }); await p.evaluate(() => { navigator.clipboard && (navigator.clipboard.writeText = async (s) => { window.__copied = s; }); document.querySelector("[data-visa-tg]").click(); }); await p.waitForTimeout(150);
   check("чат с менеджером открывается в самом Telegram", (await p.evaluate(() => __tg.last("openTelegramLink"))) === "https://t.me/Kazhykeldi", await p.evaluate(() => __tg.last("openTelegramLink")));
   await p.evaluate(() => { document.querySelector('#bnav [data-view="trip"]').click(); });

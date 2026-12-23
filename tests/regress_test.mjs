@@ -166,6 +166,17 @@ const tests = [
       await p.context().close();
     }
     check("сторис: окно целое на всех ширинах и языках, даже если браузер берёт размер из холста (Safari)", !out.length, out.slice(0, 4).join("; "));
+  },
+  async () => { // напоминания в календарь (.ics): правильный файл, свои даты, без прошедших; кнопка в карточке «Поделиться» и во вкладке «Виза»
+    const p = await phone(plan({cities: ["milan", "rome"], start: iso(120), days: 7}));
+    const r = await p.evaluate((today) => { const ics = QZ.icsText(), ev = QZ.calEvents(), lines = ics.split("\r\n"), un = ics.replace(/\r\n /g, "");
+      return {crlf: !/[^\r]\n/.test(ics), long: Math.max(...lines.map((l) => new TextEncoder().encode(l).length)), n: (ics.match(/BEGIN:VEVENT/g) || []).length, ev: ev.length, past: ev.filter((e) => e.date < new Date(today + "T00:00:00")).length,
+        sums: ev.map((e) => e.sum), grazie: /Тайная вечеря|Санта-Мария-делле-Грацие/.test(un), dates: [...un.matchAll(/DTSTART;VALUE=DATE:(\d{8})/g)].map((m) => m[1]), end: un.trim().endsWith("END:VCALENDAR"), bad: /undefined|\{[a-z]+\}/.test(un)}; }, iso(0));
+    check("календарь: файл по правилам (CRLF, строки ≤ 75 байт), события на свои даты, прошедших нет", r.crlf && r.long <= 75 && r.n === r.ev && r.ev >= 4 && !r.past && r.end && !r.bad && r.grazie, JSON.stringify(r).slice(0, 300));
+    await p.click("#go"); await p.waitForSelector("#shareCard [data-cal-ics]");
+    const [d] = await Promise.all([p.waitForEvent("download"), p.click("#shareCard [data-cal-ics]")]); const f = d.suggestedFilename();
+    await view(p, "visa"); const inVisa = await p.locator("#view-visa [data-cal-ics]").count();
+    check("календарь: кнопка скачивает .ics, есть и во вкладке «Виза»", /^Qazir-Travel-Milan-Rome-\d{4}-\d{2}-\d{2}\.ics$/.test(f) && inVisa === 1, f + " " + inVisa);
   }
 ];
 // по 4 «телефона» сразу: независимые проверки идут параллельно

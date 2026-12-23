@@ -5763,7 +5763,12 @@ const T = {
     bookDates: "Күндер",
     // прочее
     cityForms: ["қала"], personForms: ["адам"], titleHome: "Еуропаға саяхат жоспарлаушысы", msgBudget: "Бюджет", listen: "Тыңдау: {x}", undo: "Қайтару", kmU: "км",
-    embOther: "Басқа елдердегі елшіліктер"
+    embOther: "Басқа елдердегі елшіліктер", calBtn: "Күнтізбеге еске салғыштар", calHint: "Виза мерзімдері, билеттерді алдын ала брондау және сапар алдындағы күн — телефон күнтізбесінде.",
+    calDone: "Файл сақталды: оны ашып, күнтізбеге қосыңыз.", calTgOpen: "Күнтізбеге қосу үшін жоспар браузерде ашылады.", calTapHint: "«Күнтізбеге еске салғыштар» батырмасын басыңыз.",
+    calVisaOpen: "Виза: құжат тапсыруға болады", calVisaOpenD: "Тапсыру мерзімі: {a} – {b}. Құжаттар тізімі мен жазылу — бізге WhatsApp-қа жазыңыз: {wa}",
+    calVisaLast: "Виза: тапсырудың әдеттегі соңғы күні", calVisaLastD: "Сапарға 15 күннен аз қалғанда өтінімді әдетте қабылдамайды. Сапар: {a} – {b}.",
+    calBook: "Уақыты белгіленген билеттерді брондаңыз", calBookD: "Бұл орындарға билетті ресми сайттан алдын ала алған дұрыс:", calTrip: "Ертең сапар: {r}",
+    calTripD: "Төлқұжат пен виза, сақтандыру, брондаулар, офлайн карталар. Күн бойынша жоспар: {u}"
   },
   ru: {
     // меню и главная
@@ -5907,7 +5912,11 @@ const T = {
     bookDates: "Даты",
     // прочее
     cityForms: ["город", "города", "городов"], personForms: ["человек", "человека", "человек"], titleHome: "планировщик поездки в Европу", msgBudget: "Бюджет", listen: "Послушать: {x}",
-    undo: "Вернуть", kmU: "км", embOther: "Посольства в других странах"
+    undo: "Вернуть", kmU: "км", embOther: "Посольства в других странах", calBtn: "Напоминания в календарь", calHint: "Сроки визы, бронь билетов заранее и день перед вылетом — в календаре телефона.",
+    calDone: "Файл сохранён: откройте его, чтобы добавить в календарь.", calTgOpen: "Чтобы добавить в календарь, план откроется в браузере.", calTapHint: "Нажмите «Напоминания в календарь».",
+    calVisaOpen: "Виза: можно подавать документы", calVisaOpenD: "Срок подачи: {a} – {b}. Список документов и запись — напишите нам в WhatsApp: {wa}",
+    calVisaLast: "Виза: обычно последний день подачи", calVisaLastD: "Позже чем за 15 дней до поездки заявления обычно не принимают. Поездка: {a} – {b}.", calBook: "Забронируйте билеты на время",
+    calBookD: "На эти места билеты лучше купить заранее на официальном сайте:", calTrip: "Завтра поездка: {r}", calTripD: "Паспорт и виза, страховка, брони, офлайн-карты. План по дням: {u}"
   },
   en: {
     // меню и главная
@@ -6050,7 +6059,13 @@ const T = {
     bookDates: "Dates",
     // прочее
     cityForms: ["city", "cities"], personForms: ["person", "people"], titleHome: "Europe trip planner", msgBudget: "Budget", listen: "Listen: {x}", undo: "Undo", kmU: "km",
-    embOther: "Embassies in other countries"
+    embOther: "Embassies in other countries", calBtn: "Add reminders to calendar", calHint: "Visa dates, booking timed tickets and the day before you fly — in your phone's calendar.",
+    calDone: "File saved: open it to add the reminders to your calendar.", calTgOpen: "The plan opens in your browser so you can add it to your calendar.",
+    calTapHint: "Tap “Add reminders to calendar”.", calVisaOpen: "Visa: you can apply now",
+    calVisaOpenD: "Application window: {a} – {b}. For the document list and an appointment, message us on WhatsApp: {wa}", calVisaLast: "Visa: usually the last day to apply",
+    calVisaLastD: "Applications later than 15 days before the trip are usually not accepted. Trip: {a} – {b}.", calBook: "Book your timed tickets",
+    calBookD: "For these places, buy tickets in advance on the official website:", calTrip: "Your trip starts tomorrow: {r}",
+    calTripD: "Passport and visa, insurance, bookings, offline maps. Day-by-day plan: {u}"
   }
 };
 const STYLE_IDS = ["classic", "modern", "mix"];
@@ -6804,6 +6819,7 @@ function renderShareCard() {
     <div class="share-btns">${url ? extLink(waUrl(tripMessage()), icon("whatsapp") + t("shareWaBtn"), "btn btn-wa") + `<button type="button" class="btn btn-soft" data-share-link>${icon("link")}${t("shareLinkBtn")}</button>` : ""}
       <button type="button" class="btn btn-soft" data-book-pdf>${icon("book")}${t(bookReadyNow() ? "bookReady" : "bookBtn")}</button>
       <button type="button" class="btn btn-soft" data-open-trip-story>${icon("story")}${t("shareBtn")}</button>
+      <button type="button" class="btn btn-soft" data-cal-ics>${icon("calendar")}${t("calBtn")}</button>
       ${url ? `<button type="button" class="btn btn-soft${isSaved ? " done" : ""}" data-save-trip>${icon(isSaved ? "saved" : "bookmark")}${t(isSaved ? "tripSavedBtn" : "saveTrip")}</button>` : ""}</div>
     ${url ? `<div class="share-url" id="shareUrl">${esc(url)}</div>` : ""}`;
 }
@@ -7773,7 +7789,8 @@ function renderVisa() {
       ${v.list.map((e) => `<div class="ln"><span>${flag(e.cc)}${esc(L(e.country))}</span><b>${daysText(e.days)}</b></div>`).join("")}
       ${visaMainHTML(v)}${visaFeeHTML()}<button type="button" class="link-btn" data-view="plan">${icon("pen")}${t("visaEditPlan")}</button>`), 0]);
     cells.push([cardHTML("calendar", t("visaWhenTitle"), `<p class="v-big">${tf("visaWindow", {a: fmtD(w.early), b: fmtD(w.late)})}</p>${w.state}
-      <p class="note">${t("visaAdvice")} ${tf("visaProcess", {a: VISA.processDays, b: VISA.processMaxDays})}</p>`), 0]);
+      <p class="note">${t("visaAdvice")} ${tf("visaProcess", {a: VISA.processDays, b: VISA.processMaxDays})}</p>
+      <button type="button" class="btn btn-soft wide" data-cal-ics>${icon("calendar")}${t("calBtn")}</button><p class="note">${t("calHint")}</p>`), 0]);
   } else {
     cells.push([cardHTML("luggage", t("visaTripTitle"), `<p class="lead">${t("visaNoPlan")}</p><button type="button" class="btn btn-primary wide" data-view="plan">${icon("route")}${t("visaToPlan")}</button>`), 0]);
   }
@@ -7855,7 +7872,7 @@ const linkParams = () => [new URLSearchParams(location.hash.replace(/^#/, "")), 
 // ни в том же сеансе, ни после перезагрузки (в history.state уже есть наша запись) — иначе пропадут правки клиента
 function incomingTrip() {
   const [h, q] = linkParams(), code = h.get("trip") || q.get("trip");
-  if (code) return {code, book: h.has("book") || q.has("book")};
+  if (code) return {code, book: h.has("book") || q.has("book"), ics: h.has("ics") || q.has("ics")};
   const sp = tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param;
   if (!sp) return null;
   let seen = null; try { seen = sessionStorage.getItem("qz_startapp"); sessionStorage.setItem("qz_startapp", sp); } catch (e) {}
@@ -7866,8 +7883,8 @@ function applyIncomingTrip() {
   // убираем код из адреса: перезагрузка не должна затирать то, что клиент поменял после открытия ссылки
   try {
     const [h, q] = linkParams();
-    if (["trip", "book"].some((k) => h.has(k) || q.has(k))) {
-      ["trip", "book"].forEach((k) => { h.delete(k); q.delete(k); });
+    if (["trip", "book", "ics"].some((k) => h.has(k) || q.has(k))) {
+      ["trip", "book", "ics"].forEach((k) => { h.delete(k); q.delete(k); });
       const qs = q.toString(), hs = h.toString();
       history.replaceState(history.state, "", location.pathname + (qs ? "?" + qs : "") + (hs ? "#" + hs : ""));
     }
@@ -7894,6 +7911,49 @@ async function shareTrip(btn) {
     try { await navigator.share({title: CONTACT.brand, text, url}); return; } catch (e) { if (e && e.name === "AbortError") return; }
   }
   copyText(text + "\n" + url, btn, $("#shareUrl"));
+}
+
+/* ---------- Напоминания в календарь (.ics) ----------
+   Только то, что уже есть в приложении: окно подачи на визу (VISA), места, где в наших данных сказано бронировать
+   билет на время (BOOK_AHEAD, по заметкам мест), и день перед вылетом. Прошедшие даты не добавляем. */
+const BOOK_AHEAD = {"Santa Maria delle Grazie": 60, "Vatican Museums": 30, "Louvre": 30, "Belvedere, Vienna": 30, "St Mark's Basilica": 30, "Florence Cathedral": 30,
+  "Galleria dell'Accademia": 30, "Hungarian Parliament Building": 30, "Nymphenburg Palace": 30, "Sagrada Família": 30, "Park Güell": 30, "Anne Frank House": 30, "Rijksmuseum": 30, "NEMO Science Museum": 30}; // дней до визита: «Тайная вечеря» — за 1–2 месяца (так в заметке)
+const icsDate = (d) => `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}`;
+const icsEsc = (s) => String(s).replace(/\\/g, "\\\\").replace(/([;,])/g, "\\$1").replace(/\r?\n/g, "\\n");
+function icsFold(line) { // строки не длиннее 75 байт (RFC 5545), не разрезая букву
+  const enc = new TextEncoder(), out = []; let cur = "", n = 0;
+  for (const ch of line) { const b = enc.encode(ch).length; if (n + b > (out.length ? 74 : 75)) { out.push(cur); cur = ""; n = 0; } cur += ch; n += b; }
+  out.push(cur); return out.join("\r\n ");
+}
+function calEvents() {
+  const v = visaTrip(); if (!v) return [];
+  const today = dayStart(new Date()), w = visaDates(v), url = shareUrl(), code = tripCode(), ev = [];
+  const add = (key, date, sum, desc, alarms) => { if (date >= today) ev.push({uid: `${code}-${key}@qazir.travel`, date, sum, desc, alarms}); };
+  if (today <= w.late) add("visa-open", w.early > today ? w.early : addDays(today, 1), t("calVisaOpen"), tf("calVisaOpenD", {a: fmtD(w.early), b: fmtD(w.late), wa: "+" + CONTACT.whatsapp}), ["PT9H"]);
+  add("visa-last", w.late, t("calVisaLast"), tf("calVisaLastD", {a: fmtD(v.start), b: fmtD(v.end)}), ["-P6DT15H", "PT9H"]);
+  const plan = planTrip(v.route, v.per, v.start), lead = {};
+  plan.days.forEach(({cityId, date, day}) => dayItems(day).forEach((k) => { if (!BOOK_AHEAD[k]) return; const n = BOOK_AHEAD[k]; (lead[n] = lead[n] || []).push(`${fmtD(date)} · ${itemName(cityId, k)}`); }));
+  Object.entries(lead).forEach(([n, rows]) => { const d = addDays(v.start, -n); add("book-" + n, d < today ? addDays(today, 1) : d, t("calBook"), [t("calBookD"), ...rows].join("\n"), ["PT9H"]); });
+  add("trip", addDays(v.start, -1), tf("calTrip", {r: v.route.order.map(cityName).join(" → ")}), tf("calTripD", {u: url || CONTACT.site}), ["PT9H"]);
+  return ev.sort((a, b) => a.date - b.date);
+}
+function icsText() {
+  const now = new Date(), stamp = now.toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+  const L2 = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Qazir Travel//Trip reminders//" + S.lang.toUpperCase(), "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:" + icsEsc(CONTACT.brand)];
+  calEvents().forEach((e) => {
+    L2.push("BEGIN:VEVENT", "UID:" + e.uid, "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + icsDate(e.date), "DTEND;VALUE=DATE:" + icsDate(addDays(e.date, 1)), "SUMMARY:" + icsEsc(e.sum), "DESCRIPTION:" + icsEsc(e.desc), "TRANSP:TRANSPARENT");
+    e.alarms.forEach((a) => L2.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:" + icsEsc(e.sum), "TRIGGER:" + a, "END:VALARM"));
+    L2.push("END:VEVENT");
+  });
+  L2.push("END:VCALENDAR");
+  return L2.map(icsFold).join("\r\n") + "\r\n";
+}
+function calIcs() {
+  if (!visaTrip()) { toast(t("visaNeedPlan")); return; }
+  // Telegram не умеет скачивать файлы: открываем тот же план в браузере и подсвечиваем кнопку
+  if (tg) { const u = shareUrl(); if (u && openExternal(u + "&ics=1")) { toast(t("calTgOpen")); return; } }
+  const names = visaTrip().route.order.map((id) => CITIES[id].name.en.replace(/[^A-Za-z]/g, "")).join("-");
+  downloadBlob(new Blob([icsText()], {type: "text/calendar;charset=utf-8"}), `Qazir-Travel-${names}-${S.start}.ics`); toast(t("calDone"));
 }
 
 /* ---------- План поездки для консульства (английский, PDF без внешних библиотек) ---------- */
@@ -8548,6 +8608,7 @@ const ACTIONS = {
   visaCopy: (_, b) => copyText(itineraryText(), b, null),
   shareLink: (_, b) => shareTrip(b),
   bookPdf: (_, b) => { b.classList.remove("pulse"); bookPdf(b); },
+  calIcs: (_, b) => { b.classList.remove("pulse"); calIcs(); },
   saveTrip: () => saveTrip(),
   tripOpen: (i) => { const p = parseTripCode((S.trips[+i] || {}).code); if (!p) return; Object.assign(S, p); S.openDays = null; savePlan(); go("result"); },
   tripDel: (i) => { S.tripGone = {i: +i, x: S.trips[+i]}; S.trips = S.trips.filter((_, n) => n !== +i); store.set("trips", S.trips); render(); toast(`${t("tripDeleted")} <button type="button" data-trip-undo>${t("undo")}</button>`); },
@@ -8636,7 +8697,7 @@ async function loadRate() {
 // для тестов и отладки (console): window.QZ.optimizeRoute(["vienna","rome"], "vienna", null)
 window.QZ = {optimizeRoute, allocateDays, pathHours, S, render, visaTrip, visaMessage, itineraryText, makeItineraryPdf, photoSlug, storyPhoto, openStoryStudio, stBlob,
   easterDate, closureOn, holidayOn, dayNotes, planCity, planTrip, cvOutHTML, renderTrip, prayerTimes, qiblaDeg, prayerNear, renderPrayer,
-  TRIP_CODE, tripCode, parseTripCode, shareUrl, tripMessage, makeBookPdf, peopleText, visaFeeAll, saveTrip, buildCityDays};
+  TRIP_CODE, tripCode, parseTripCode, shareUrl, tripMessage, icsText, calEvents, makeBookPdf, peopleText, visaFeeAll, saveTrip, buildCityDays};
 if (tg) {
   try { tg.ready(); tg.expand(); } catch (e) {}
   // свайп вниз по странице не должен закрывать мини-приложение: в редакторе сторис текст двигают пальцем
@@ -8656,6 +8717,8 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 function greetIncoming(inc) {
   toast(t("shareOpened"));
   // пришли из Telegram за PDF (…&book=1): подсвечиваем кнопку кітапшы
+  const c = inc.ics && $("#shareCard [data-cal-ics]");
+  if (c) { c.scrollIntoView({block: "center"}); c.classList.add("pulse"); toast(t("calTapHint")); return; }
   const b = inc.book && $("[data-book-pdf]");
   if (b) { b.scrollIntoView({block: "center"}); b.classList.add("pulse"); toast(t("bookTapHint")); }
 }
