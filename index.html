@@ -415,7 +415,7 @@ main{padding-top:0}
 
 .res-grid{display:flex;flex-direction:column}
 .res-side,.res-main{display:contents}
-#visaCard{order:1}#datesCard{order:2}#plan{order:3}#routeCard{order:4}#splitCard{order:5}#weatherCard{order:6}#shareCard{order:7}#guides{order:8}#credits{order:9}
+#visaCard{order:1}#datesCard{order:2}#outCard{order:3}#plan{order:3}#routeCard{order:4}#splitCard{order:5}#weatherCard{order:6}#shareCard{order:7}#guides{order:8}#credits{order:9}
 
 .plan-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 12px}
 .plan-ctrl h2{flex:1 1 auto;font-size:22px;letter-spacing:-.025em}
@@ -727,6 +727,25 @@ details[open]>summary>.chev{transform:rotate(180deg)}
 .stale{color:var(--ink);font-weight:600}
 .br-list li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
 .br-list li:first-child{border-top:0;padding-top:0}
+.spot-main .no-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--accent)}
+.fast-sum,.cover{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.fast-sum{padding:2px 0 12px}
+.cover{margin:-2px 0 8px}
+.fast-sum .ic,.cover .ic{flex:none;width:18px;height:18px;margin-top:1px;color:var(--accent)}
+#outCard summary{display:grid;grid-template-columns:minmax(0,1fr) 22px;gap:4px 12px;align-items:center;min-height:44px}
+#outCard summary h2{margin:0}
+#outCard summary .out-pre{grid-column:1;grid-row:2;font-size:14.5px;line-height:1.4;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#outCard summary .chev{grid-column:2;grid-row:1/3}
+#outCard details[open]>summary{margin-bottom:10px}
+#outCard h3{margin:16px 0 4px;font-size:16px;font-weight:700}
+.out{display:grid;grid-template-columns:64px minmax(0,1fr) 26px;gap:13px;align-items:center;width:100%;padding:9px 0;border-top:1px solid var(--line);text-align:left;color:var(--ink)}
+.out-ph{display:block;width:64px;height:50px;border-radius:var(--r);overflow:hidden;background:var(--sunken)}
+.out-ph img{width:100%;height:100%;object-fit:cover}
+.out b{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
+.out small{display:block;margin-top:3px;font-size:13.5px;color:var(--muted)}
+.out>.ic{justify-self:center;color:var(--accent)}
+.out[aria-pressed="true"]>.ic{width:26px;height:26px;padding:4px;border-radius:50%;background:var(--accent);color:var(--surface)}
+.out:disabled{opacity:.5}
 .more-foot{flex:none;padding:4px 20px calc(10px + var(--safe-b));border-top:1px solid var(--line)}
 .priv h3{margin:20px 0 8px;font-size:16.5px;font-weight:700}
 .priv h3:first-child{margin-top:0}
@@ -1093,6 +1112,7 @@ textarea.st-input{resize:vertical;min-height:120px}
 <symbol id="i-up" viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3.128a4 4 0 0 1 0 7.744M22 21v-2a4 4 0 0 0-3-3.87M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/></symbol>
 <symbol id="i-visa" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 10a4 4 0 1 0 8 0a4 4 0 1 0-8 0M8 10h8M12 6c1.2 1.1 1.8 2.5 1.8 4s-.6 2.9-1.8 4c-1.2-1.1-1.8-2.5-1.8-4s.6-2.9 1.8-4zM9 18h6"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
 <symbol id="i-walk" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0M16 17h4M4 13h4"/></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M21.73 18l-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01"/></symbol>
@@ -1204,6 +1224,7 @@ textarea.st-input{resize:vertical;min-height:120px}
         <section class="card" id="shareCard"></section>
       </div>
       <div class="res-main">
+        <section class="card" id="outCard"></section>
         <div id="plan"></div>
         <div id="guides"></div>
         <section class="card" id="credits"></section>
@@ -1680,6 +1701,11 @@ const CITIES = {
       {
         w: "Melk Abbey",
         n: {kk: "Вахау алқабы және Мельк аббаттығы", ru: "Долина Вахау и аббатство Мельк", en: "Wachau valley and Melk Abbey"}
+      },
+      {
+        w: "Hallstatt",
+        n: {kk: "Хальштатт", ru: "Хальштатт", en: "Hallstatt"},
+        way: 3.5, note: {kk: "Аттнанг-Пуххайм арқылы пойыз; вокзал көлдің арғы бетінде, ауылға кеме жүреді. Күн ұзақ болады.", ru: "Поезд с пересадкой в Аттнанг-Пуххайме; вокзал на другом берегу озера, до деревни ходит паром. День будет долгим.", en: "Train with a change at Attnang-Puchheim; the station is across the lake and a ferry goes to the village. A long day."}, src: "https://hallstatt.net/service-eng/anreise-en-US/austria-by-rail/"
       }
     ],
     hacks: [
@@ -1995,6 +2021,11 @@ const CITIES = {
       {
         w: "Ostia Antica",
         n: {kk: "Остия Антика: ежелгі қала", ru: "Остия Антика: древний город", en: "Ostia Antica: ancient town"}
+      },
+      {
+        w: "Pompeii",
+        n: {kk: "Помпей", ru: "Помпеи", en: "Pompeii"},
+        way: 2.5, note: {kk: "Неапольге жүрдек пойыз (шамамен 70 мин), одан әрі Circumvesuviana электричкасы.", ru: "Скоростной поезд до Неаполя (около 70 мин), дальше электричка Circumvesuviana.", en: "High-speed train to Naples (about 70 min), then the Circumvesuviana local train."}, src: "https://www.seat61.com/places-of-interest/day-trip-to-pompeii.htm"
       }
     ],
     hacks: [
@@ -2310,6 +2341,21 @@ const CITIES = {
       {
         w: "Giverny",
         n: {kk: "Живерни: Моне бағы (көктем–күз)", ru: "Живерни: сад Моне (весна–осень)", en: "Giverny: Monet's garden (spring to autumn)"}
+      },
+      {
+        w: "Mont-Saint-Michel",
+        n: {kk: "Мон-Сен-Мишель аббаттығы", ru: "Аббатство Мон-Сен-Мишель", en: "Mont Saint-Michel abbey"},
+        way: 4, note: {kk: "Ренн арқылы пойыз, одан әрі автобус. Күн өте ұзақ: экскурсиялық автобус ыңғайлырақ, ал ең дұрысы — сонда түнеу.", ru: "Поезд через Ренн, дальше автобус. День очень длинный: удобнее экскурсионный автобус, а лучше всего — там переночевать.", en: "Train via Rennes, then a bus. A very long day: a coach tour is easier, and staying overnight is best."}, src: "https://www.seat61.com/places-of-interest/paris-to-mont-st-michel.htm"
+      },
+      {
+        w: "Étretat",
+        n: {kk: "Этрета жартастары", ru: "Скалы Этрета", en: "Étretat cliffs"},
+        way: 3, note: {kk: "Сен-Лазар вокзалынан Гаврға пойыз (шамамен 2 сағ), одан әрі автобус. Кешкі соңғы автобусты алдын ала тексеріңіз.", ru: "Поезд с вокзала Сен-Лазар до Гавра (около 2 ч), дальше автобус. Заранее проверьте последний автобус обратно.", en: "Train from Saint-Lazare to Le Havre (about 2 h), then a bus. Check the last bus back in advance."}, src: "https://www.lehavre-etretat-tourisme.com/en/practical-information/coming-to-etretat/"
+      },
+      {
+        w: "Disneyland Paris",
+        n: {kk: "Диснейленд Париж", ru: "Диснейленд Париж", en: "Disneyland Paris"},
+        way: 0.75, note: {kk: "RER A пойызы, Marne-la-Vallée – Chessy бекеті. Саябаққа билет бөлек сатып алынады.", ru: "Поезд RER A до станции Marne-la-Vallée – Chessy. Билет в парк покупается отдельно.", en: "RER A train to Marne-la-Vallée – Chessy. The park ticket is separate."}, src: "https://www.bonjour-ratp.fr/en/gares/marne-la-vallee-chessy/"
       }
     ],
     hacks: [
@@ -3092,6 +3138,11 @@ const CITIES = {
       {
         w: "Siena",
         n: {kk: "Сиена: Пьяцца-дель-Кампо (автобуспен ~1 сағ 15 мин)", ru: "Сиена: площадь Кампо (~1 ч 15 мин на автобусе)", en: "Siena: Piazza del Campo (~1 h 15 min by bus)"}
+      },
+      {
+        w: "Cinque Terre",
+        n: {kk: "Чинкве-Терре: теңіздегі бес ауыл", ru: "Чинкве-Терре: пять деревень у моря", en: "Cinque Terre: five villages by the sea"},
+        way: 2.5, note: {kk: "Специяға пойыз, одан әрі ауылдар арасында Cinque Terre Express жүреді.", ru: "Поезд до Специи, дальше между деревнями ходит Cinque Terre Express.", en: "Train to La Spezia, then the Cinque Terre Express runs between the villages."}, src: "https://www.trenitalia.com/en/services/travel-around-5-terre.html"
       }
     ],
     hacks: [
@@ -4135,6 +4186,11 @@ const CITIES = {
       {
         w: "Karlštejn",
         n: {kk: "Карлштейн қамалы (пойызбен ~40 мин)", ru: "Замок Карлштейн (~40 мин на поезде)", en: "Karlštejn Castle (~40 min by train)"}
+      },
+      {
+        w: "Český Krumlov",
+        n: {kk: "Чески-Крумлов", ru: "Чески-Крумлов", en: "Český Krumlov"},
+        way: 2.7, note: {kk: "Na Knížecí автовокзалынан тікелей автобус. Билетті алдын ала алыңыз.", ru: "Прямой автобус от автовокзала Na Knížecí. Билет лучше взять заранее.", en: "Direct bus from Na Knížecí station. Book the ticket ahead."}, src: "https://www.checkmybus.com/prague/cesky-krumlov"
       }
     ],
     hacks: [
@@ -4795,6 +4851,11 @@ const CITIES = {
       {
         w: "Zaanse Schans",
         n: {kk: "Заансе Сханс: дәстүрлі ағаш диірмендер (пойызбен ~20 мин + станциядан 10–15 мин жаяу)", ru: "Заансе Сханс: традиционные деревянные мельницы (~20 мин на поезде + 10–15 мин пешком от станции)", en: "Zaanse Schans: traditional wooden windmills (~20 min by train + 10–15 min walk from the station)"}
+      },
+      {
+        w: "Giethoorn",
+        n: {kk: "Гитхорн: көшесі су ауыл", ru: "Гитхорн: деревня на каналах", en: "Giethoorn, the village on canals"},
+        way: 2.5, note: {kk: "Стенвейкке пойыз, одан әрі 70-автобус.", ru: "Поезд до Стенвейка, дальше автобус 70.", en: "Train to Steenwijk, then bus 70."}, src: "https://giethoornvillage.com/amsterdam-to-giethoorn/amsterdam-giethoorn-public-transport/"
       }
     ],
     hacks: [
@@ -4830,6 +4891,14 @@ const CITIES = {
    только стандартные ширины Wikimedia (250 для миниатюр, 1280 для обложек). p — каталог файла на сервере.
    author/license — для блока «Фото и источники». */
 const PHOTOS = {
+  "Mont-Saint-Michel": {file: "Mont Saint Michel Normandy.jpg", p: "commons/1/1d", w: 6500, h: 3866, author: "Yoga Balaji (Yogab)", license: "CC BY-SA 4.0"},
+  "Étretat": {file: "Porte d'Amont (Étretat).jpg", p: "commons/9/92", w: 4890, h: 3668, author: "Jörg Braukmann", license: "CC BY-SA 4.0"},
+  "Disneyland Paris": {file: "Lake of Disney Village 2.jpg", p: "commons/4/41", w: 4416, h: 3312, author: "Tangopaso", license: "Public domain"},
+  "Hallstatt": {file: "1 hallstatt austria.jpg", p: "commons/5/54", w: 7360, h: 4912, author: "chensiyuan", license: "CC BY-SA 4.0"},
+  "Pompeii": {file: "Pompeii Tempel van Apollo.jpg", p: "commons/8/86", w: 3264, h: 2448, author: "Mark de Nijs", license: "CC BY-SA 4.0"},
+  "Cinque Terre": {file: "Riomaggiore From Ferry Cinque Terre Italy Sep23 A7C 07414.jpg", p: "commons/7/76", w: 4716, h: 3144, author: "Timothy A. Gonsalves", license: "CC BY-SA 4.0"},
+  "Český Krumlov": {file: "Český Krumlov, historické jádro.jpg", p: "commons/c/c5", w: 3600, h: 2400, author: "Xth-Floor", license: "CC BY-SA 4.0"},
+  "Giethoorn": {file: "Giethoorn Netherlands flckr05.jpg", p: "commons/6/69", w: 3648, h: 2736, author: "PhotoBobil", license: "CC BY 2.0"},
   "Vienna": {file: "Belweder w Wiedniu, 20210727 1915 0418.jpg", p: "commons/b/b6", w: 4344, h: 2552, author: "Jakub Hałun", license: "CC BY-SA 4.0", f: "50% 50%"},
   "Schönbrunn Palace": {file: "Wien - Schloss Schönbrunn.JPG", p: "commons/c/c9", w: 5650, h: 3860, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
   "St. Stephen's Cathedral, Vienna": {file: "Wien - Stephansdom (1).JPG", p: "commons/d/dd", w: 2625, h: 3937, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
@@ -5695,6 +5764,8 @@ const PRAYER = {
    Где источники противоречат друг другу (Остия-Антика), правило не ставим: не выдумываем. */
 const DATES_CHECKED = "2026-11";
 const CLOSURES = {
+  // Помпеи (pompeiisites.org, 2026-12-26): закрыто 25 декабря и 1 января, но в отдельные годы открывали
+  "Pompeii": {dates: ["12-25", "01-01"], level: "check", src: "https://pompeiisites.org/en/visiting-info/timetables-and-tickets/"},
   // Будапешт и Прага
   "Dohány Street Synagogue": {wd: [6], src: "https://zsinagoga.jegy.hu/", note: V("еврей мерекелерінде де жабық", "также в еврейские праздники", "also on Jewish holidays")},
   "Great Market Hall, Budapest": {wd: [0]},
@@ -5998,7 +6069,154 @@ const MAP = {west: -16, north: 59, k: 100, w: 5400, h: 3729,
 
 /* 16. ФОТО ГЛАВНОГО ЭКРАНА: ключ из PHOTOS. */
 const HERO_PHOTO = "Prague";
-/* Готовые поездки на первом экране. Здесь только города (первый — старт), дни и фото; маршрут, цена, консульство и план считаются как у обычной поездки.
+/* Фото-остановки для темпа «Очень активно»: площади, мосты, фасады — смотрим снаружи. В обычные темпы не попадают.
+   Координаты — из статей Wikipedia (2026-12-26). h — сколько часов там стоим. Новый город — добавить и сюда. */
+const STOPS = {
+  vienna: [
+    {w: "Austrian Parliament Building", n: V("Аустрия парламенті", "Парламент Австрии", "Austrian Parliament"), h: 0.3, tag: "c", ll: [48.2081, 16.3581]},
+    {w: "Vienna City Hall", n: V("Вена ратушасы", "Венская ратуша", "Vienna City Hall"), h: 0.3, tag: "c", ll: [48.2108, 16.3572]},
+    {w: "Maria-Theresien-Platz", n: V("Мария Терезия алаңы: егіз екі музей", "Площадь Марии Терезии: два музея-близнеца", "Maria-Theresien-Platz: the twin museums"), h: 0.3, tag: "c", ll: [48.2052, 16.3599]},
+    {w: "Graben, Vienna", n: V("Грабен көшесі", "Улица Грабен", "Graben street"), h: 0.3, tag: "c", ll: [48.2086, 16.3692]},
+    {w: "Kärntner Straße", n: V("Кертнер көшесі — басты жаяу көше", "Кертнер-штрассе — главная пешеходная улица", "Kärntner Straße, the main pedestrian street"), h: 0.5, tag: "b", ll: [48.206, 16.371]},
+    {w: "Burgtheater", n: V("Бургтеатр", "Бургтеатр", "Burgtheater"), h: 0.2, tag: "c", ll: [48.2103, 16.3614]},
+    {w: "Volksgarten, Vienna", n: V("Фольксгартен бағы", "Парк Фольксгартен", "Volksgarten park"), h: 0.3, tag: "b", ll: [48.2081, 16.3611]},
+    {w: "Votivkirche, Vienna", n: V("Вотивкирхе шіркеуі", "Церковь Вотивкирхе", "Votivkirche"), h: 0.3, tag: "c", ll: [48.2153, 16.3586]},
+    {w: "Plague Column, Vienna", n: V("Оба бағанасы", "Чумная колонна", "Plague Column"), h: 0.2, tag: "c", ll: [48.2087, 16.3698]},
+    {w: "Peterskirche, Vienna", n: V("Петерскирхе шіркеуі", "Церковь Петерскирхе", "Peterskirche"), h: 0.2, tag: "c", ll: [48.2093, 16.3695]},
+    {w: "Secession Building", n: V("Сецессион ғимараты", "Здание Сецессиона", "Secession Building"), h: 0.2, tag: "m", ll: [48.2005, 16.3657]},
+    {w: "Stadtpark, Vienna", n: V("Штадтпарк: Штраус ескерткіші", "Штадтпарк: памятник Штраусу", "Stadtpark: the Strauss monument"), h: 0.5, tag: "b", ll: [48.2047, 16.3806]}
+  ],
+  rome: [
+    {w: "Arch of Constantine", n: V("Константин аркасы", "Арка Константина", "Arch of Constantine"), h: 0.2, tag: "c", ll: [41.8897, 12.4908]},
+    {w: "Victor Emmanuel II Monument", n: V("Витториано ескерткіші, Венеция алаңы", "Витториано, площадь Венеции", "Victor Emmanuel II Monument, Piazza Venezia"), h: 0.3, tag: "c", ll: [41.8947, 12.4831]},
+    {w: "Piazza del Campidoglio", n: V("Капитолий алаңы", "Капитолийская площадь", "Piazza del Campidoglio"), h: 0.3, tag: "c", ll: [41.8933, 12.4828]},
+    {w: "Castel Sant'Angelo", n: V("Қасиетті Періште қамалы", "Замок Святого Ангела", "Castel Sant'Angelo"), h: 0.4, tag: "c", ll: [41.9031, 12.4663]},
+    {w: "Piazza del Popolo", n: V("Пьяцца-дель-Пополо", "Пьяцца-дель-Пополо", "Piazza del Popolo"), h: 0.3, tag: "c", ll: [41.9107, 12.4763]},
+    {w: "Largo di Torre Argentina", n: V("Ларго-ди-Торре-Арджентина", "Ларго-ди-Торре-Арджентина", "Largo di Torre Argentina"), h: 0.2, tag: "c", ll: [41.8953, 12.4769]},
+    {w: "Circus Maximus", n: V("Үлкен цирк", "Большой цирк", "Circus Maximus"), h: 0.3, tag: "c", ll: [41.8859, 12.4857]},
+    {w: "Bocca della Verità", n: V("Ақиқат аузы", "Уста истины", "Bocca della Verità"), h: 0.3, tag: "c", ll: [41.8881, 12.4817]},
+    {w: "Quirinal Palace", n: V("Квиринал сарайы", "Квиринальский дворец", "Quirinal Palace"), h: 0.2, tag: "c", ll: [41.9, 12.4875]},
+    {w: "Santa Maria Maggiore", n: V("Санта-Мария-Маджоре", "Санта-Мария-Маджоре", "Santa Maria Maggiore"), h: 0.3, tag: "c", ll: [41.8975, 12.4986]}
+  ],
+  paris: [
+    {w: "Trocadéro, Paris", n: V("Трокадеро: Эйфель мұнарасына көрініс", "Трокадеро: вид на Эйфелеву башню", "Trocadéro: the Eiffel Tower view"), h: 0.4, tag: "c", ll: [48.8628, 2.2872]},
+    {w: "Place de la Concorde", n: V("Келісім алаңы", "Площадь Согласия", "Place de la Concorde"), h: 0.2, tag: "c", ll: [48.8656, 2.3212]},
+    {w: "Pont Alexandre III", n: V("III Александр көпірі", "Мост Александра III", "Pont Alexandre III"), h: 0.2, tag: "c", ll: [48.8636, 2.3136]},
+    {w: "Les Invalides", n: V("Мүгедектер үйі", "Дом инвалидов", "Les Invalides"), h: 0.3, tag: "c", ll: [48.855, 2.3125]},
+    {w: "Tuileries Garden", n: V("Тюильри бағы", "Сад Тюильри", "Tuileries Garden"), h: 0.4, tag: "b", ll: [48.8639, 2.3261]},
+    {w: "Palais Garnier", n: V("Гарнье операсы", "Опера Гарнье", "Palais Garnier"), h: 0.3, tag: "c", ll: [48.8719, 2.3317]},
+    {w: "Place Vendôme", n: V("Вандом алаңы", "Вандомская площадь", "Place Vendôme"), h: 0.2, tag: "c", ll: [48.8675, 2.3294]},
+    {w: "Pont Neuf", n: V("Жаңа көпір", "Новый мост", "Pont Neuf"), h: 0.2, tag: "c", ll: [48.8575, 2.3417]},
+    {w: "Hôtel de Ville, Paris", n: V("Париж ратушасы", "Парижская ратуша", "Paris City Hall"), h: 0.2, tag: "c", ll: [48.8564, 2.3525]},
+    {w: "Panthéon", n: V("Пантеон", "Пантеон", "Panthéon"), h: 0.3, tag: "c", ll: [48.8461, 2.3458]},
+    {w: "Centre Pompidou", n: V("Помпиду орталығы", "Центр Помпиду", "Centre Pompidou"), h: 0.3, tag: "m", ll: [48.8606, 2.3522]},
+    {w: "Place des Vosges", n: V("Вогез алаңы", "Площадь Вогезов", "Place des Vosges"), h: 0.3, tag: "c", ll: [48.8556, 2.3656]},
+    {w: "Moulin Rouge", n: V("Мулен Руж", "Мулен Руж", "Moulin Rouge"), h: 0.2, tag: "b", ll: [48.8842, 2.3325]}
+  ],
+  milan: [
+    {w: "Piazza Mercanti", n: V("Мерканти алаңы", "Пьяцца Мерканти", "Piazza Mercanti"), h: 0.2, tag: "c", ll: [45.465, 9.188]},
+    {w: "Arco della Pace", n: V("Бейбітшілік аркасы", "Арка Мира", "Arch of Peace"), h: 0.3, tag: "c", ll: [45.4758, 9.1725]},
+    {w: "Sant'Ambrogio, Milan", n: V("Сант-Амброджо базиликасы", "Базилика Сант-Амброджо", "Basilica of Sant'Ambrogio"), h: 0.3, tag: "c", ll: [45.4624, 9.1758]},
+    {w: "Colonne di San Lorenzo", n: V("Сан-Лоренцо бағаналары", "Колонны Сан-Лоренцо", "Columns of San Lorenzo"), h: 0.2, tag: "c", ll: [45.4582, 9.181]},
+    {w: "Via Monte Napoleone", n: V("Монтенаполеоне сән көшесі", "Улица моды Монтенаполеоне", "Via Monte Napoleone fashion street"), h: 0.3, tag: "b", ll: [45.4683, 9.1952]},
+    {w: "Piazza Gae Aulenti", n: V("Гаэ Ауленти алаңы", "Площадь Гаэ Ауленти", "Piazza Gae Aulenti"), h: 0.3, tag: "m", ll: [45.4838, 9.1902]},
+    {w: "Cimitero Monumentale di Milano", n: V("Монументале зираты", "Монументальное кладбище", "Monumental Cemetery"), h: 0.4, tag: "c", ll: [45.4858, 9.1791]}
+  ],
+  venice: [
+    {w: "Bridge of Sighs", n: V("Күрсіну көпірі", "Мост Вздохов", "Bridge of Sighs"), h: 0.2, tag: "c", ll: [45.434, 12.3409]},
+    {w: "Santa Maria della Salute", n: V("Санта-Мария-делла-Салюте", "Санта-Мария-делла-Салюте", "Santa Maria della Salute"), h: 0.3, tag: "c", ll: [45.4308, 12.3344]},
+    {w: "Ponte dell'Accademia", n: V("Академия көпірі", "Мост Академии", "Accademia Bridge"), h: 0.2, tag: "c", ll: [45.4316, 12.329]},
+    {w: "Punta della Dogana", n: V("Пунта-делла-Догана мүйісі", "Мыс Пунта-делла-Догана", "Punta della Dogana"), h: 0.2, tag: "b", ll: [45.431, 12.336]},
+    {w: "Palazzo Contarini del Bovolo", n: V("Бұрандалы баспалдақ: Контарини-дель-Боволо", "Винтовая лестница Контарини-дель-Боволо", "Contarini del Bovolo spiral staircase"), h: 0.2, tag: "c", ll: [45.4347, 12.3344]},
+    {w: "Santi Giovanni e Paolo, Venice", n: V("Санти-Джованни-э-Паоло базиликасы", "Базилика Санти-Джованни-э-Паоло", "Santi Giovanni e Paolo"), h: 0.2, tag: "c", ll: [45.4392, 12.3421]},
+    {w: "Venetian Arsenal", n: V("Арсенал қақпасы", "Ворота Арсенала", "Arsenal gate"), h: 0.2, tag: "c", ll: [45.4353, 12.3531]},
+    {w: "Campo Santa Margherita", n: V("Санта-Маргерита алаңы", "Кампо Санта-Маргерита", "Campo Santa Margherita"), h: 0.3, tag: "b", ll: [45.4344, 12.3238]}
+  ],
+  florence: [
+    {w: "Piazza della Signoria", n: V("Синьория алаңы", "Площадь Синьории", "Piazza della Signoria"), h: 0.3, tag: "c", ll: [43.7697, 11.2556]},
+    {w: "Loggia dei Lanzi", n: V("Ланци лоджиясы: мүсіндер", "Лоджия Ланци: скульптуры", "Loggia dei Lanzi sculptures"), h: 0.2, tag: "c", ll: [43.7692, 11.2557]},
+    {w: "Florence Baptistery", n: V("Баптистерий, Жұмақ қақпасы", "Баптистерий, Райские врата", "Baptistery and the Gates of Paradise"), h: 0.2, tag: "c", ll: [43.7731, 11.255]},
+    {w: "Piazza della Repubblica, Florence", n: V("Республика алаңы", "Площадь Республики", "Piazza della Repubblica"), h: 0.2, tag: "b", ll: [43.7714, 11.2539]},
+    {w: "Il Porcellino", n: V("Порчеллино: қола қабан", "Порчеллино: бронзовый кабан", "Porcellino, the bronze boar"), h: 0.2, tag: "b", ll: [43.7699, 11.2543]},
+    {w: "Basilica of San Lorenzo, Florence", n: V("Сан-Лоренцо базиликасы", "Базилика Сан-Лоренцо", "Basilica of San Lorenzo"), h: 0.2, tag: "c", ll: [43.7749, 11.2539]},
+    {w: "Palazzo Strozzi", n: V("Строцци сарайы", "Палаццо Строцци", "Palazzo Strozzi"), h: 0.2, tag: "c", ll: [43.7714, 11.2519]},
+    {w: "Santissima Annunziata, Florence", n: V("Сантиссима-Аннунциата алаңы", "Площадь Сантиссима-Аннунциата", "Piazza Santissima Annunziata"), h: 0.2, tag: "c", ll: [43.7774, 11.261]},
+    {w: "San Miniato al Monte", n: V("Сан-Миньято-аль-Монте", "Сан-Миньято-аль-Монте", "San Miniato al Monte"), h: 0.4, tag: "c", ll: [43.7598, 11.2647]}
+  ],
+  como: [
+    {w: "Casa del Fascio (Como)", n: V("Каза-дель-Фашо: рационализм сәулеті", "Каза-дель-Фашо: архитектура рационализма", "Casa del Fascio, rationalist architecture"), h: 0.2, tag: "m", ll: [45.8124, 9.086]},
+    {w: "Life Electric", n: V("Life Electric монументі", "Монумент Life Electric", "Life Electric monument"), h: 0.3, tag: "m", ll: [45.8154, 9.0802]},
+    {w: "Basilica of Sant'Abbondio", n: V("Сант-Аббондио базиликасы", "Базилика Сант-Аббондио", "Basilica of Sant'Abbondio"), h: 0.3, tag: "c", ll: [45.8025, 9.0804]}
+  ],
+  budapest: [
+    {w: "Vörösmarty Square", n: V("Вёрёшмарти алаңы", "Площадь Вёрёшмарти", "Vörösmarty Square"), h: 0.2, tag: "b", ll: [47.4966, 19.0507]},
+    {w: "Váci Street", n: V("Ваци көшесі", "Улица Ваци", "Váci Street"), h: 0.4, tag: "b", ll: [47.4942, 19.0524]},
+    {w: "Gresham Palace", n: V("Грешем сарайы", "Дворец Грешем", "Gresham Palace"), h: 0.2, tag: "c", ll: [47.4997, 19.048]},
+    {w: "Szabadság tér", n: V("Бостандық алаңы", "Площадь Свободы", "Liberty Square"), h: 0.3, tag: "c", ll: [47.5047, 19.0503]},
+    {w: "Liberty Bridge (Budapest)", n: V("Бостандық көпірі", "Мост Свободы", "Liberty Bridge"), h: 0.2, tag: "c", ll: [47.4858, 19.055]},
+    {w: "Elisabeth Bridge", n: V("Эржебет көпірі", "Мост Эржебет", "Elisabeth Bridge"), h: 0.2, tag: "c", ll: [47.4908, 19.0489]},
+    {w: "Andrássy Avenue", n: V("Андраши даңғылы", "Проспект Андраши", "Andrássy Avenue"), h: 0.4, tag: "c", ll: [47.5097, 19.07]},
+    {w: "House of Terror", n: V("Террор үйі", "Дом террора", "House of Terror"), h: 0.2, tag: "m", ll: [47.5069, 19.0651]}
+  ],
+  prague: [
+    {w: "Powder Tower, Prague", n: V("Оқ-дәрі мұнарасы", "Пороховая башня", "Powder Tower"), h: 0.2, tag: "c", ll: [50.0872, 14.4278]},
+    {w: "Municipal House", n: V("Қоғамдық үй", "Общественный дом", "Municipal House"), h: 0.2, tag: "c", ll: [50.087, 14.428]},
+    {w: "Church of Our Lady before Týn", n: V("Тын шіркеуі", "Тынский храм", "Týn Church"), h: 0.2, tag: "c", ll: [50.0876, 14.4227]},
+    {w: "Old Town Bridge Tower", n: V("Ескі қала көпір мұнарасы", "Староместская мостовая башня", "Old Town Bridge Tower"), h: 0.2, tag: "c", ll: [50.0861, 14.4136]},
+    {w: "Clementinum", n: V("Клементинум", "Клементинум", "Clementinum"), h: 0.2, tag: "c", ll: [50.0867, 14.4164]},
+    {w: "Estates Theatre", n: V("Сословие театры", "Сословный театр", "Estates Theatre"), h: 0.2, tag: "c", ll: [50.0861, 14.4239]},
+    {w: "Head of Franz Kafka", n: V("Кафканың айналмалы басы", "Вращающаяся голова Кафки", "Rotating Head of Franz Kafka"), h: 0.3, tag: "m", ll: [50.0817, 14.4208]},
+    {w: "National Theatre (Prague)", n: V("Ұлттық театр", "Национальный театр", "National Theatre"), h: 0.2, tag: "c", ll: [50.0811, 14.4136]},
+    {w: "National Museum (Prague)", n: V("Ұлттық музей", "Национальный музей", "National Museum"), h: 0.2, tag: "c", ll: [50.0788, 14.4308]},
+    {w: "Loreta (Prague)", n: V("Прага Лоретасы", "Пражская Лорета", "Loreta"), h: 0.3, tag: "c", ll: [50.0894, 14.3919]}
+  ],
+  munich: [
+    {w: "St. Peter's Church, Munich", n: V("Әулие Петр шіркеуі", "Церковь Святого Петра", "St. Peter's Church"), h: 0.2, tag: "c", ll: [48.1364, 11.5758]},
+    {w: "Hofbräuhaus am Platzl", n: V("Хофбройхаус ғимараты", "Здание Хофбройхауса", "Hofbräuhaus building"), h: 0.2, tag: "b", ll: [48.1375, 11.5797]},
+    {w: "National Theatre (Munich)", n: V("Ұлттық театр (Бавария операсы)", "Национальный театр (Баварская опера)", "National Theatre (Bavarian State Opera)"), h: 0.2, tag: "c", ll: [48.1394, 11.5794]},
+    {w: "Hofgarten (Munich)", n: V("Хофгартен бағы", "Парк Хофгартен", "Hofgarten"), h: 0.3, tag: "b", ll: [48.1428, 11.58]},
+    {w: "Karlsplatz (Stachus)", n: V("Карлсплац (Штахус)", "Карлсплац (Штахус)", "Karlsplatz (Stachus)"), h: 0.2, tag: "b", ll: [48.1392, 11.5658]},
+    {w: "Isartor", n: V("Изар қақпасы", "Изарские ворота", "Isartor gate"), h: 0.2, tag: "c", ll: [48.135, 11.5817]},
+    {w: "Siegestor", n: V("Жеңіс қақпасы", "Ворота Победы", "Siegestor"), h: 0.2, tag: "c", ll: [48.1522, 11.5819]},
+    {w: "Königsplatz, Munich", n: V("Кёнигсплац", "Кёнигсплац", "Königsplatz"), h: 0.3, tag: "c", ll: [48.1456, 11.5653]},
+    {w: "Maximilianeum", n: V("Максимилианеум", "Максимилианеум", "Maximilianeum"), h: 0.2, tag: "c", ll: [48.136, 11.594]}
+  ],
+  barcelona: [
+    {w: "Plaça de Catalunya", n: V("Каталония алаңы", "Площадь Каталонии", "Plaça de Catalunya"), h: 0.2, tag: "b", ll: [41.3867, 2.17]},
+    {w: "Passeig de Gràcia", n: V("Пасео-де-Грасия даңғылы", "Проспект Пасео-де-Грасия", "Passeig de Gràcia"), h: 0.4, tag: "c", ll: [41.3928, 2.1636]},
+    {w: "Casa Amatller", n: V("Амальер үйі", "Дом Амалье", "Casa Amatller"), h: 0.2, tag: "c", ll: [41.3917, 2.165]},
+    {w: "Plaça Reial", n: V("Корольдік алаң", "Королевская площадь", "Plaça Reial"), h: 0.2, tag: "c", ll: [41.38, 2.175]},
+    {w: "Columbus Monument, Barcelona", n: V("Колумб ескерткіші", "Памятник Колумбу", "Columbus Monument"), h: 0.2, tag: "c", ll: [41.3758, 2.1778]},
+    {w: "Santa Maria del Mar, Barcelona", n: V("Санта-Мария-дель-Мар", "Санта-Мария-дель-Мар", "Santa Maria del Mar"), h: 0.3, tag: "c", ll: [41.3836, 2.1819]},
+    {w: "Parc de la Ciutadella", n: V("Сьютаделья саябағы", "Парк Сьютаделья", "Parc de la Ciutadella"), h: 0.6, tag: "b", ll: [41.3881, 2.1875]},
+    {w: "Arc de Triomf", n: V("Барселонаның Салтанат аркасы", "Триумфальная арка Барселоны", "Arc de Triomf"), h: 0.2, tag: "c", ll: [41.3908, 2.1806]},
+    {w: "Plaça d'Espanya, Barcelona", n: V("Испания алаңы", "Площадь Испании", "Plaça d'Espanya"), h: 0.2, tag: "c", ll: [41.375, 2.149]},
+    {w: "Hospital de Sant Pau", n: V("Сан-Пау ауруханасы (модерн)", "Больница Сан-Пау (модерн)", "Hospital de Sant Pau (Art Nouveau)"), h: 0.3, tag: "m", ll: [41.4128, 2.1744]},
+    {w: "Casa Vicens", n: V("Висенс үйі (Гауди)", "Дом Висенс (Гауди)", "Casa Vicens (Gaudí)"), h: 0.2, tag: "m", ll: [41.4036, 2.1508]}
+  ],
+  amsterdam: [
+    {w: "Westerkerk", n: V("Вестеркерк шіркеуі", "Церковь Вестеркерк", "Westerkerk"), h: 0.2, tag: "c", ll: [52.3744, 4.8836]},
+    {w: "Oude Kerk, Amsterdam", n: V("Ескі шіркеу (Ауде керк)", "Старая церковь (Ауде керк)", "Oude Kerk"), h: 0.2, tag: "c", ll: [52.3744, 4.898]},
+    {w: "Waag (Amsterdam)", n: V("Де Вааг: ескі қала қақпасы", "Де Вааг: старые городские ворота", "De Waag, the old city gate"), h: 0.2, tag: "c", ll: [52.3728, 4.9003]},
+    {w: "Montelbaanstoren", n: V("Монтельбан мұнарасы", "Башня Монтельбан", "Montelbaanstoren tower"), h: 0.2, tag: "c", ll: [52.3721, 4.9057]},
+    {w: "Munttoren", n: V("Мюнтторен мұнарасы", "Монетная башня", "Munttoren tower"), h: 0.2, tag: "c", ll: [52.3669, 4.8933]},
+    {w: "Bloemenmarkt", n: V("Гүл базары", "Цветочный рынок", "Bloemenmarkt flower market"), h: 0.3, tag: "b", ll: [52.3667, 4.8919]},
+    {w: "Rembrandtplein", n: V("Рембрандт алаңы", "Площадь Рембрандта", "Rembrandtplein"), h: 0.2, tag: "b", ll: [52.3661, 4.8967]},
+    {w: "Magere Brug", n: V("Арық көпір (Магере брюг)", "Тощий мост (Магере брюг)", "Magere Brug (Skinny Bridge)"), h: 0.2, tag: "c", ll: [52.3636, 4.9025]},
+    {w: "Leidseplein", n: V("Лейдсеплейн алаңы", "Площадь Лейдсеплейн", "Leidseplein"), h: 0.2, tag: "b", ll: [52.3642, 4.883]},
+    {w: "Museumplein", n: V("Музей алаңы", "Музейная площадь", "Museumplein"), h: 0.3, tag: "b", ll: [52.3573, 4.8816]},
+    {w: "Amsterdam Centraal station", n: V("Амстердам орталық вокзалы", "Центральный вокзал Амстердама", "Amsterdam Centraal station"), h: 0.2, tag: "c", ll: [52.3783, 4.9]}
+  ]
+};
+/* Код поездки за город в ссылке на план (…-xpampae). Коды НЕ менять: старые ссылки перестанут их открывать. Новая поездка — новый код. */
+const OUT_CODE = {"Bratislava": "vib", "Melk Abbey": "vim", "Tivoli, Lazio": "rot", "Ostia Antica": "roo", "Palace of Versailles": "pav", "Giverny": "pag", "Bergamo": "mib", "Padua": "vep", "Verona": "vev", "Pisa": "flp", "Siena": "fls", "Bellagio, Lake Como": "cob", "Varenna, Lake Como": "cov", "Harder Kulm": "lah", "Grindelwald First": "lag", "Szentendre": "bus", "Esztergom": "bue", "Kutná Hora": "prn", "Karlštejn": "prt", "Neuschwanstein Castle": "mun", "Salzburg": "mus", "Dachau concentration camp": "mud", "Montserrat (mountain)": "bam", "Girona": "bag", "Haarlem": "amh", "Zaanse Schans": "amz", "Mont-Saint-Michel": "pam", "Étretat": "pae", "Disneyland Paris": "pad", "Hallstatt": "vih", "Pompeii": "rop", "Cinque Terre": "flc", "Český Krumlov": "prk", "Giethoorn": "amg"};
+/* Темп «Очень активно»: музеи и дворцы — только снаружи. Сколько часов на месте: FAST_FULL — своё обычное время (туда надо подняться, доплыть, войти);
+   FAST_H — прогулка по двору или кварталу; остальное: памятник ~20 минут, парк или район — треть обычного времени. FAST_SKIP — снаружи смотреть нечего или место уже есть среди фото-остановок. */
+const FAST = 8;
+const FAST_FULL = new Set(["Jungfraujoch", "Mürren", "Schilthorn", "Gimmelwald", "Lauterbrunnen Valley", "Wengen", "Männlichen", "Trümmelbach Falls", "Murano", "Burano", "Monte Brè", "Monte San Salvatore", "Gandria", "Lake Como", "Como–Brunate funicular", "Park Güell"]);
+const FAST_H = {"Schönbrunn Palace": 1, "Prague Castle": 1, "Montmartre": 1, "Buda Castle": 0.75, "Nymphenburg Palace": 0.75, "Gothic Quarter, Barcelona": 0.75, "Canal Ring (Grachtengordel)": 0.75, "Malá Strana": 0.5, "Josefov": 0.5};
+const FAST_SKIP = new Set(["Kunsthistorisches Museum", "Vatican Museums", "Galleria dell'Accademia", "Gallerie dell'Accademia", "Peggy Guggenheim Collection", "Pinacoteca di Brera", "Museu Picasso", "Bargello", "Medici Chapels", "Boboli Gardens", "Alte Pinakothek", "Szimpla Kert", "Sainte-Chapelle"]);
+/* Готовые поездки на первом экране. Здесь только города (первый — старт), дни, поездки за город (outs) и фото; маршрут, цена, консульство и план считаются как у обычной поездки.
    Правила (их проверяет tests/ready_test.mjs): одно консульство без «поровну», ни одного пустого дня, фото не повторяет плитки городов.
    id — часть ссылки: …/#trip=italy (дата по умолчанию) или …/#trip=italy-20270320 (к празднику). Опубликованные id НЕ менять: ссылки в Instagram перестанут открываться. */
 const READY = {
@@ -6009,7 +6227,11 @@ const READY = {
   barcelona: {t: V("Барселона", "Барселона", "Barcelona"), cities: ["barcelona"], days: 5, ph: "Park Güell"},
   bavaria: {t: V("Мюнхен мен Прага", "Мюнхен и Прага", "Munich and Prague"), cities: ["munich", "prague"], days: 5, ph: "Marienplatz"},
   alps: {t: V("Альпі мен көлдер", "Альпы и озёра", "Alps and lakes"), cities: ["lauterbrunnen", "como", "milan"], days: 7, ph: "Wengen"},
-  grand: {t: V("Үлкен саяхат", "Большое путешествие", "Grand tour"), cities: ["amsterdam", "paris", "milan", "venice", "rome"], days: 14, ph: "Trevi Fountain"}
+  grand: {t: V("Үлкен саяхат", "Большое путешествие", "Grand tour"), cities: ["amsterdam", "paris", "milan", "venice", "rome"], days: 14, ph: "Trevi Fountain"},
+  normandy: {t: V("Париж және Нормандия", "Париж и Нормандия", "Paris and Normandy"), cities: ["paris"], days: 4, outs: ["Mont-Saint-Michel", "Étretat"], ph: "Mont-Saint-Michel"},
+  hallstatt: {t: V("Вена мен Хальштатт", "Вена и Хальштатт", "Vienna and Hallstatt"), cities: ["vienna"], days: 4, outs: ["Hallstatt"], ph: "Hallstatt"},
+  pompeii: {t: V("Рим мен Помпей", "Рим и Помпеи", "Rome and Pompeii"), cities: ["rome"], days: 4, outs: ["Pompeii"], ph: "Pompeii"},
+  castles: {t: V("Мюнхен, қамал және Зальцбург", "Мюнхен, замок и Зальцбург", "Munich, a castle and Salzburg"), cities: ["munich"], days: 4, outs: ["Neuschwanstein Castle", "Salzburg"], ph: "Neuschwanstein Castle"}
 };
 </script>
 <script>
@@ -6046,8 +6268,8 @@ const T = {
     tiers: [["Бэкпекер", "хостел, көше тағамы"], ["Үнемді", "арзан қонақүй"], ["Жайлы", "3 жұлдызды қонақүй"], ["Премиум", "4 жұлдыз, мейрамханалар"], ["Люкс", "5 жұлдыз"]],
     styles: [["classic", "Классика", "мұражай, сарай, собор"], ["modern", "Заманауи", "стрит-арт, жаңа аудандар"], ["mix", "Микс", "бәрінен аздап"]], tVisa: "Виза",
     visaBanner: "Шенген визасы керек пе? Рәсімдеуге көмектесеміз", visaBannerBtn: "Толығырақ",
-    datesHint: "Мұражайлардың демалыс күндері мен мерекелерді ескереміз: жабық орындарды басқа күнге қоямыз.", tTrip: "Сапарда", rdTitle: "Дайын сапарлар", rdText: "Біреуін басыңыз — күндер бойынша жоспар ашылады. Қалалар мен күндерді кейін өзгерте аласыз.", rdNote: "Баға шамамен, бір адамға, таңдаған бюджетіңіз бойынша. Қазақстаннан ұшу мен виза кірмейді.", rdOwn: "Немесе өзіңіз құрастырыңыз", rdCons: "Консулдық", rdOpened: "Дайын сапар ашылды. Қалалар мен күндерді өзгертуге болады.", rdKept: "Бұрынғы жоспарыңыз «Менің сапарларым» бөлімінде.", dayLess: "Бір күн азайту", dayMore: "Бір күн қосу", askTitle: "Жіберер алдында тексерейік", askText: "Менеджер осыны көреді. Білмесеңіз, солай қалдыра беріңіз — бәрібір жібере аласыз.", askEdit: "Күндер мен адамдар", askEditText: "Өзгерістер жоспарға бірден енеді.", askDates: "Күндер белгілі ме?", askExact: "Нақты", askAbout: "Шамамен", askNone: "Әлі білмеймін", askPeople: "Кімдер барады?", askNoPpl: "Әлі шешпедік", askGo: "WhatsApp-қа жіберу", askGoTg: "Telegram-ға өту", askDone: "Дайын", askSee: "Хабарлама мәтіні", msgDates: "Күндері", msgAbout: "шамамен", msgNoDates: "әлі таңдалмаған", msgNoPpl: "әлі шешілмеген", msgUntil: "Визаға тапсыру мерзімі: {d} дейін", msgUrgent: "шұғыл", msgDocs: "Құжаттар дайын: {a}/{b}", msgCode: "код", waHello: "Сәлеметсіз бе! Qazir Travel қосымшасынан жазып отырмын.", visaSoon: "Уақыт аз: әдеттегі соңғы күнге {n} күн қалды. Бізге бүгін жазыңыз.", staleNote: "Содан бері өзгеруі мүмкін — менеджерден нақтылаңыз.", visaDocsOther: "Балалармен барасыз ба, зейнеткерсіз бе, оқисыз ба, бизнесіңіз бар ма немесе сапарды басқа адам төлей ме? Басқа құжаттар керек — бізден сұраңыз.", brTitle: "Шекарада: не өзгерді", brChecked: "Жоғарыдағы дереккөздер бойынша тексерілді: {d}.", visaOr: "не", visaEqual: "күндер тең", visaWhyTie: "Бұл елдерде күн саны бірдей: {list}. Әдетте осылардың кез келгеніне тапсыруға болады — өтінім кезінде нақтылаймыз.", dGone: "{from}: {why}. Сіздің күндеріңізде жабық, сондықтан жоспардан алып тастадық", visaPassBad3: "Берілген күні болашақта тұр — тексеріңіз.", saveFail: "Бұл телефонға сақталмады: жад толы немесе жабық. Сапар сілтемесін өзіңізге жіберіп қойыңыз.", tripPast: "Бұл сапар {a} аяқталған, сондықтан жаңа күндер қойдық: {b}. Күндерді тексеріңіз.", privTitle: "Құпиялық", privStay: "Осы құрылғыда ғана қалады", privGo: "Сіз батырманы басқанда жіберіледі", privAuto: "Қосымша өзі жүктейтіндері", privStayL: ["Жоспарыңыз, сақталған сапарлар, белгілер мен баптаулар.", "Төлқұжат күндері мүлде сақталмайды: бетті жапсаңыз, өшеді.", "PDF-ке жазған аты-жөніңіз бен өз фотоңыз да ешқайда жіберілмейді."], privGoL: ["WhatsApp пен Telegram: маршрут, күндер, адам саны, балалардың жасы және жоспар сілтемесі. Соңында қысқа код тұр: қай батырма және қай сілтемемен келгеніңіз. Мәтінді жіберер алдында көресіз.", "Google Maps: карта ашылғанда орын атаулары.", "Сөйлесу кітапшасындағы дыбыс: сөз тіркесі Google Translate-ке жіберіледі."], privAutoL: ["Сайт GitHub Pages-те тұр, валюта бағамы open.er-api.com-нан келеді, сторис қаріптері Google Fonts-тан, кейде фото Wikimedia-дан. Кез келген сайт сияқты, олар құрылғының IP-мекенжайын көреді.", "Telegram ішінде Telegram-ның өз скрипті жүктеледі.", "Қосымшада статистика да, жарнама да жоқ."], privDel: "Бәрін өшіру үшін браузер баптауларынан осы сайттың деректерін өшіріңіз. Сұрақтар бойынша бізге жазыңыз:", setTitle: "Баптаулар", prShow: "«Намаз» бөлімін көрсету", prShowText: "Сапар күндеріне намаз уақыты, құбыла және жақын мешіт. Таңдауыңыз тек осы құрылғыда сақталады.", prHide: "Бөлімді жасыру", prOn: "«Намаз» бөлімі мәзірге қосылды", prOff: "«Намаз» бөлімі жасырылды. Қайта қосу: {where}", tPrayer: "Намаз", sPrefs: "Бюджет, стиль және қарқын",
-    sPace: "Сапар қарқыны", paces: [["calm", "Баяу", "Күніне 2 орын, асықпай"], ["walk", "Орташа", "Күніне 3 орын"], ["active", "Белсенді", "Күніне 4 орын, көбірек көресіз"]],
+    datesHint: "Мұражайлардың демалыс күндері мен мерекелерді ескереміз: жабық орындарды басқа күнге қоямыз.", tTrip: "Сапарда", paceNoteFast: "Келген күні — 5 орынға дейін", fastOut: "сыртынан", fastDay: "{n} · шамамен {h}, жолымен бірге · {km} км. Ғимараттарды сыртынан көреміз, суретке түсеміз.", coverLbl: "Осы жоспарда көресіз", coverOf: "{c}: {b} орынның {a}", outTitle: "Қала сыртына сапар", outText: "Қосқыңыз келгенін таңдаңыз — жоспарда бір күн соған беріледі.", outWay: "жолы бір бағытта шамамен {h}", outFull: "Тағы қосу үшін бұл қалаға көбірек күн керек.", outCost: "Жол мен билет құны жоспар сметасына кірмейді.", outPick: "таңдалды: {n}", rdTitle: "Дайын сапарлар", rdText: "Біреуін басыңыз — күндер бойынша жоспар ашылады. Қалалар мен күндерді кейін өзгерте аласыз.", rdNote: "Баға шамамен, бір адамға, таңдаған бюджетіңіз бойынша. Қазақстаннан ұшу, виза және қала сыртына сапар жолы кірмейді.", rdOwn: "Немесе өзіңіз құрастырыңыз", rdCons: "Консулдық", rdOpened: "Дайын сапар ашылды. Қалалар мен күндерді өзгертуге болады.", rdKept: "Бұрынғы жоспарыңыз «Менің сапарларым» бөлімінде.", dayLess: "Бір күн азайту", dayMore: "Бір күн қосу", askTitle: "Жіберер алдында тексерейік", askText: "Менеджер осыны көреді. Білмесеңіз, солай қалдыра беріңіз — бәрібір жібере аласыз.", askEdit: "Күндер мен адамдар", askEditText: "Өзгерістер жоспарға бірден енеді.", askDates: "Күндер белгілі ме?", askExact: "Нақты", askAbout: "Шамамен", askNone: "Әлі білмеймін", askPeople: "Кімдер барады?", askNoPpl: "Әлі шешпедік", askGo: "WhatsApp-қа жіберу", askGoTg: "Telegram-ға өту", askDone: "Дайын", askSee: "Хабарлама мәтіні", msgDates: "Күндері", msgAbout: "шамамен", msgNoDates: "әлі таңдалмаған", msgNoPpl: "әлі шешілмеген", msgUntil: "Визаға тапсыру мерзімі: {d} дейін", msgUrgent: "шұғыл", msgDocs: "Құжаттар дайын: {a}/{b}", msgCode: "код", waHello: "Сәлеметсіз бе! Qazir Travel қосымшасынан жазып отырмын.", visaSoon: "Уақыт аз: әдеттегі соңғы күнге {n} күн қалды. Бізге бүгін жазыңыз.", staleNote: "Содан бері өзгеруі мүмкін — менеджерден нақтылаңыз.", visaDocsOther: "Балалармен барасыз ба, зейнеткерсіз бе, оқисыз ба, бизнесіңіз бар ма немесе сапарды басқа адам төлей ме? Басқа құжаттар керек — бізден сұраңыз.", brTitle: "Шекарада: не өзгерді", brChecked: "Жоғарыдағы дереккөздер бойынша тексерілді: {d}.", visaOr: "не", visaEqual: "күндер тең", visaWhyTie: "Бұл елдерде күн саны бірдей: {list}. Әдетте осылардың кез келгеніне тапсыруға болады — өтінім кезінде нақтылаймыз.", dGone: "{from}: {why}. Сіздің күндеріңізде жабық, сондықтан жоспардан алып тастадық", visaPassBad3: "Берілген күні болашақта тұр — тексеріңіз.", saveFail: "Бұл телефонға сақталмады: жад толы немесе жабық. Сапар сілтемесін өзіңізге жіберіп қойыңыз.", tripPast: "Бұл сапар {a} аяқталған, сондықтан жаңа күндер қойдық: {b}. Күндерді тексеріңіз.", privTitle: "Құпиялық", privStay: "Осы құрылғыда ғана қалады", privGo: "Сіз батырманы басқанда жіберіледі", privAuto: "Қосымша өзі жүктейтіндері", privStayL: ["Жоспарыңыз, сақталған сапарлар, белгілер мен баптаулар.", "Төлқұжат күндері мүлде сақталмайды: бетті жапсаңыз, өшеді.", "PDF-ке жазған аты-жөніңіз бен өз фотоңыз да ешқайда жіберілмейді."], privGoL: ["WhatsApp пен Telegram: маршрут, күндер, адам саны, балалардың жасы және жоспар сілтемесі. Соңында қысқа код тұр: қай батырма және қай сілтемемен келгеніңіз. Мәтінді жіберер алдында көресіз.", "Google Maps: карта ашылғанда орын атаулары.", "Сөйлесу кітапшасындағы дыбыс: сөз тіркесі Google Translate-ке жіберіледі."], privAutoL: ["Сайт GitHub Pages-те тұр, валюта бағамы open.er-api.com-нан келеді, сторис қаріптері Google Fonts-тан, кейде фото Wikimedia-дан. Кез келген сайт сияқты, олар құрылғының IP-мекенжайын көреді.", "Telegram ішінде Telegram-ның өз скрипті жүктеледі.", "Қосымшада статистика да, жарнама да жоқ."], privDel: "Бәрін өшіру үшін браузер баптауларынан осы сайттың деректерін өшіріңіз. Сұрақтар бойынша бізге жазыңыз:", setTitle: "Баптаулар", prShow: "«Намаз» бөлімін көрсету", prShowText: "Сапар күндеріне намаз уақыты, құбыла және жақын мешіт. Таңдауыңыз тек осы құрылғыда сақталады.", prHide: "Бөлімді жасыру", prOn: "«Намаз» бөлімі мәзірге қосылды", prOff: "«Намаз» бөлімі жасырылды. Қайта қосу: {where}", tPrayer: "Намаз", sPrefs: "Бюджет, стиль және қарқын",
+    sPace: "Сапар қарқыны", paces: [["calm", "Баяу", "Күніне 2 орын, асықпай"], ["walk", "Орташа", "Күніне 3 орын"], ["active", "Белсенді", "Күніне 4 орын, көбірек көресіз"], ["bolt", "Өте белсенді", "күніне 8 орынға дейін, бір-біріне жақын: сыртынан көріп, суретке түсеміз, музейге кірмейміз"]],
     paceNote: "Келген күні және 3 сағаттан ұзақ жолдан кейін — бір орын кем", adultsLbl: "Ересектер", kidsLbl: "Балалар", kidsSub: "0–17 жас", kidAge: "{n}-баланың жасы", agePick: "Таңдаңыз",
     ageUnder1: "1 жасқа дейін", ageWord: "жас", adultForms: ["ересек", "ересек", "ересек"], kidForms: ["бала", "бала", "бала"], agesWord: "жасы", daysOpen: "Барлық күнді ашу",
     daysClose: "Барлығын жабу", more: "Тағы", skipLink: "Мазмұнға өту", langLbl: "Тіл", menuLbl: "Мәзір", closeLbl: "Жабу", daysLbl: "Сапар ұзақтығы", dayForms: ["күн"],
@@ -6200,8 +6422,8 @@ const T = {
     tiers: [["Бэкпекер", "хостел, уличная еда"], ["Эконом", "недорогой отель"], ["Комфорт", "отель 3 звезды"], ["Премиум", "4 звезды, рестораны"], ["Люкс", "5 звёзд"]],
     styles: [["classic", "Классика", "музеи, дворцы, соборы"], ["modern", "Современное", "стрит-арт, новые районы"], ["mix", "Микс", "всего понемногу"]], tVisa: "Виза",
     visaBanner: "Нужна шенгенская виза? Поможем оформить", visaBannerBtn: "Подробнее", datesHint: "Учтём выходные дни музеев и праздники: закрытые места поставим на другой день.", tTrip: "В поездке",
-    tPrayer: "Намаз", sPrefs: "Бюджет, стиль и темп", rdTitle: "Готовые поездки", rdText: "Нажмите на любую — откроется план по дням. Города и даты потом можно изменить.", rdNote: "Цена примерная, на одного, по выбранному бюджету. Без перелёта из Казахстана и визы.", rdOwn: "Или соберите свою", rdCons: "Консульство", rdOpened: "Готовая поездка открыта. Города и даты можно изменить.", rdKept: "Прежний план — в разделе «Мои поездки».", dayLess: "На день меньше", dayMore: "На день больше", askTitle: "Проверим перед отправкой", askText: "Это увидит менеджер. Не знаете — оставьте как есть, отправить всё равно можно.", askEdit: "Даты и люди", askEditText: "Изменения сразу попадают в план.", askDates: "Даты уже известны?", askExact: "Точные", askAbout: "Примерные", askNone: "Пока не знаю", askPeople: "Кто едет?", askNoPpl: "Ещё не решили", askGo: "Отправить в WhatsApp", askGoTg: "Открыть Telegram", askDone: "Готово", askSee: "Текст сообщения", msgDates: "Даты", msgAbout: "примерно", msgNoDates: "ещё не выбраны", msgNoPpl: "ещё не решили", msgUntil: "Подать на визу: до {d}", msgUrgent: "срочно", msgDocs: "Документы готовы: {a} из {b}", msgCode: "код", waHello: "Здравствуйте! Пишу из приложения Qazir Travel.", visaSoon: "Времени мало: до обычного последнего дня подачи — {n} дн. Напишите нам сегодня.", staleNote: "С тех пор могло измениться — уточните у менеджера.", visaDocsOther: "Едете с детьми, вы на пенсии, учитесь, у вас бизнес или поездку оплачивает другой человек? Нужны другие документы — спросите нас.", brTitle: "На границе: что изменилось", brChecked: "Сверено по этим источникам: {d}.", visaOr: "или", visaEqual: "дней поровну", visaWhyTie: "Дней поровну: {list}. Обычно подать можно в любое из этих консульств — уточним при заявке.", dGone: "{from}: {why}. На ваши даты место закрыто, поэтому убрали его из плана", visaPassBad3: "Дата выдачи ещё не наступила — проверьте её.", saveFail: "В этом телефоне не сохранилось: память заполнена или закрыта. Отправьте ссылку на поездку себе.", tripPast: "Эта поездка закончилась {a}, поэтому мы поставили новые даты: {b}. Проверьте их.", privTitle: "Конфиденциальность", privStay: "Остаётся только на этом устройстве", privGo: "Отправляется, когда вы нажимаете кнопку", privAuto: "Что приложение загружает само", privStayL: ["Ваш план, сохранённые поездки, отметки и настройки.", "Даты паспорта не сохраняются совсем: закроете страницу — исчезнут.", "Имя, которое вы вписали в PDF, и ваше фото для сторис тоже никуда не отправляются."], privGoL: ["WhatsApp и Telegram: маршрут, даты, число людей, возраст детей и ссылка на план. В конце — короткий код: какая кнопка и по какой ссылке вы пришли. Текст вы видите до отправки.", "Google Maps: названия мест, когда открываете карту.", "Звук в разговорнике: фраза уходит в Google Translate."], privAutoL: ["Сайт размещён на GitHub Pages, курс валют приходит с open.er-api.com, шрифты для сторис — с Google Fonts, иногда фото — с Wikimedia. Как любой сайт, они видят IP-адрес устройства.", "Внутри Telegram загружается собственный скрипт Telegram.", "Статистики и рекламы в приложении нет."], privDel: "Чтобы стереть всё, удалите данные этого сайта в настройках браузера. По вопросам напишите нам:", setTitle: "Настройки", prShow: "Показывать раздел «Намаз»", prShowText: "Время намаза в дни поездки, кибла и ближайшая мечеть. Ваш выбор хранится только на этом устройстве.", prHide: "Скрыть раздел", prOn: "Раздел «Намаз» добавлен в меню", prOff: "Раздел «Намаз» скрыт. Включить снова: {where}", sPace: "Темп поездки",
-    paces: [["calm", "Спокойно", "2 места в день, без спешки"], ["walk", "Обычно", "3 места в день"], ["active", "Активно", "4 места в день, успеете больше"]],
+    tPrayer: "Намаз", sPrefs: "Бюджет, стиль и темп", paceNoteFast: "В день прилёта — до 5 мест", fastOut: "снаружи", fastDay: "{n} · около {h} вместе с дорогой · {km} км. Здания смотрим снаружи и фотографируем.", coverLbl: "В этом плане увидите", coverOf: "{c}: {a} из {b} мест", outTitle: "Поездки за город", outText: "Выберите, что добавить, — в плане на это уйдёт один день.", outWay: "дорога в одну сторону около {h}", outFull: "Чтобы добавить ещё, нужно больше дней в этом городе.", outCost: "Дорога и билеты этих поездок в смету не входят.", outPick: "выбрано: {n}", rdTitle: "Готовые поездки", rdText: "Нажмите на любую — откроется план по дням. Города и даты потом можно изменить.", rdNote: "Цена примерная, на одного, по выбранному бюджету. Без перелёта из Казахстана, визы и дороги в поездки за город.", rdOwn: "Или соберите свою", rdCons: "Консульство", rdOpened: "Готовая поездка открыта. Города и даты можно изменить.", rdKept: "Прежний план — в разделе «Мои поездки».", dayLess: "На день меньше", dayMore: "На день больше", askTitle: "Проверим перед отправкой", askText: "Это увидит менеджер. Не знаете — оставьте как есть, отправить всё равно можно.", askEdit: "Даты и люди", askEditText: "Изменения сразу попадают в план.", askDates: "Даты уже известны?", askExact: "Точные", askAbout: "Примерные", askNone: "Пока не знаю", askPeople: "Кто едет?", askNoPpl: "Ещё не решили", askGo: "Отправить в WhatsApp", askGoTg: "Открыть Telegram", askDone: "Готово", askSee: "Текст сообщения", msgDates: "Даты", msgAbout: "примерно", msgNoDates: "ещё не выбраны", msgNoPpl: "ещё не решили", msgUntil: "Подать на визу: до {d}", msgUrgent: "срочно", msgDocs: "Документы готовы: {a} из {b}", msgCode: "код", waHello: "Здравствуйте! Пишу из приложения Qazir Travel.", visaSoon: "Времени мало: до обычного последнего дня подачи — {n} дн. Напишите нам сегодня.", staleNote: "С тех пор могло измениться — уточните у менеджера.", visaDocsOther: "Едете с детьми, вы на пенсии, учитесь, у вас бизнес или поездку оплачивает другой человек? Нужны другие документы — спросите нас.", brTitle: "На границе: что изменилось", brChecked: "Сверено по этим источникам: {d}.", visaOr: "или", visaEqual: "дней поровну", visaWhyTie: "Дней поровну: {list}. Обычно подать можно в любое из этих консульств — уточним при заявке.", dGone: "{from}: {why}. На ваши даты место закрыто, поэтому убрали его из плана", visaPassBad3: "Дата выдачи ещё не наступила — проверьте её.", saveFail: "В этом телефоне не сохранилось: память заполнена или закрыта. Отправьте ссылку на поездку себе.", tripPast: "Эта поездка закончилась {a}, поэтому мы поставили новые даты: {b}. Проверьте их.", privTitle: "Конфиденциальность", privStay: "Остаётся только на этом устройстве", privGo: "Отправляется, когда вы нажимаете кнопку", privAuto: "Что приложение загружает само", privStayL: ["Ваш план, сохранённые поездки, отметки и настройки.", "Даты паспорта не сохраняются совсем: закроете страницу — исчезнут.", "Имя, которое вы вписали в PDF, и ваше фото для сторис тоже никуда не отправляются."], privGoL: ["WhatsApp и Telegram: маршрут, даты, число людей, возраст детей и ссылка на план. В конце — короткий код: какая кнопка и по какой ссылке вы пришли. Текст вы видите до отправки.", "Google Maps: названия мест, когда открываете карту.", "Звук в разговорнике: фраза уходит в Google Translate."], privAutoL: ["Сайт размещён на GitHub Pages, курс валют приходит с open.er-api.com, шрифты для сторис — с Google Fonts, иногда фото — с Wikimedia. Как любой сайт, они видят IP-адрес устройства.", "Внутри Telegram загружается собственный скрипт Telegram.", "Статистики и рекламы в приложении нет."], privDel: "Чтобы стереть всё, удалите данные этого сайта в настройках браузера. По вопросам напишите нам:", setTitle: "Настройки", prShow: "Показывать раздел «Намаз»", prShowText: "Время намаза в дни поездки, кибла и ближайшая мечеть. Ваш выбор хранится только на этом устройстве.", prHide: "Скрыть раздел", prOn: "Раздел «Намаз» добавлен в меню", prOff: "Раздел «Намаз» скрыт. Включить снова: {where}", sPace: "Темп поездки",
+    paces: [["calm", "Спокойно", "2 места в день, без спешки"], ["walk", "Обычно", "3 места в день"], ["active", "Активно", "4 места в день, успеете больше"], ["bolt", "Очень активно", "до 8 мест в день рядом друг с другом: смотрим снаружи и фотографируем, без музеев"]],
     paceNote: "В день прилёта и после переезда дольше 3 часов — на одно место меньше", adultsLbl: "Взрослые", kidsLbl: "Дети", kidsSub: "0–17 лет", kidAge: "Возраст {n}-го ребёнка",
     agePick: "Выберите", ageUnder1: "до 1 года", ageWord: "", adultForms: ["взрослый", "взрослых", "взрослых"], kidForms: ["ребёнок", "ребёнка", "детей"], agesWord: "возраст",
     daysOpen: "Открыть все дни", daysClose: "Свернуть все", more: "Ещё", skipLink: "Перейти к содержанию", langLbl: "Язык", menuLbl: "Меню", closeLbl: "Закрыть", daysLbl: "Сколько дней",
@@ -6348,8 +6570,8 @@ const T = {
     tiers: [["Backpacker", "hostel, street food"], ["Budget", "cheap hotel"], ["Comfort", "3-star hotel"], ["Premium", "4 stars, restaurants"], ["Luxury", "5 stars"]],
     styles: [["classic", "Classic", "museums, palaces, churches"], ["modern", "Modern", "street art, new districts"], ["mix", "Mix", "a bit of everything"]], tVisa: "Visa",
     visaBanner: "Need a Schengen visa? We can help", visaBannerBtn: "Learn more", datesHint: "We take museum closing days and public holidays into account and move closed places to another day.",
-    tTrip: "On the trip", rdTitle: "Ready-made trips", rdText: "Tap any trip to open its day-by-day plan. You can change the cities and dates later.", rdNote: "Approximate price per person for your chosen budget. Flights from Kazakhstan and the visa are not included.", rdOwn: "Or build your own", rdCons: "Consulate", rdOpened: "Ready-made trip opened. You can change the cities and dates.", rdKept: "Your previous plan is in “My trips”.", dayLess: "One day less", dayMore: "One day more", askTitle: "A quick check before sending", askText: "This is what the manager will see. Not sure? Leave it as it is, you can still send.", askEdit: "Dates and people", askEditText: "Changes go straight into your plan.", askDates: "Do you know your dates?", askExact: "Exact", askAbout: "Roughly", askNone: "Not yet", askPeople: "Who is going?", askNoPpl: "Not decided yet", askGo: "Send on WhatsApp", askGoTg: "Open Telegram", askDone: "Done", askSee: "Message text", msgDates: "Dates", msgAbout: "approximate", msgNoDates: "not chosen yet", msgNoPpl: "not decided yet", msgUntil: "Apply for the visa by {d}", msgUrgent: "urgent", msgDocs: "Documents ready: {a} of {b}", msgCode: "code", waHello: "Hello! I am writing from the Qazir Travel app.", visaSoon: "Time is short: {n} days left until the usual last day to apply. Message us today.", staleNote: "This may have changed since — please check with the manager.", visaDocsOther: "Travelling with children, retired, studying, running a business, or is someone else paying? You need other papers — ask us.", brTitle: "At the border: what changed", brChecked: "Checked against these sources: {d}.", visaOr: "or", visaEqual: "equal days", visaWhyTie: "Equal days: {list}. You can usually apply to any of these consulates — we confirm it with you.", dGone: "{from}: {why}. It is closed on your dates, so we left it out of the plan", visaPassBad3: "The issue date is in the future — please check it.", saveFail: "Not saved on this phone: storage is full or blocked. Send yourself the trip link instead.", tripPast: "This trip ended on {a}, so we set new dates: {b}. Please check them.", privTitle: "Privacy", privStay: "Stays on this device only", privGo: "Sent when you press a button", privAuto: "What the app loads by itself", privStayL: ["Your plan, saved trips, ticks and settings.", "Passport dates are never saved: close the page and they are gone.", "The name you type for the PDF and your own Story photo are not sent anywhere either."], privGoL: ["WhatsApp and Telegram: route, dates, number of people, children's ages and the plan link. It ends with a short code: which button, and which link brought you here. You see the text before you send it.", "Google Maps: place names when you open a map.", "Phrasebook sound: the phrase goes to Google Translate."], privAutoL: ["The site is hosted on GitHub Pages, exchange rates come from open.er-api.com, Story fonts from Google Fonts and sometimes a photo from Wikimedia. Like any website, they see the device's IP address.", "Inside Telegram, Telegram's own script is loaded.", "The app has no analytics and no ads."], privDel: "To erase everything, delete this site's data in your browser settings. For questions, write to us:", setTitle: "Settings", prShow: "Show the Prayer section", prShowText: "Prayer times for your trip days, the qibla and the nearest mosque. Your choice is stored on this device only.", prHide: "Hide this section", prOn: "The Prayer section is now in the menu", prOff: "The Prayer section is hidden. Turn it back on in: {where}", tPrayer: "Prayer", sPrefs: "Budget, style and pace", sPace: "Pace",
-    paces: [["calm", "Relaxed", "2 places a day, no rush"], ["walk", "Standard", "3 places a day"], ["active", "Active", "4 places a day, see more"]],
+    tTrip: "On the trip", paceNoteFast: "Up to 5 places on arrival day", fastOut: "from outside", fastDay: "{n} · about {h} including getting around · {km} km. Buildings are seen from outside, with photo stops.", coverLbl: "This plan covers", coverOf: "{c}: {a} of {b} places", outTitle: "Day trips out of town", outText: "Choose what to add — each one takes a day of your plan.", outWay: "about {h} each way", outFull: "To add another, you need more days in this city.", outCost: "Transport and tickets for these trips are not in the estimate.", outPick: "selected: {n}", rdTitle: "Ready-made trips", rdText: "Tap any trip to open its day-by-day plan. You can change the cities and dates later.", rdNote: "Approximate price per person for your chosen budget. Flights from Kazakhstan, the visa and transport for day trips are not included.", rdOwn: "Or build your own", rdCons: "Consulate", rdOpened: "Ready-made trip opened. You can change the cities and dates.", rdKept: "Your previous plan is in “My trips”.", dayLess: "One day less", dayMore: "One day more", askTitle: "A quick check before sending", askText: "This is what the manager will see. Not sure? Leave it as it is, you can still send.", askEdit: "Dates and people", askEditText: "Changes go straight into your plan.", askDates: "Do you know your dates?", askExact: "Exact", askAbout: "Roughly", askNone: "Not yet", askPeople: "Who is going?", askNoPpl: "Not decided yet", askGo: "Send on WhatsApp", askGoTg: "Open Telegram", askDone: "Done", askSee: "Message text", msgDates: "Dates", msgAbout: "approximate", msgNoDates: "not chosen yet", msgNoPpl: "not decided yet", msgUntil: "Apply for the visa by {d}", msgUrgent: "urgent", msgDocs: "Documents ready: {a} of {b}", msgCode: "code", waHello: "Hello! I am writing from the Qazir Travel app.", visaSoon: "Time is short: {n} days left until the usual last day to apply. Message us today.", staleNote: "This may have changed since — please check with the manager.", visaDocsOther: "Travelling with children, retired, studying, running a business, or is someone else paying? You need other papers — ask us.", brTitle: "At the border: what changed", brChecked: "Checked against these sources: {d}.", visaOr: "or", visaEqual: "equal days", visaWhyTie: "Equal days: {list}. You can usually apply to any of these consulates — we confirm it with you.", dGone: "{from}: {why}. It is closed on your dates, so we left it out of the plan", visaPassBad3: "The issue date is in the future — please check it.", saveFail: "Not saved on this phone: storage is full or blocked. Send yourself the trip link instead.", tripPast: "This trip ended on {a}, so we set new dates: {b}. Please check them.", privTitle: "Privacy", privStay: "Stays on this device only", privGo: "Sent when you press a button", privAuto: "What the app loads by itself", privStayL: ["Your plan, saved trips, ticks and settings.", "Passport dates are never saved: close the page and they are gone.", "The name you type for the PDF and your own Story photo are not sent anywhere either."], privGoL: ["WhatsApp and Telegram: route, dates, number of people, children's ages and the plan link. It ends with a short code: which button, and which link brought you here. You see the text before you send it.", "Google Maps: place names when you open a map.", "Phrasebook sound: the phrase goes to Google Translate."], privAutoL: ["The site is hosted on GitHub Pages, exchange rates come from open.er-api.com, Story fonts from Google Fonts and sometimes a photo from Wikimedia. Like any website, they see the device's IP address.", "Inside Telegram, Telegram's own script is loaded.", "The app has no analytics and no ads."], privDel: "To erase everything, delete this site's data in your browser settings. For questions, write to us:", setTitle: "Settings", prShow: "Show the Prayer section", prShowText: "Prayer times for your trip days, the qibla and the nearest mosque. Your choice is stored on this device only.", prHide: "Hide this section", prOn: "The Prayer section is now in the menu", prOff: "The Prayer section is hidden. Turn it back on in: {where}", tPrayer: "Prayer", sPrefs: "Budget, style and pace", sPace: "Pace",
+    paces: [["calm", "Relaxed", "2 places a day, no rush"], ["walk", "Standard", "3 places a day"], ["active", "Active", "4 places a day, see more"], ["bolt", "Very active", "up to 8 places a day, close together: seen from outside with photo stops, no museums"]],
     paceNote: "On arrival day and after a transfer longer than 3 hours, one place fewer", adultsLbl: "Adults", kidsLbl: "Children", kidsSub: "ages 0–17", kidAge: "Child {n}: age", agePick: "Select",
     ageUnder1: "under 1", ageWord: "", adultForms: ["adult", "adults"], kidForms: ["child", "children"], agesWord: "ages", daysOpen: "Expand all days", daysClose: "Collapse all", more: "More",
     skipLink: "Skip to content", langLbl: "Language", menuLbl: "Menu", closeLbl: "Close", daysLbl: "How many days", dayForms: ["day", "days"], sumTitle: "Your route",
@@ -6491,6 +6713,8 @@ const STYLE_IDS = ["classic", "modern", "mix"];
 const CITY_EN = Object.fromEntries(Object.entries(CITIES).map(([id, c]) => [id, c.name.en]));
 // Более точные запросы для Google Maps там, где название статьи Wikipedia слишком общее
 const MAPQ = {
+  "Mont-Saint-Michel": "Abbaye du Mont-Saint-Michel", "Étretat": "Falaises d'Étretat", "Disneyland Paris": "Disneyland Paris", "Hallstatt": "Hallstatt, Austria", "Pompeii": "Parco Archeologico di Pompei", "Cinque Terre": "Cinque Terre, Italy",
+  "Český Krumlov": "Český Krumlov Castle", "Giethoorn": "Giethoorn, Netherlands", "Porta Sempione": "Arco della Pace, Milan", "Il Porcellino": "Fontana del Porcellino, Florence", "Life Electric": "Life Electric, Como",
   "Harder Kulm": "Harder Kulm, Interlaken", "Grindelwald First": "First Cliff Walk, Grindelwald", "Jungfraujoch": "Jungfraujoch Top of Europe", "Schilthorn": "Schilthorn Piz Gloria",
   "Lauterbrunnen Valley": "Stechelberg, Lauterbrunnen", "Mürren": "Mürren, Switzerland", "Wengen": "Wengen, Switzerland", "Gimmelwald": "Gimmelwald, Switzerland", "Männlichen": "Männlichen, Wengen",
   "Petřín": "Petřín Lookout Tower, Prague", "Kutná Hora": "Sedlec Ossuary, Kutná Hora", "Karlštejn": "Karlštejn Castle", "Szentendre": "Szentendre, Hungary",
@@ -6535,7 +6759,8 @@ const isCity = (id) => typeof id === "string" && Object.prototype.hasOwnProperty
 const uniqCities = (list) => [...new Set((Array.isArray(list) ? list : []).filter(isCity))];
 const MAX_PEOPLE = 10, MAX_TRIPS = 10;
 const saved = asObj(store.get("plan", {}));
-const PACES = [2, 3, 4];
+const PACES = [2, 3, 4, FAST];
+const cleanOuts = (list) => (Array.isArray(list) ? list : []).filter((w, i, a) => typeof w === "string" && Object.prototype.hasOwnProperty.call(OUT_CODE, w) && a.indexOf(w) === i);
 const savedPeople = Number.isInteger(saved.people) ? Math.min(MAX_PEOPLE, Math.max(1, saved.people)) : 1;
 const savedDays = dayOk(saved.days) ? saved.days : 7;
 // дети: не больше 6 и меньше общего числа людей (хотя бы один взрослый); возраст — целое 0–17 или null
@@ -6555,6 +6780,7 @@ const S = {
   people: savedPeople,                                             // всего людей (взрослые + дети)
   kids: cleanKids(saved.kids, savedPeople),                        // возраст каждого ребёнка (0–17) или null, пока не выбрали
   pace: oneOf(saved.pace, PACES, 3),                               // мест в день: 2 спокойно / 3 обычно / 4 активно
+  outs: cleanOuts(saved.outs),                                     // поездки за город, которые клиент выбрал сам (ключи из CITIES[…].trips)
   cur: oneOf(store.get("cur", "KZT"), ["KZT", "EUR", "USD"], "KZT"), // валюта итога
   trips: cleanTrips(store.get("trips", [])),                       // «Мои поездки»: только в этом телефоне
   start: liveStart(saved.start, savedDays),
@@ -6566,6 +6792,7 @@ const S = {
   visited: asFlags(store.get("visited", {})),                      // «уже были»: ключ "город|место" → true
   showPast: false, showVisited: false,                             // прошедшие дни и посещённые места скрыты, пока не открыть
   prayer: store.get("prayer", false) === true,                     // раздел «Намаз»: по умолчанию скрыт, включает сам клиент
+  outOpen: false,                                                  // карточка «Поездки за город» раскрыта
   phLang: "de", eatTab: {}, checks: asFlags(store.get("checks", {})),
   rate: null, route: null, guideCity: "all", guideQuery: "",
   st: null, // открытый редактор сторис
@@ -6576,7 +6803,7 @@ function cleanSrc(v) { return /^[a-z0-9]{1,4}$/i.test(String(v)) ? String(v).toU
 function cleanTrips(list) {
   return (Array.isArray(list) ? list : []).filter((x) => x && typeof x.code === "string").slice(0, MAX_TRIPS);
 }
-const savePlan = () => store.set("plan", {tier: S.tier, style: S.style, cities: S.cities, startCity: S.startCity, endCity: S.endCity, autoEnd: S.autoEnd, days: S.days, people: S.people, kids: S.kids, pace: S.pace, start: S.start, manual: S.manual, known: S.known});
+const savePlan = () => store.set("plan", {tier: S.tier, style: S.style, cities: S.cities, startCity: S.startCity, endCity: S.endCity, autoEnd: S.autoEnd, days: S.days, people: S.people, kids: S.kids, pace: S.pace, outs: S.outs, start: S.start, manual: S.manual, known: S.known});
 function nextAvailableDays(required) { return DAY_OPTIONS.find((d) => d >= required) || DAY_OPTIONS[DAY_OPTIONS.length - 1]; }
 if (S.cities.length > S.days) { S.days = nextAvailableDays(S.cities.length); savePlan(); }
 
@@ -6672,7 +6899,7 @@ function imgTag(key, alt, size, attrs) {
   const p = PHOTOS[key], pos = p && p.f ? ` style="object-position:${p.f}"` : "";
   return `<img src="${THUMB(key) || (p ? BLANK : NO_PHOTO)}" alt="${esc(alt)}" decoding="async"${p ? ` data-key="${esc(key)}" data-sz="${size}"` : ""}${pos}${attrs || ""}>`;
 }
-const MID_KEYS = new Set(Object.values(CITIES).flatMap((c) => [c.photoKey, ...c.spots.filter((s) => s.storyId).map((s) => s.w)])); // у них есть средний кадр photos/m/ (тот же список в tools/fetch_photos.py)
+const MID_KEYS = new Set(Object.values(CITIES).flatMap((c) => [c.photoKey, ...c.spots.filter((s) => s.storyId).map((s) => s.w)]).concat(Object.values(READY).map((r) => r.ph))); // у них есть средний кадр photos/m/ (тот же список в tools/fetch_photos.py)
 const photoSources = (key, size) => {
   const own = "photos/" + photoSlug(key) + ".webp", mid = "photos/m/" + photoSlug(key) + ".webp";
   return (size === "l" ? [own, wmUrl(key, 1280)] : MID_KEYS.has(key) ? [mid, own, wmUrl(key, 960)] : [own, wmUrl(key, 960)]).filter(Boolean);
@@ -6816,28 +7043,84 @@ function currentRoute() {
 
 /* ---------- План по дням внутри города ---------- */
 const isDayLong = (s) => s.h >= 5;
-function buildCityDays(cityId, nDays) {
+const isFast = () => S.pace === FAST;
+// в «Очень активно» эти места смотрят снаружи: выходные и билеты музея ни при чём
+const QUICK = new Set([...Object.values(CITIES).flatMap((c) => c.spots.map((x) => x.w)).filter((w) => !FAST_FULL.has(w)), ...Object.values(STOPS).flat().map((x) => x.w)]);
+const isOutside = (w) => isFast() && QUICK.has(w);
+const styleOk = (x) => (S.style === "classic" ? x.tag !== "m" : S.style === "modern" ? x.tag !== "c" : true);
+// часы между двумя точками: до 1,8 км пешком, дальше — метро или трамвай с ожиданием
+const hopKm = (a, b) => km(a.ll, b.ll) * 1.3;
+const hop = (a, b) => { const d = hopKm(a, b); return d <= 1.8 ? d / 4.5 : 0.3 + d / 20; };
+const pathCost = (g, f) => g.reduce((x, p, i) => (i ? x + f(g[i - 1], p) : 0), 0);
+function shortPath(g) { // порядок обхода: ближайший сосед из каждой точки, потом распутываем петли
+  let best = g, bc = pathCost(g, hop);
+  g.forEach((first) => {
+    const left = g.filter((x) => x !== first), p = [first];
+    while (left.length) { const l = p[p.length - 1]; let k = 0; left.forEach((x, i) => { if (hop(l, x) < hop(l, left[k])) k = i; }); p.push(left.splice(k, 1)[0]); }
+    for (let again = true; again;) { again = false; for (let i = 0; i < p.length - 1; i++) for (let j = i + 1; j < p.length; j++) { const r = [...p.slice(0, i), ...p.slice(i, j + 1).reverse(), ...p.slice(j + 1)]; if (pathCost(r, hop) < pathCost(p, hop) - 1e-9) { p.splice(0, p.length, ...r); again = true; } } }
+    const c = pathCost(p, hop); if (c < bc - 1e-9) { best = p; bc = c; }
+  });
+  return best;
+}
+const fastPool = (cityId) => [
+  ...CITIES[cityId].spots.filter((x) => !FAST_SKIP.has(x.w)).map((x, i) => (FAST_FULL.has(x.w) ? {...x, v: 3} : {...x, v: i < 5 ? 6 : i < 8 ? 3 : 2, h: FAST_H[x.w] || (x.tag === "c" ? 0.3 : clamp(x.h * 0.35, 0.3, 1)), p: undefined, note: undefined, out: true})),
+  ...(STOPS[cityId] || []).map((x, i) => ({...x, v: i < 5 ? 3 : 1.5, out: true}))]; // v — важность: первые в списке города идут в план раньше
+/* День «Очень активно»: пробуем начать с каждого места, добираем ближайшие, пока хватает дня (8 часов с дорогой, в день прилёта 4,5),
+   и берём день, где важных мест больше, а дороги меньше. */
+function fastDays(cityId, n, light) {
+  let left = fastPool(cityId).filter(styleOk); const days = [], crumbs = [];
+  // мест хватает на все дни — сначала собираем полные дни, чтобы короткий день прилёта не разрывал соседние места
+  const lightLast = light && n > 1 && left.length >= n * FAST - 3 && !left.some(isDayLong);
+  while (left.length && days.length < n) {
+    const first = light && days.length === (lightLast ? n - 1 : 0), cap = first ? 5 : FAST, budget = first ? 4.5 : 8; let best = null, bs = -1e9;
+    const fit = left.filter((x) => x.h <= budget); (fit.length ? fit : left).forEach((seed) => {
+      const g = [seed]; let time = seed.h;
+      while (g.length < cap && !isDayLong(seed)) {
+        let pick = null, pc = 1e9, pt = 0;
+        left.forEach((x) => { if (g.includes(x) || isDayLong(x)) return; const d = Math.min(...g.map((y) => hop(x, y))); if (first && d > 0.5) return; const c = d - x.v * (first ? 0.03 : 0.07); if (time + d + x.h <= budget && c < pc) { pick = x; pc = c; pt = d + x.h; } });
+        if (!pick) break; g.push(pick); time += pt;
+      }
+      const p = shortPath(g), score = p.reduce((a, x) => a + x.v + (first ? 3 : 0), 0) - (first ? 9 : 4) * pathCost(p, hop) + (isDayLong(seed) ? 9 : 0); if (score > bs) { best = p; bs = score; }
+    });
+    while (best.length > 1 && best.reduce((a, x) => a + x.h, 0) + pathCost(best, hop) > budget + 0.25) best = shortPath(best.slice(0, -1));
+    left = left.filter((x) => !best.includes(x));
+    // два-три далёких места на полчаса — не день: такие оставляем напоследок, после поездок за город
+    if (days.length && !first && best.reduce((a, x) => a + x.h, 0) + pathCost(best, hop) < 2.5) crumbs.push({spots: best}); else days.push({spots: best});
+  }
+  if (lightLast && days.length === n) days.unshift(days.pop());
+  return {days, crumbs};
+}
+// поездки за город между днями в городе: первый день всегда в городе, последний — по возможности тоже
+function mixTrips(city, trips) {
+  const gaps = Math.max(1, city.length - 1), out = []; let k = 0;
+  city.forEach((d, i) => { out.push(d); if (i < gaps) { const m = Math.floor(trips.length / gaps) + (i < trips.length % gaps ? 1 : 0); for (let j = 0; j < m; j++) out.push({trip: trips[k++]}); } });
+  return out;
+}
+const FAR_WAY = 3; // часа в одну сторону: такую поездку сами не ставим, только если клиент её выбрал
+const chosenOuts = (cityId, nDays) => CITIES[cityId].trips.filter((x) => S.outs.includes(x.w)).slice(0, Math.max(0, nDays - 1));
+function buildCityDays(cityId, nDays, light) {
   const c = CITIES[cityId];
   nDays = Math.max(1, nDays || 1);
-  const pool = c.spots.filter((s) => (S.style === "classic" ? s.tag !== "m" : S.style === "modern" ? s.tag !== "c" : true));
-  const P = S.pace || 3; // мест в день (темп поездки)
-  // место на 5 часов и больше занимает весь день: рядом с ним ничего не ставим
-  const left = []; let room = nDays * P;
-  pool.forEach((s) => { const n = isDayLong(s) ? P : 1; if (n <= room) { left.push(s); room -= n; } });
-  const days = [];
-  while (left.length && days.length < nDays) {
-    const group = [left.shift()];
-    while (group.length < P && !isDayLong(group[0])) { // ближайшая к последней точке
-      const last = group[group.length - 1]; let best = -1;
-      left.forEach((s, i) => { if (!isDayLong(s) && (best < 0 || km(s.ll, last.ll) < km(left[best].ll, last.ll))) best = i; });
-      if (best < 0) break;
-      group.push(left.splice(best, 1)[0]);
+  const want = chosenOuts(cityId, nDays), n = nDays - want.length, trips = c.trips.filter((x) => !want.includes(x) && !(x.way >= FAR_WAY));
+  const days = []; let crumbs = [];
+  if (isFast()) { const f = fastDays(cityId, n, light); days.push(...f.days); crumbs = f.crumbs; } else {
+    const P = S.pace || 3; // мест в день (темп поездки)
+    // место на 5 часов и больше занимает весь день: рядом с ним ничего не ставим
+    const left = []; let room = n * P;
+    c.spots.filter(styleOk).forEach((s) => { const k = isDayLong(s) ? P : 1; if (k <= room) { left.push(s); room -= k; } });
+    while (left.length && days.length < n) {
+      const group = [left.shift()];
+      while (group.length < P && !isDayLong(group[0])) { // ближайшая к последней точке
+        const last = group[group.length - 1]; let best = -1;
+        left.forEach((s, i) => { if (!isDayLong(s) && (best < 0 || km(s.ll, last.ll) < km(left[best].ll, last.ll))) best = i; });
+        if (best < 0) break;
+        group.push(left.splice(best, 1)[0]);
+      }
+      days.push({spots: group});
     }
-    days.push({spots: group});
   }
-  const trips = c.trips.slice();
-  while (days.length < nDays) days.push(trips.length ? {trip: trips.shift()} : {free: true});
-  return days;
+  while (days.length < n) days.push(trips.length ? {trip: trips.shift()} : crumbs.length ? crumbs.shift() : {free: true});
+  return want.length ? mixTrips(days, want) : days;
 }
 function routeUrl(cityId, spots) {
   const q = spots.map((s) => mapQ(s.w, cityId));
@@ -6853,7 +7136,7 @@ function calc(route, per) {
   route.order.forEach((id, i) => {
     const c = CITIES[id], d = per[i], k = S.tier, cur = c.currency || "EUR";
     const add = (key, r) => { parts[key][0] += toEur(r[0], cur) * d; parts[key][1] += toEur(r[1], cur) * d; };
-    add("stay", c.stay[k]); add("food", c.food[k]); add("local", c.day); add("act", (c.activity || ACT)[k]);
+    add("stay", c.stay[k]); add("food", c.food[k]); add("local", c.day); add("act", isFast() ? [0, (c.activity || ACT)[k][1]] : (c.activity || ACT)[k]);
   });
   const base = Object.values(parts).reduce((a, r) => [a[0] + r[0], a[1] + r[1]], [0, 0]);
   const travel = route.fare;                       // дорога между городами, всего (не «в день»)
@@ -6983,8 +7266,8 @@ function renderReady() {
   if (box.dataset.lang !== S.lang) {
     box.dataset.lang = S.lang;
     box.innerHTML = Object.entries(READY).map(([id, r]) => {
-      const {route, cons} = readyPlan(id), one = r.cities.length === 1;
-      const what = one ? CITIES[r.cities[0]].spots.slice(0, 3).map((x) => L(x.n)).join(", ") : route.order.map(cityName).join(" → ");
+      const {route, cons} = readyPlan(id), one = r.cities.length === 1, trip = (w) => L(CITIES[r.cities[0]].trips.find((x) => x.w === w).n).replace(/ \(.*/, "");
+      const what = r.outs ? [cityName(r.cities[0]), ...r.outs.map(trip)].join(" + ") : one ? CITIES[r.cities[0]].spots.slice(0, 3).map((x) => L(x.n)).join(", ") : route.order.map(cityName).join(" → ");
       return `<button type="button" class="rd" data-ready="${id}"><span class="rd-ph">${imgTag(r.ph, "", "m")}<span class="rd-d">${daysText(r.days)}</span></span>
         <span class="rd-b"><b class="rd-t">${esc(L(r.t))}</b><span class="rd-c">${esc(what)}</span><span class="rd-v">${flag(cons.cc)}${t("rdCons")}: ${esc(L(cons.country))}</span><span class="rd-p"></span></span></button>`;
     }).join("");
@@ -6994,10 +7277,10 @@ function renderReady() {
 /* Открыть готовую поездку: меняем только города и дни. Бюджет, стиль, темп, люди и дата, которую клиент выбрал сам, остаются его.
    Свой план перед этим кладём в «Мои поездки»; нетронутую готовую поездку не кладём — она и так на первом экране. Вернёт true, если план сохранили. */
 const sameCities = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
-const isReadyPlan = () => !S.manual && !S.startCity && !S.endCity && Object.values(READY).some((r) => r.days === S.days && sameCities(r.cities, S.cities));
+const isReadyPlan = () => !S.manual && !S.startCity && !S.endCity && Object.values(READY).some((r) => r.days === S.days && sameCities(r.cities, S.cities) && sameCities((r.outs || []).slice().sort(), S.outs.slice().sort()));
 function openReady(id, iso) {
   const r = READY[id], kept = S.cities.length > 0 && !isReadyPlan() && keepPrevTrip("");
-  Object.assign(S, {cities: r.cities.slice(), days: r.days, startCity: null, endCity: null, autoEnd: true, manual: false, shift: null, openDays: null});
+  Object.assign(S, {cities: r.cities.slice(), days: r.days, outs: (r.outs || []).slice(), startCity: null, endCity: null, autoEnd: true, manual: false, shift: null, openDays: null});
   if (iso && isISODate(iso) && iso > todayISO()) { S.start = iso; S.known.d = 0; }
   else if (S.start <= todayISO()) { S.start = defaultStart(); S.known.d = 0; }
   savePlan(); return kept;
@@ -7030,7 +7313,7 @@ function renderPlanner() {
   $("#styles").innerHTML = t("styles").map(([ic, name], i) => optBtn(S.style === STYLE_IDS[i], `data-style="${STYLE_IDS[i]}"`, ic, name)).join("");
   $("#styleSub").textContent = t("styles")[STYLE_IDS.indexOf(S.style)][2];
   $("#pace").innerHTML = t("paces").map(([ic, name], i) => optBtn(S.pace === PACES[i], `data-pace="${PACES[i]}"`, ic, name)).join("");
-  $("#paceSub").textContent = t("paces")[PACES.indexOf(S.pace)][2] + ". " + t("paceNote") + ".";
+  $("#paceSub").textContent = t("paces")[PACES.indexOf(S.pace)][2] + ". " + t(isFast() ? "paceNoteFast" : "paceNote") + ".";
   // старт / финиш
   const multi = S.cities.length >= 2;
   $("#citiesHint").textContent = t(S.manual ? "s2hintM" : "s2hint");
@@ -7137,15 +7420,18 @@ const usedPhotos = new Set();
 const extLink = (url, label, cls) => `<a${cls ? ` class="${cls}"` : ""} href="${esc(url)}" target="_blank" rel="noopener" data-ext>${label}</a>`;
 const srcLink = (url) => extLink(url, esc(hostOf(url)));
 // место в плане: свёрнуто — фото, название, цена, время и предупреждения; нажали — история, факт и кнопки
+// «~2 ч», а в быстрых днях — минуты: «снаружи · ~20 мин»
+const spotTime = (s) => (s.out ? `~${fmtHours(Math.max(2, Math.round(s.h * 12)) / 12)}` : `~${num(s.h)} ${t("hours")}`);
+const wayText = (x) => tf("outWay", {h: fmtHours(x.way).replace(/ /g, "\u00a0")});
 function spotRow(s, cityId, date) {
   usedPhotos.add(s.w);
   const hasStory = !!s.history, vk = cityId + "|" + s.w, seen = S.visited[vk], shut = date ? closureOn(s.w, date) : null;
   return `<details class="spot-item">
     <summary class="spot-main">
-      <span class="pic">${imgTag(s.w, L(s.n), "s")}</span>
+      <span class="pic">${PHOTOS[s.w] ? imgTag(s.w, L(s.n), "s") : `<span class="no-ph">${icon("camera")}</span>`}</span>
       <span>
         <span class="nm">${esc(L(s.n))}</span>
-        ${s.p === undefined && !s.h ? "" : `<span class="meta">${s.p === undefined ? "" : priceTag(s, cityId)}${s.h ? `<span>~${num(s.h)} ${t("hours")}</span>` : ""}</span>`}
+        ${s.p === undefined && !s.h && !s.way ? "" : `<span class="meta">${s.out ? `<span>${t("fastOut")}</span>` : s.p === undefined ? "" : priceTag(s, cityId)}${s.h ? `<span>${spotTime(s)}</span>` : ""}${s.way ? `<span>${wayText(s)}</span>` : ""}</span>`}
         ${s.note ? `<span class="nt">${esc(L(s.note))}</span>` : ""}
         ${shut ? `<span class="spot-flag ${shut.level}">${icon(DL_ICON[shut.level])}<span>${esc(shut.text)}</span></span>` : ""}
       </span>
@@ -7154,6 +7440,7 @@ function spotRow(s, cityId, date) {
     <div class="spot-more">
       ${hasStory ? `<div class="sb"><p>${esc(L(s.history))}</p><div class="fx">${icon("idea")}<div>${esc(L(s.fact))}</div></div>${s.tip ? `<div class="tp">${icon("tip")}<div>${esc(L(s.tip))}</div></div>` : ""}
         <p class="credit">${extLink(photoPage(s.w), photoCredit(s.w))}&nbsp;· ${srcLink(s.source)}</p></div>` : ""}
+      ${s.way && s.src ? `<p class="credit">${srcLink(s.src)}</p>` : ""}
       ${shut && shut.src ? `<p class="credit">${esc(shut.text)}&nbsp;· ${srcLink(shut.src)}</p>` : ""}
       <div class="spot-quick-bar">
         ${extLink(mapsSearch(mapQ(s.w, cityId)), icon("pin") + t("openMap"), "pill-btn")}
@@ -7237,6 +7524,7 @@ function renderResult() {
   renderMoney(); renderRouteCard(route, per); renderDays();
   const vc = visaResultHTML(); $("#visaCard").innerHTML = vc; $("#visaCard").classList.toggle("hidden", !vc);
   $("#datesCard").innerHTML = datesCardHTML(plan);
+  const oc = outCardHTML(); $("#outCard").innerHTML = oc; $("#outCard").classList.toggle("hidden", !oc);
   $("#weatherCard").innerHTML = weatherCardHTML(plan, route);
   renderShareCard();
   $("#guides").innerHTML = route.order.map((id, i) => cityGuideHTML(id, i === 0)).join("");
@@ -7254,6 +7542,20 @@ function renderMoney() {
     (unpriced ? `<p class="note">${tf("ticketsUnpriced", {n: unpriced, p: plural(unpriced, t("paidForms"))})}</p>` : "");
 }
 // план по дням: прошедшие дни и посещённые места скрыты, пока не открыть
+const fastDayHTML = (g) => `<p class="fast-sum">${icon("bolt")}<span>${tf("fastDay", {n: `${g.length} ${plural(g.length, t("placeForms"))}`, h: fmtHours(Math.round((g.reduce((a, x) => a + x.h, 0) + pathCost(g, hop)) * 2) / 2), km: Math.max(1, Math.round(pathCost(g, hopKm)))})}</span></p>`;
+// «Вена: 18 из 27 мест» — сколько мест из списка приложения попало в план
+function coverHTML() {
+  const {route, plan} = S;
+  return `<p class="cover">${icon("pin")}<span>${t("coverLbl")}: ${route.order.map((id) => { const all = isFast() ? fastPool(id) : CITIES[id].spots, seen = new Set(plan.days.filter((x) => x.cityId === id).flatMap((x) => (x.day.spots || []).map((y) => y.w))); return `<span class="nw">${tf("coverOf", {c: esc(cityName(id)), a: seen.size, b: all.length})}</span>`; }).join(" · ")}</span></p>`;
+}
+// «Поездки за город»: клиент сам выбирает, что добавить; на каждую уходит день в этом городе
+function outCardHTML() {
+  const {route, per} = S, list = route.order.map((id, i) => ({id, n: per[i], trips: CITIES[id].trips, on: chosenOuts(id, per[i])})).filter((x) => x.trips.length); if (!list.length) return "";
+  const picked = list.reduce((a, x) => a + x.on.length, 0), names = list.flatMap((x) => x.trips.map((y) => L(y.n).replace(/[:(].*/, "").trim()));
+  return `<details ${S.outOpen ? "open" : ""}><summary><h2 class="h3">${icon("bus")}${t("outTitle")}</h2><span class="out-pre">${picked ? tf("outPick", {n: picked}) : esc(names.join(", "))}</span>${icon("down", "chev")}</summary>
+    <p class="small">${t("outText")}</p>${list.map((x) => { const full = x.on.length >= x.n - 1; return `${list.length > 1 ? `<h3>${esc(cityName(x.id))}</h3>` : ""}${x.trips.map((y) => { const on = x.on.includes(y); return `<button type="button" class="out" data-out="${esc(y.w)}" aria-pressed="${on}" ${!on && full ? "disabled" : ""}><span class="out-ph">${imgTag(y.w, "", "s")}</span><span><b>${esc(L(y.n))}</b>${y.way ? `<small>${wayText(y)}</small>` : ""}</span>${icon(on ? "check" : "plus")}</button>`; }).join("")}${full ? `<p class="note">${t("outFull")}</p>` : ""}`; }).join("")}
+    <p class="note">${t("outCost")}</p></details>`;
+}
 function renderDays() {
   const {route, plan} = S;
   let html = "", pastCount = 0, visitedCount = 0, firstOpen = -1, shownN = 0;
@@ -7270,17 +7572,18 @@ function renderDays() {
     let body = (day.light ? `<div class="lite">${icon(ci === 0 ? "landing" : "luggage")}<div>${t(ci === 0 ? "arrivalDay" : "transferDay")}</div></div>` : "") + dayNotesHTML(dayNotes(id, date));
     if (i === 0 && ci > 0) body += moveHTML(route.order[ci - 1], id, route.legs[ci - 1]);
     if (day.spots) {
+      if (isFast()) body += fastDayHTML(day.spots);
       body += shown.map((s) => spotRow(s, id, date)).join("");
       if (day.spots.length && !shown.length) body += `<p class="muted">${t("dayDone")}</p>`;
       if (shown.length > 1) body += extLink(routeUrl(id, shown), icon("map") + t("route"), "pill-btn route-open");
-    } else if (day.trip) body += `<p class="small">${t("tripDay")}</p>` + spotRow({w: day.trip.w, n: day.trip.n}, id, date);
+    } else if (day.trip) body += `<p class="small">${t("tripDay")}</p>` + spotRow(day.trip, id, date);
     else body += `<p class="muted">${t("freeDay")}</p>`;
     const open = S.openDays ? S.openDays.has(dayNo) : dayNo === firstOpen;
     html += `<details class="card day" data-day="${dayNo}" ${open ? "open" : ""}><summary class="dayhead"><span class="dh-d"><small>${weekdayShort(date)}</small><b>${date.getDate()}</b><small>${esc(monthName(date.getMonth()))}</small></span>
       <span class="dh-l"><b>${dayTitle(dayNo + 1)} · ${esc(cityName(id))}${isToday ? ` <span class="rtag">${t("today")}</span>` : ""}</b><small class="dh-prev">${esc(preview)}</small></span>${icon("down", "chev")}</summary><div class="day-body">${body}</div></details>`;
   });
   const allOpen = !!S.openDays && S.openDays.size >= shownN;
-  $("#plan").innerHTML = `<div class="plan-ctrl"><h2>${t("bookDays")}</h2><button type="button" class="pill-btn" data-days-all="${allOpen ? "0" : "1"}">${t(allOpen ? "daysClose" : "daysOpen")}</button>${pastCount ? `<button type="button" class="pill-btn" data-past-toggle>${icon("history-back")}${S.showPast ? t("pastHide") : tf("pastShow", {n: pastCount})}</button>` : ""}${visitedCount ? `<button type="button" class="pill-btn" data-visited-toggle>${icon("check")}${S.showVisited ? t("visitedHide") : tf("visitedShow", {n: visitedCount})}</button>` : ""}</div><p class="small tap-hint">${t("tapHint")}</p>` + html;
+  $("#plan").innerHTML = `<div class="plan-ctrl"><h2>${t("bookDays")}</h2><button type="button" class="pill-btn" data-days-all="${allOpen ? "0" : "1"}">${t(allOpen ? "daysClose" : "daysOpen")}</button>${pastCount ? `<button type="button" class="pill-btn" data-past-toggle>${icon("history-back")}${S.showPast ? t("pastHide") : tf("pastShow", {n: pastCount})}</button>` : ""}${visitedCount ? `<button type="button" class="pill-btn" data-visited-toggle>${icon("check")}${S.showVisited ? t("visitedHide") : tf("visitedShow", {n: visitedCount})}</button>` : ""}</div>${coverHTML()}<p class="small tap-hint">${t("tapHint")}</p>` + html;
 }
 function renderShareCard() {
   const url = shareUrl(), isSaved = S.trips.some((x) => x.code === tripCode());
@@ -7895,7 +8198,7 @@ function ruleHit(r, d) {
 }
 // {level: "closed" | "check" | "partial", text} или null
 function closureOn(key, d) {
-  const r = CLOSURES[key]; if (!r) return null;
+  const r = CLOSURES[key]; if (!r || isOutside(key)) return null;
   const level = r.level || "closed", maybe = level === "check", note = r.note ? ` (${L(r.note)})` : "";
   const fin = (why) => ({level, text: why + note + (maybe ? ` — ${t("dCheck")}` : ""), src: r.src});
   if (r.season && !inRange(mmdd(d), r.season)) return fin(tf("dSeason", {a: fmtMD(r.season[0]), b: fmtMD(r.season[1])}));
@@ -7938,8 +8241,8 @@ function dayNotes(cityId, d) {
 const dayItems = (day) => (day.spots ? day.spots.map((s) => s.w) : day.trip ? [day.trip.w] : []);
 const itemCost = (key, d) => { const c = closureOn(key, d); return !c ? 0 : c.level === "closed" ? 10 : c.level === "check" ? 2 : 0; };
 const dayCost = (day, d) => dayItems(day).reduce((a, k) => a + itemCost(k, d), 0);
-function bestOrder(days, dates) { // перебор порядка дней (до 7 дней в городе), иначе — попарные обмены
-  const n = days.length, cost = (p) => p.reduce((a, di, i) => a + dayCost(days[di], dates[i]), 0), shift = (p) => p.reduce((a, di, i) => a + Math.abs(di - i), 0);
+function bestOrder(days, dates, light) { // перебор порядка дней (до 7 дней в городе), иначе — попарные обмены
+  const n = days.length, cost = (p) => p.reduce((a, di, i) => a + dayCost(days[di], dates[i]) + (light && !i && days[di].trip ? 20 : 0), 0), shift = (p) => p.reduce((a, di, i) => a + Math.abs(di - i), 0);
   let best = days.map((_, i) => i), bestC = cost(best), bestS = 0;
   if (!bestC) return best;
   if (n <= 7) {
@@ -7959,8 +8262,9 @@ function bestOrder(days, dates) { // перебор порядка дней (д�
 }
 // light = день прилёта из Казахстана или после переезда дольше 3 часов: в первый день города — на одно место меньше
 function planCity(cityId, nDays, firstDate, light) {
-  const base = buildCityDays(cityId, nDays), dates = base.map((_, i) => addDays(firstDate, i));
-  const days = bestOrder(base, dates).map((i) => ({...base[i], spots: base[i].spots ? base[i].spots.slice() : undefined}));
+  const base = buildCityDays(cityId, nDays, light), dates = base.map((_, i) => addDays(firstDate, i));
+  const days = bestOrder(base, dates, light).map((i) => ({...base[i], spots: base[i].spots ? base[i].spots.slice() : undefined}));
+  const dayMax = S.pace || 3;
   // если день целиком переставить не помогло — меняем местами отдельные места между днями
   days.forEach((day, i) => {
     if (!day.spots) return;
@@ -7970,12 +8274,12 @@ function planCity(cityId, nDays, firstDate, light) {
         if (j === i || !days[j].spots || days[j].spots.some(isDayLong) || itemCost(s.w, dates[j])) continue;
         const ti = days[j].spots.findIndex((x) => !itemCost(x.w, dates[i]));
         if (ti >= 0) { const tmp = days[j].spots[ti]; days[j].spots[ti] = s; day.spots[si] = tmp; return; }
-        if (days[j].spots.length < (S.pace || 3)) { days[j].spots.push(s); day.spots.splice(si, 1); return; }
+        if (days[j].spots.length < dayMax) { days[j].spots.push(s); day.spots.splice(si, 1); return; }
       }
     });
   });
   // день прилёта/переезда полегче: лишнее место убираем (сначала закрытое, потом последнее по списку)
-  const shut = (k, i) => itemCost(k, dates[i]) >= 10, cap = Math.max(1, (S.pace || 3) - 1), moved = [];
+  const shut = (k, i) => itemCost(k, dates[i]) >= 10, cap = isFast() ? 5 : Math.max(1, dayMax - 1), moved = [];
   if (light && days[0]) {
     days[0].light = true; const sp = days[0].spots;
     while (sp && sp.length > cap) { let k = sp.length - 1; for (let i = k; i >= 0; i--) if (shut(sp[i].w, 0)) { k = i; break; }
@@ -7985,7 +8289,7 @@ function planCity(cityId, nDays, firstDate, light) {
   }
   // перенести некуда (например, в городе один день) — заменяем открытым местом из того же города, которого нет в плане
   const c = CITIES[cityId], used = new Set(days.flatMap(dayItems));
-  const pool = c.spots.filter((x) => (S.style === "classic" ? x.tag !== "m" : S.style === "modern" ? x.tag !== "c" : true));
+  const pool = isFast() ? [] : c.spots.filter(styleOk);
   days.forEach((day, i) => {
     if (!day.spots) return;
     day.spots.forEach((s, si) => {
@@ -8002,7 +8306,7 @@ function planCity(cityId, nDays, firstDate, light) {
     if (day.spots) day.spots = day.spots.filter((x) => !shut(x.w, i));
     if (day.trip && shut(day.trip.w, i)) delete day.trip;
     if (day.trip || day.free || (day.spots && day.spots.length)) return;
-    delete day.spots; const trip = i || !light ? c.trips.find((x) => !used.has(x.w) && !itemCost(x.w, dates[i])) : null;
+    delete day.spots; const trip = i || !light ? c.trips.find((x) => !used.has(x.w) && !(x.way >= FAR_WAY) && !itemCost(x.w, dates[i])) : null;
     if (trip) { used.add(trip.w); day.trip = trip; } else day.free = true;
   });
   // что перенесли: место было бы закрыто в исходный день, а теперь открыто
@@ -8025,7 +8329,7 @@ function planTrip(route, per, start) {
   });
   return {days: out, moved};
 }
-const itemName = (cityId, key) => { const c = CITIES[cityId], s = c.spots.find((x) => x.w === key) || c.trips.find((x) => x.w === key); return s ? L(s.n) : key; };
+const itemName = (cityId, key) => { const c = CITIES[cityId], s = c.spots.concat(STOPS[cityId] || []).find((x) => x.w === key) || c.trips.find((x) => x.w === key); return s ? L(s.n) : key; };
 const DL_ICON = {closed: "closed", check: "warn", partial: "late", moved: "moved"};
 const dayNotesHTML = (notes) => notes.map((n) => `<div class="day-flag ${n.kind}">${icon(n.icon)}<div>${esc(n.text)}</div></div>`).join("");
 /* карточка «Ваши даты»: переносы, закрытия, праздники, события; одинаковые заметки по нескольким дням объединяем */
@@ -8374,6 +8678,8 @@ function tripCode() {
   if (S.tier === null || !TRIP_STYLE[S.style] || !S.cities.length || S.cities.some((id) => !TRIP_CODE[id])) return "";
   const p = [S.tier + TRIP_STYLE[S.style], S.cities.map((id) => TRIP_CODE[id]).join(""), "d" + S.days, "p" + S.people, S.start.replace(/-/g, "")];
   if (S.kids.length) p.push("k" + S.kids.map((x) => (x === null ? "xx" : String(x).padStart(2, "0"))).join("")); // возраст детей по 2 знака, xx — не выбран
+  const outs = S.cities.flatMap((id) => CITIES[id].trips.filter((x) => S.outs.includes(x.w)).map((x) => OUT_CODE[x.w]));
+  if (outs.length) p.push("x" + outs.join("")); // выбранные поездки за город, по 3 буквы
   if (S.pace !== 3) p.push("t" + S.pace); // темп: 2 или 4 места в день (3 — по умолчанию, не пишем)
   if (S.manual && S.cities.length >= 2) p.push("o"); // свой порядок: старт — первый город, финиш — последний
   else {
@@ -8384,7 +8690,7 @@ function tripCode() {
 }
 // код → поля плана или null; всё, что не узнали, отбрасываем (чужой город, неверная дата, лишние дни)
 function parseTripCode(code) {
-  const m = /^(\d)([cmx])-((?:[a-z]{2})+)-d(\d{1,2})-p(\d{1,2})-(\d{8})((?:-k(?:\d\d|xx){1,6}|-t[234]|-[se][a-z]{2}|-o)*)$/.exec(String(code || "").trim().toLowerCase());
+  const m = /^(\d)([cmx])-((?:[a-z]{2})+)-d(\d{1,2})-p(\d{1,2})-(\d{8})((?:-k(?:\d\d|xx){1,6}|-t[2348]|-x(?:[a-z]{3})+|-[se][a-z]{2}|-o)*)$/.exec(String(code || "").trim().toLowerCase());
   if (!m || +m[1] >= T.ru.tiers.length) return null;
   const cities = [...new Set(m[3].match(/../g).map(codeCity).filter(Boolean))];
   if (!cities.length) return null;
@@ -8397,7 +8703,8 @@ function parseTripCode(code) {
     if (x[1] === "s") out.startCity = id; else { out.endCity = id; out.autoEnd = false; }
   });
   if (out.endCity === (out.startCity || cities[0])) { out.endCity = null; out.autoEnd = true; }
-  const k = /-k((?:\d\d|xx)+)/.exec(m[7]), tp = /-t([234])/.exec(m[7]);
+  const k = /-k((?:\d\d|xx)+)/.exec(m[7]), tp = /-t([2348])/.exec(m[7]), ox = /-x((?:[a-z]{3})+)/.exec(m[7]);
+  out.outs = ox ? cleanOuts(ox[1].match(/.../g).map((x) => Object.keys(OUT_CODE).find((w) => OUT_CODE[w] === x))) : [];
   out.kids = cleanKids(k ? k[1].match(/../g).map((x) => (x === "xx" ? null : +x)) : [], out.people);
   out.pace = tp ? +tp[1] : 3;
   return out;
@@ -8485,7 +8792,7 @@ function calEvents() {
   if (today <= w.late) add("visa-open", w.early > today ? w.early : addDays(today, 1), t("calVisaOpen"), tf("calVisaOpenD", {a: fmtD(w.early), b: fmtD(w.late), wa: "+" + CONTACT.whatsapp}), ["PT9H"]);
   add("visa-last", w.late, t("calVisaLast"), tf("calVisaLastD", {a: fmtD(v.start), b: fmtD(v.end)}), ["-P6DT15H", "PT9H"]);
   const plan = planTrip(v.route, v.per, v.start), lead = {};
-  plan.days.forEach(({cityId, date, day}) => dayItems(day).forEach((k) => { if (!BOOK_AHEAD[k] || date <= today) return; const n = BOOK_AHEAD[k]; const s = CITIES[cityId].spots.find((x) => x.w === k); (lead[n] = lead[n] || []).push(`${fmtD(date)} · ${itemName(cityId, k)}${s && s.note ? ` (${L(s.note)})` : ""}`); }));
+  plan.days.forEach(({cityId, date, day}) => dayItems(day).forEach((k) => { if (!BOOK_AHEAD[k] || isOutside(k) || date <= today) return; const n = BOOK_AHEAD[k]; const s = CITIES[cityId].spots.find((x) => x.w === k); (lead[n] = lead[n] || []).push(`${fmtD(date)} · ${itemName(cityId, k)}${s && s.note ? ` (${L(s.note)})` : ""}`); }));
   Object.entries(lead).forEach(([n, rows]) => { const d = addDays(v.start, -n); add("book-" + n, d < today ? addDays(today, 1) : d, t("calBook"), [t("calBookD"), ...rows].join("\n"), ["PT9H"]); });
   add("trip", addDays(v.start, -1), tf("calTrip", {r: v.route.order.map(cityName).join(" → ")}), tf("calTripD", {u: url || CONTACT.site}), ["PT9H"]);
   return ev.sort((a, b) => a.date - b.date);
@@ -8747,13 +9054,13 @@ function bookCover(B, v, plan, ims) {
 }
 // одно место дня: превью, название (ссылка на карту), цена и часы, заметка, предупреждение о закрытии
 function bookSpot(B, s, cityId, date, ims) {
-  const {M} = BK, tw = 72, th = 48, x = M + tw + 12, w = B.CW - tw - 12;
-  const meta = [s.p !== undefined ? priceLabel(s, cityId) : "", s.h ? `~${num(s.h)} ${t("hours")}` : ""].filter(Boolean).join(" · ");
+  const {M} = BK, pic = !!ims[s.w], tw = pic ? 72 : 0, th = pic ? 48 : 0, x = M + (pic ? tw + 12 : 0), w = B.CW - (pic ? tw + 12 : 0);
+  const meta = [s.p !== undefined ? priceLabel(s, cityId) : "", s.out ? t("fastOut") : "", s.h ? spotTime(s) : "", s.way ? wayText(s) : ""].filter(Boolean).join(" · ");
   const cl = closureOn(s.w, date), note = s.note ? L(s.note) : "", warn = cl ? cl.text : "";
   const hTxt = B.height(L(s.n), 11, 700, w) + (meta ? 9 * 1.45 : 0) + (note ? B.height(note, 8.5, 400, w) : 0) + (warn ? B.height(warn, 8.5, 600, w, true) : 0);
   B.need(Math.max(th, hTxt) + 9);
   const top = B.y, url = mapsSearch(mapQ(s.w, cityId));
-  B.img(ims[s.w], M, top, tw, th, 6); B.link(M, top, tw, th, url);
+  if (pic) { B.img(ims[s.w], M, top, tw, th, 6); B.link(M, top, tw, th, url); }
   B.text(L(s.n), {x, w, size: 11, weight: 700, url});
   if (meta) B.text(meta, {x, w, size: 9, color: BK_C.muted});
   if (note) B.text(note, {x, w, size: 8.5, color: BK_C.muted});
@@ -9153,6 +9460,7 @@ const PLAN_EDIT = {
   routeMode: (v) => { S.manual = v === "manual"; },
   start: (v) => { S.startCity = v; if (S.endCity === v) S.endCity = null; },
   end: (v) => { S.autoEnd = v === "auto"; if (!S.autoEnd) S.endCity = v; },
+  out: (w) => { if (!Object.prototype.hasOwnProperty.call(OUT_CODE, w)) return false; S.outs = S.outs.includes(w) ? S.outs.filter((x) => x !== w) : [...S.outs, w]; S.openDays = null; },
   days: (v) => { if (+v < S.cities.length) return false; S.days = +v; },
   dayStep: (v) => { const n = S.days + +v; if (!dayOk(n) || n < S.cities.length) return false; S.days = n; },
   city: (id) => {
@@ -9236,6 +9544,7 @@ document.addEventListener("click", (e) => {
 });
 // какие дни плана открыты — запоминаем, чтобы перерисовка (отметка «был», язык) их не сворачивала
 document.addEventListener("toggle", (e) => {
+  if (e.target.matches && e.target.matches("#outCard details")) { S.outOpen = e.target.open; if (e.target.open) watchPhotos(); return; }
   if (!e.target.matches || !e.target.matches("#plan details.day")) return;
   const all = [...document.querySelectorAll("#plan details.day")], open = all.filter((x) => x.open);
   S.openDays = new Set(open.map((x) => +x.dataset.day));
@@ -9288,7 +9597,7 @@ async function loadRate() {
 // для тестов и отладки (console): window.QZ.optimizeRoute(["vienna","rome"], "vienna", null)
 window.QZ = {optimizeRoute, allocateDays, pathHours, S, render, visaTrip, visaMessage, itineraryText, makeItineraryPdf, photoSlug, storyPhoto, openStoryStudio, stBlob,
   easterDate, closureOn, holidayOn, dayNotes, planCity, planTrip, cvOutHTML, renderTrip, prayerTimes, qiblaDeg, prayerNear, renderPrayer,
-  READY, readyPlan, isReadyPlan, refCode, isStale, TRIP_CODE, tripCode, parseTripCode, shareUrl, tripMessage, icsText, calEvents, makeBookPdf, peopleText, visaFeeAll, saveTrip, buildCityDays};
+  READY, STOPS, OUT_CODE, QUICK, fastPool, pathCost, hop, hopKm, chosenOuts, readyPlan, isReadyPlan, refCode, isStale, TRIP_CODE, tripCode, parseTripCode, shareUrl, tripMessage, icsText, calEvents, makeBookPdf, peopleText, visaFeeAll, saveTrip, buildCityDays};
 if (tg) {
   try { tg.ready(); tg.expand(); } catch (e) {}
   // свайп вниз по странице не должен закрывать мини-приложение: в редакторе сторис текст двигают пальцем

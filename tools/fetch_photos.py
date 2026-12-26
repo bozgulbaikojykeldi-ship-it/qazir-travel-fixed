@@ -47,12 +47,13 @@ def slug(key):
 
 
 def data():
-    """PHOTOS из исходника и ключи, которым нужен большой кадр: обложки городов и места с историей (storyId)."""
+    """PHOTOS из исходника и ключи, которым нужен большой кадр: обложки городов, места с историей (storyId) и готовые поездки."""
     js = r'''
 const fs=require("fs"); const s=fs.readFileSync(process.argv[1],"utf8");
 const a=s.indexOf("<script id=\"qz-data\">")+21, b=s.indexOf("</script>",a);
-const m={exports:{}}; new Function("module", s.slice(a,b)+";module.exports={CITIES,PHOTOS};")(m);
+const m={exports:{}}; new Function("module", s.slice(a,b)+";module.exports={CITIES,PHOTOS,READY};")(m);
 const big=new Set(); for (const c of Object.values(m.exports.CITIES)) { big.add(c.photoKey); c.spots.forEach((x)=>{ if (x.storyId) big.add(x.w); }); }
+for (const r of Object.values(m.exports.READY)) big.add(r.ph);
 console.log(JSON.stringify({big:[...big], photos:m.exports.PHOTOS}));'''
     out = subprocess.run(["node", "-e", js, SRC], capture_output=True, text=True, check=True).stdout
     d = json.loads(out)
