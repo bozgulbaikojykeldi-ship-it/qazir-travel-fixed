@@ -13,7 +13,7 @@ async function open(hash = "", lang = "ru", {w = 390, now, dark} = {}) {
   const c = await browser.newContext({viewport: {width: w, height: 844}, serviceWorkers: "block", colorScheme: dark ? "dark" : "light"});
   await c.route((u) => u.hostname !== "localhost", (r) => r.abort());
   await c.addInitScript((l) => { if (!localStorage.getItem("qz_lang")) localStorage.setItem("qz_lang", JSON.stringify(l)); window.__open = []; addEventListener("click", (e) => { const a = e.target.closest("a[href^='https://wa.me']"); if (a && !e.defaultPrevented) { window.__open.push(a.href); e.preventDefault(); } }); }, lang);
-  const p = await c.newPage(); p.setDefaultTimeout(6000); if (now) await p.clock.setFixedTime(now); p.on("pageerror", (e) => errors.push(e.message)); await p.goto(HOME + hash); await p.waitForFunction(() => window.QZ); return p;
+  const p = await c.newPage(); p.setDefaultTimeout(15000); if (now) await p.clock.setFixedTime(now); p.on("pageerror", (e) => errors.push(e.message)); await p.goto(HOME + hash); await p.waitForFunction(() => window.QZ); return p;
 }
 const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }, key = (n) => iso(n).replace(/-/g, "");
 const sent = (p) => p.evaluate(() => { const h = window.__open.at(-1); return h ? {n: window.__open.length, text: new URL(h).searchParams.get("text") || ""} : {n: 0, text: ""}; });

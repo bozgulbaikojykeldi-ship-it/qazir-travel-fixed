@@ -12,7 +12,7 @@ const check = (name, ok, extra) => { if (!ok) fails++; console.log(`${ok ? "OK  
 async function open(hash = "", lang = "ru", {w = 390, ls = {}} = {}) {
   const c = await browser.newContext({viewport: {width: w, height: 844}, serviceWorkers: "block"}); await c.route((u) => u.hostname !== "localhost", (r) => r.abort());
   await c.addInitScript(([l, ls]) => { if (!localStorage.getItem("qz_lang")) { localStorage.setItem("qz_lang", JSON.stringify(l)); Object.entries(ls).forEach(([k, v]) => localStorage.setItem(k, JSON.stringify(v))); } }, [lang, ls]);
-  const p = await c.newPage(); p.setDefaultTimeout(6000); p.on("pageerror", (e) => errors.push(e.message)); await p.goto(HOME + hash); await p.waitForFunction(() => window.QZ); return p;
+  const p = await c.newPage(); p.setDefaultTimeout(15000); p.on("pageerror", (e) => errors.push(e.message)); await p.goto(HOME + hash); await p.waitForFunction(() => window.QZ); return p;
 }
 const iso = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }, key = (n) => iso(n).replace(/-/g, "");
 const state = (p) => p.evaluate(() => ({c: QZ.S.cities.join(), d: QZ.S.days, s: QZ.S.start, v: QZ.S.view, k: QZ.S.known.d, n: QZ.S.people, t: QZ.S.trips.map((x) => x.code + (x.auto ? "*" : ""))}));

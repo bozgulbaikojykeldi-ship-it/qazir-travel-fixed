@@ -727,7 +727,7 @@ details[open]>summary>.chev{transform:rotate(180deg)}
 .stale{color:var(--ink);font-weight:600}
 .br-list li{padding:11px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.5}
 .br-list li:first-child{border-top:0;padding-top:0}
-.spot-main .no-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--accent)}
+.no-ph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;color:var(--accent)}
 .fast-sum,.cover{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.45;color:var(--muted)}
 .fast-sum{padding:2px 0 12px}
 .cover{margin:-2px 0 8px}
@@ -4891,14 +4891,14 @@ const CITIES = {
    только стандартные ширины Wikimedia (250 для миниатюр, 1280 для обложек). p — каталог файла на сервере.
    author/license — для блока «Фото и источники». */
 const PHOTOS = {
-  "Mont-Saint-Michel": {file: "Mont Saint Michel Normandy.jpg", p: "commons/1/1d", w: 6500, h: 3866, author: "Yoga Balaji (Yogab)", license: "CC BY-SA 4.0"},
-  "Étretat": {file: "Porte d'Amont (Étretat).jpg", p: "commons/9/92", w: 4890, h: 3668, author: "Jörg Braukmann", license: "CC BY-SA 4.0"},
-  "Disneyland Paris": {file: "Lake of Disney Village 2.jpg", p: "commons/4/41", w: 4416, h: 3312, author: "Tangopaso", license: "Public domain"},
-  "Hallstatt": {file: "1 hallstatt austria.jpg", p: "commons/5/54", w: 7360, h: 4912, author: "chensiyuan", license: "CC BY-SA 4.0"},
   "Pompeii": {file: "Pompeii Tempel van Apollo.jpg", p: "commons/8/86", w: 3264, h: 2448, author: "Mark de Nijs", license: "CC BY-SA 4.0"},
   "Cinque Terre": {file: "Riomaggiore From Ferry Cinque Terre Italy Sep23 A7C 07414.jpg", p: "commons/7/76", w: 4716, h: 3144, author: "Timothy A. Gonsalves", license: "CC BY-SA 4.0"},
   "Český Krumlov": {file: "Český Krumlov, historické jádro.jpg", p: "commons/c/c5", w: 3600, h: 2400, author: "Xth-Floor", license: "CC BY-SA 4.0"},
   "Giethoorn": {file: "Giethoorn Netherlands flckr05.jpg", p: "commons/6/69", w: 3648, h: 2736, author: "PhotoBobil", license: "CC BY 2.0"},
+  "Mont-Saint-Michel": {file: "Mont Saint Michel Normandy.jpg", p: "commons/1/1d", w: 6500, h: 3866, author: "Yoga Balaji (Yogab)", license: "CC BY-SA 4.0"},
+  "Étretat": {file: "Porte d'Amont (Étretat).jpg", p: "commons/9/92", w: 4890, h: 3668, author: "Jörg Braukmann", license: "CC BY-SA 4.0"},
+  "Disneyland Paris": {file: "Lake of Disney Village 2.jpg", p: "commons/4/41", w: 4416, h: 3312, author: "Tangopaso", license: "Public domain"},
+  "Hallstatt": {file: "1 hallstatt austria.jpg", p: "commons/5/54", w: 7360, h: 4912, author: "chensiyuan", license: "CC BY-SA 4.0"},
   "Vienna": {file: "Belweder w Wiedniu, 20210727 1915 0418.jpg", p: "commons/b/b6", w: 4344, h: 2552, author: "Jakub Hałun", license: "CC BY-SA 4.0", f: "50% 50%"},
   "Schönbrunn Palace": {file: "Wien - Schloss Schönbrunn.JPG", p: "commons/c/c9", w: 5650, h: 3860, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
   "St. Stephen's Cathedral, Vienna": {file: "Wien - Stephansdom (1).JPG", p: "commons/d/dd", w: 2625, h: 3937, author: "C.Stadler/Bwag", license: "CC BY-SA 4.0"},
@@ -7067,6 +7067,7 @@ const fastPool = (cityId) => [
   ...(STOPS[cityId] || []).map((x, i) => ({...x, v: i < 5 ? 3 : 1.5, out: true}))]; // v — важность: первые в списке города идут в план раньше
 /* День «Очень активно»: пробуем начать с каждого места, добираем ближайшие, пока хватает дня (8 часов с дорогой, в день прилёта 4,5),
    и берём день, где важных мест больше, а дороги меньше. */
+const fastMemo = {}; // план города зависит только от числа дней, стиля и дня прилёта — экран спрашивает его много раз подряд
 function fastDays(cityId, n, light) {
   let left = fastPool(cityId).filter(styleOk); const days = [], crumbs = [];
   // мест хватает на все дни — сначала собираем полные дни, чтобы короткий день прилёта не разрывал соседние места
@@ -7103,7 +7104,7 @@ function buildCityDays(cityId, nDays, light) {
   nDays = Math.max(1, nDays || 1);
   const want = chosenOuts(cityId, nDays), n = nDays - want.length, trips = c.trips.filter((x) => !want.includes(x) && !(x.way >= FAR_WAY));
   const days = []; let crumbs = [];
-  if (isFast()) { const f = fastDays(cityId, n, light); days.push(...f.days); crumbs = f.crumbs; } else {
+  if (isFast()) { const key = [cityId, n, !!light, S.style].join(), f = fastMemo[key] || (fastMemo[key] = fastDays(cityId, n, light)); days.push(...f.days); crumbs = f.crumbs.slice(); } else {
     const P = S.pace || 3; // мест в день (темп поездки)
     // место на 5 часов и больше занимает весь день: рядом с ним ничего не ставим
     const left = []; let room = n * P;
@@ -7553,7 +7554,7 @@ function outCardHTML() {
   const {route, per} = S, list = route.order.map((id, i) => ({id, n: per[i], trips: CITIES[id].trips, on: chosenOuts(id, per[i])})).filter((x) => x.trips.length); if (!list.length) return "";
   const picked = list.reduce((a, x) => a + x.on.length, 0), names = list.flatMap((x) => x.trips.map((y) => L(y.n).replace(/[:(].*/, "").trim()));
   return `<details ${S.outOpen ? "open" : ""}><summary><h2 class="h3">${icon("bus")}${t("outTitle")}</h2><span class="out-pre">${picked ? tf("outPick", {n: picked}) : esc(names.join(", "))}</span>${icon("down", "chev")}</summary>
-    <p class="small">${t("outText")}</p>${list.map((x) => { const full = x.on.length >= x.n - 1; return `${list.length > 1 ? `<h3>${esc(cityName(x.id))}</h3>` : ""}${x.trips.map((y) => { const on = x.on.includes(y); return `<button type="button" class="out" data-out="${esc(y.w)}" aria-pressed="${on}" ${!on && full ? "disabled" : ""}><span class="out-ph">${imgTag(y.w, "", "s")}</span><span><b>${esc(L(y.n))}</b>${y.way ? `<small>${wayText(y)}</small>` : ""}</span>${icon(on ? "check" : "plus")}</button>`; }).join("")}${full ? `<p class="note">${t("outFull")}</p>` : ""}`; }).join("")}
+    <p class="small">${t("outText")}</p>${list.map((x) => { const full = x.on.length >= x.n - 1; return `${list.length > 1 ? `<h3>${esc(cityName(x.id))}</h3>` : ""}${x.trips.map((y) => { const on = x.on.includes(y); return `<button type="button" class="out" data-out="${esc(y.w)}" aria-pressed="${on}" ${!on && full ? "disabled" : ""}><span class="out-ph">${PHOTOS[y.w] ? imgTag(y.w, "", "s") : `<span class="no-ph">${icon("camera")}</span>`}</span><span><b>${esc(L(y.n))}</b>${y.way ? `<small>${wayText(y)}</small>` : ""}</span>${icon(on ? "check" : "plus")}</button>`; }).join("")}${full ? `<p class="note">${t("outFull")}</p>` : ""}`; }).join("")}
     <p class="note">${t("outCost")}</p></details>`;
 }
 function renderDays() {
