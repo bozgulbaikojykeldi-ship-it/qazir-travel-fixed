@@ -33,6 +33,7 @@ function helpers() {
       if (closeX()) { closeX().click(); await wait(50); }
       localStorage.clear();
       Object.assign(QZ.S, structuredClone(start), {openDays: null, lang, cities: ["vienna", "venice", "budapest"], startCity: "vienna", autoEnd: true, days: 9, start: "2030-04-22", kids: [8], people: 3, view: WINDOWS[v] ? "guide" : v});
+      document.querySelectorAll("#planCredits details[open]").forEach((d) => { d.open = false; }); // этот список не пересобирается при перерисовке и остаётся открытым
       QZ.render(); scrollTo(0, 0); if (WINDOWS[v]) WINDOWS[v](); await wait(WINDOWS[v] ? 40 : 5);
     },
     list(v) { const seen = {}; return live(v).map((e) => { const s = sig(e); seen[s] = (seen[s] ?? -1) + 1; return {s, n: seen[s], chosen: chosen(e)}; }); },
